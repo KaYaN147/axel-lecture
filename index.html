@@ -500,11 +500,12 @@ h1,h2,h3,p{margin-top:0}
 }
 @media(prefers-reduced-motion:reduce){#cover .cover-color{transition:none}}
 </style><link rel="stylesheet" href="author.css"><link rel="stylesheet" href="inspect.css"><link rel="stylesheet" href="chapter.css"><link rel=stylesheet href=notebook.css><style>
-#cover .cover-art{inset:0;mix-blend-mode:normal;background:#222;mask-image:linear-gradient(90deg,#0002 0%,#0001 50%,#0002 56%,#000 71%),linear-gradient(180deg,#000a,transparent 35%,transparent 63%,#000a)}
-#coverMotion{display:block;width:148%;height:100%;object-fit:cover;object-position:66.2% center;position:absolute;left:-24%;top:0;max-width:none}
-#cover .cover-art::after{content:"";position:absolute;inset:0;background:#14161942;backdrop-filter:grayscale(1) brightness(.8);mask-image:radial-gradient(ellipse 23vw 46% at var(--px,75%) var(--py,50%),transparent 16%,#000 99%);transition:opacity .45s}
-#cover .cover-art::before{content:"";position:absolute;inset:0;z-index:1;background:#14161942;backdrop-filter:grayscale(1) brightness(.8);mask-image:radial-gradient(ellipse 23vw 46% at var(--px,75%) var(--py,50%),black 16%,transparent 99%);transition:opacity .35s}
+#cover .cover-art{inset:0;z-index:0;isolation:isolate;mix-blend-mode:normal;background:transparent;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 46%,rgba(0,0,0,.22) 56%,#000 72%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 46%,rgba(0,0,0,.22) 56%,#000 72%)}
+#coverMotion{display:block;width:148%;height:100%;object-fit:cover;object-position:66.2% center;position:absolute;left:-24%;top:0;max-width:none;pointer-events:none}
+#cover .cover-art::after{content:"";position:absolute;inset:0;background:#14161942;-webkit-backdrop-filter:grayscale(1) brightness(.8);backdrop-filter:grayscale(1) brightness(.8);-webkit-mask-image:radial-gradient(ellipse 23vw 46% at var(--px,75%) var(--py,50%),transparent 16%,#000 99%);mask-image:radial-gradient(ellipse 23vw 46% at var(--px,75%) var(--py,50%),transparent 16%,#000 99%);transition:opacity .45s}
+#cover .cover-art::before{content:"";position:absolute;inset:0;z-index:1;background:#14161942;-webkit-backdrop-filter:grayscale(1) brightness(.8);backdrop-filter:grayscale(1) brightness(.8);-webkit-mask-image:radial-gradient(ellipse 23vw 46% at var(--px,75%) var(--py,50%),black 16%,transparent 99%);mask-image:radial-gradient(ellipse 23vw 46% at var(--px,75%) var(--py,50%),black 16%,transparent 99%);transition:opacity .35s}
 #cover .cover-art.hover-color::before,#cover .cover-art.all-color::before,#cover .cover-art.all-color::after{opacity:0}
+#cover .cover-stage{position:relative;z-index:4}
 #cover .hero-copy{margin:0}
 #cover .cover-mega{letter-spacing:-.055em;font-size:min(8vw,15vh);line-height:1;margin:0 0 3.6vh}
 #cover .cover-mega span{white-space:nowrap;color:#d92d1b}
@@ -512,7 +513,7 @@ h1,h2,h3,p{margin-top:0}
 #cover .event{margin:0 0 4.5vh}
 @media(max-aspect-ratio:1/1){
  #cover .cover-stage{justify-content:flex-start;padding:9vh 5vw 0}
- #cover .cover-art{inset:34% 0 0;mask-image:linear-gradient(transparent,#000 36%)}
+ #cover .cover-art{inset:38% 0 0;-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%)}
  #coverMotion{width:100%;left:0;object-position:68% center}
  #cover .cover-mega{font-size:12.4vw;margin-bottom:2vh}
  #cover .event{font-size:clamp(9px,2.45vw,15px);margin-bottom:2.5vh}
@@ -551,7 +552,7 @@ h1,h2,h3,p{margin-top:0}
 <main id="zine">
 <section class="page dark cover" id="cover" aria-labelledby="t-cover">
   <div class="cover-art" aria-hidden="true">
-    <video id="coverMotion" src="media/cover-wide.mp4" muted loop playsinline preload="auto"></video>
+    <video id="coverMotion" src="media/cover-wide.mp4" poster="media/exhibition-frame.jpg" muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto"></video>
   </div>
   <div class="cover-stage">
 <div class="signature"><img src="media/flame-mark.svg" alt="">AXEL GUCH</div>
@@ -572,7 +573,7 @@ h1,h2,h3,p{margin-top:0}
       </div>
     </div>
     <div class="video-box">
-      <video id="exVid" controls playsinline preload="metadata" poster="media/exhibition-frame.jpg">
+      <video id="exVid" controls playsinline webkit-playsinline preload="metadata" poster="media/exhibition-frame.jpg">
         <source src="media/exhibition-video.mp4" type="video/mp4">
       </video>
     </div>
@@ -974,6 +975,8 @@ bar.parentElement.setAttribute('aria-valuenow',active+1);
     reportSlide();if(active===4)window.reportBook?.();
     const v = document.querySelector('#exVid');
     if (v && pages[active].id !== 'video' && !v.paused) v.pause();
+    const cm = document.querySelector('#coverMotion');
+    if (cm && pages[active].id !== 'cover' && !cm.paused) cm.pause();
   }
   function go(i) {
     const t = Math.max(0, Math.min(pages.length - 1, i));

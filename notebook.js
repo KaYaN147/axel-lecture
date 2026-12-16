@@ -149,7 +149,7 @@ function preview(id){
  if(!previews.has(id)){
   const v=document.createElement('video')
   const manual=id===36
-  v.controls=manual;v.muted=!manual;v.loop=!manual;v.playsInline=true;v.preload='auto'
+  v.controls=manual;v.muted=!manual;v.loop=!manual;v.playsInline=true;v.setAttribute('webkit-playsinline','');v.preload='auto'
   v.poster=art[id].poster;v.src=art[id].src
   previews.set(id,v)
  }

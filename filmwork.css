@@ -209,16 +209,16 @@ html.present #zine #z-process.fw-section:not(.active){display:none}
 .cut-nav{border-block:1px solid #999;justify-content:space-between}
 #z-process button:is(:hover,[aria-pressed=true]){background:#141414;color:white}
 .cut-body{display:grid;grid-template-columns:2.25fr 1fr;gap:3vw;min-height:0}
-.cut-stage{height:clamp(340px,calc(100svh - 320px),62vh);display:grid;gap:1vw;grid-template-rows:minmax(0,1fr);align-content:center}
+.cut-stage{height:clamp(340px,calc(100svh - 320px),62vh);display:grid;gap:1vw;grid-template-rows:minmax(0,1fr);align-content:center;overflow:hidden}
 .cut-stage[data-count="2"],.cut-stage[data-count="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
 .cut-stage[data-count="4"]{grid-template-rows:repeat(2,minmax(0,1fr))}
 .cut-stage.sources{grid-template-columns:1fr 2fr}
-.cut-stage figure{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;min-width:0;min-height:0}
-.cut-stage :is(img,video){width:100%;height:100%;object-fit:contain;min-height:0;align-self:center}
+.cut-stage figure{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:8px;min-width:0;min-height:0;height:100%;overflow:hidden}
+.cut-stage :is(img,video){width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;min-height:0;align-self:center;display:block}
 .cut-stage img{cursor:zoom-in}
 .cut-stage figcaption,.cut-body small{font:500 clamp(13px,1.1vw,20px) var(--font-mono)}
-.cut-stage figcaption{border-top:1px solid #aaa;padding-top:6px}
-.cut-body aside{align-self:center}
+.cut-stage figcaption{border-top:1px solid #aaa;padding-top:6px;position:relative;z-index:1;background:#efefec}
+.cut-body aside{align-self:center;position:relative;z-index:1}
 #z-process .cut-body h3{font:800 clamp(26px,2.5vw,56px)/1.06 var(--font-body);letter-spacing:-.045em;margin:10px 0}
 #z-process .cut-body p{font:500 clamp(16px,1.34vw,27px)/1.36 var(--font-body);margin:0 0 2vh}
 .cut-list{display:grid}
@@ -228,7 +228,9 @@ html.present #zine #z-process.fw-section:not(.active){display:none}
 .cut-dialog::backdrop{background:#000a}
 @media(max-width:950px){
 #z-process .cut-body{grid-template-columns:1fr;gap:16px}
-.cut-stage{height:36svh}
+.cut-stage{height:auto;overflow:visible}
+.cut-stage figure{display:flex;flex-direction:column;height:auto;overflow:hidden}
+.cut-stage :is(img,video){width:100%;height:auto;max-height:36svh}
 #zine #z-process.fw-section{justify-content:flex-start;height:auto;overflow:auto}
 #z-process .cut-head h2{font-size:7vw}
 #z-process .cut-nav button{padding:6px;font-size:13px}

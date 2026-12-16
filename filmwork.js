@@ -16,7 +16,7 @@
   function media(id,cls='') {
     const a=art[id]; if(!a) return '<p>Материал недоступен</p>';
     return /\.mp4$/i.test(a.name)
-      ? `<video class="${cls}" controls playsinline preload="metadata" poster="${esc(a.poster||'')}" src="${esc(a.src)}"></video>`
+      ? `<video class="${cls}" controls playsinline webkit-playsinline disablepictureinpicture preload="metadata" poster="${esc(a.poster||'')}" src="${esc(a.src)}"></video>`
       : `<img class="${cls}" src="${esc(a.src)}" alt="${esc(labels[id]||a.name)}">`;
   }
   async function copy(text, status) {
