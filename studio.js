@@ -172,7 +172,7 @@ $('#prompt-copy').onclick=async()=>{
 };
 const dlg=$('#portfolio-window'),pane=$('.window-content');
 function live(){
- const frame=document.createElement('iframe');frame.title='Интерактивный сайт Александра Гущина';frame.src='https://axlgch.art/';frame.allow='fullscreen';pane.replaceChildren(frame);$('#fallback').textContent='Снимки сайта';
+ const frame=document.createElement('iframe');frame.title='Интерактивный сайт Александра Гущина';frame.src='https://kayan147.github.io/';frame.allow='fullscreen';pane.replaceChildren(frame);$('#fallback').textContent='Снимки сайта';
 }
 function snapshots(){
  pane.innerHTML='<div class="snapshots"><img alt="Снимки сайта axlgch.art"><div></div></div>';
