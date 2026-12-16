@@ -1,0 +1,50 @@
+[
+  {
+    "name": "GigaChat",
+    "file": "giga-chat.png",
+    "url": "https://giga.chat/",
+    "source": "https://giga.chat/icons/gigachat/favicon-96x96.png"
+  },
+  {
+    "name": "Shedevrum",
+    "file": "shedevrum.jpg",
+    "url": "https://shedevrum.ai/",
+    "source": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/12/ad/b2/12adb266-f429-8b06-ed9d-940e028ee71b/AppIcon-0-0-1x_U007epad-0-5-0-85-220.png/512x512bb.jpg"
+  },
+  {
+    "name": "Midjourney",
+    "file": "midjourney.ico",
+    "url": "https://www.midjourney.com/",
+    "source": "https://updates.midjourney.com/favicon.ico"
+  },
+  {
+    "name": "ChatGPT",
+    "file": "chatgpt.svg",
+    "url": "https://chatgpt.com/",
+    "source": "https://chatgpt.com/cdn/assets/startup-v2/optimized/assets/favicon.6a33781f61.svg"
+  },
+  {
+    "name": "Runway",
+    "file": "runway.png",
+    "url": "https://runway.com/",
+    "source": "https://runway.com/icon.png?icon.35ps9bmugbe1e.png"
+  },
+  {
+    "name": "Kling",
+    "file": "kling.png",
+    "url": "https://kling.ai/",
+    "source": "https://s16-kling.klingai.com/kos/s101/nlav112918/kling-homepage-aio/logo-180x180.png"
+  },
+  {
+    "name": "ComfyUI",
+    "file": "comfy.svg",
+    "url": "https://comfy.org/",
+    "source": "https://comfy.org/favicon.svg"
+  },
+  {
+    "name": "Claude",
+    "file": "claude.ico",
+    "url": "https://claude.ai/",
+    "source": "https://claude.ai/favicon.ico"
+  }
+]
