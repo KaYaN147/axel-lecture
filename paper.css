@@ -256,7 +256,11 @@ body,#zine,.page,.page.dark,#zine #video,#zine #site,#zine #finale,#zine #manife
 #zine #z-home-start .home-recipe-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #zine #z-home-start #homeCopyBtn{min-height:34px;padding:6px 13px;font-size:12.5px}
 #zine #z-home-start .home-tools{display:flex;flex-direction:column;gap:10px}
+#zine #z-home-start .home-svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #zine #z-home-start .home-svc{display:flex;flex-direction:column;gap:6px;padding:13px 15px;border:1px solid var(--rule);background:#faf9f4;color:var(--ink);text-decoration:none;transition:border-color .18s ease,transform .18s ease,background .18s ease}
+#zine #z-home-start .home-svc.compact{padding:11px 12px;gap:5px}
+#zine #z-home-start .home-svc.compact .home-svc-brand strong{font-size:clamp(14.5px,1.15vw,17.5px)}
+#zine #z-home-start .home-svc.compact p{font-size:clamp(12px,.9vw,13.6px);line-height:1.32}
 #zine #z-home-start .home-svc:hover{border-color:var(--ink);background:#fff;transform:translateY(-2px)}
 #zine #z-home-start .home-svc.featured{background:var(--ink);color:#f5f4ef;border-color:var(--ink);padding:15px 17px}
 #zine #z-home-start .home-svc.featured:hover{background:#1b1c1f;border-color:var(--crimson)}
@@ -273,7 +277,7 @@ body,#zine,.page,.page.dark,#zine #video,#zine #site,#zine #finale,#zine #manife
 @media(max-width:900px){
  #zine #site .site-head .z-row{gap:6px}
  #zine #site .site-head .z-btn{font-size:12px;padding:7px 10px;min-height:34px}
- #zine #site .site-cues,#zine #z-home-start .home-grid{grid-template-columns:1fr;gap:10px}
+ #zine #site .site-cues,#zine #z-home-start .home-grid,#zine #z-home-start .home-svc-grid{grid-template-columns:1fr;gap:10px}
  #zine #site .site-cues{padding-bottom:54px}
  #zine #site .site-viewport{height:clamp(420px,64svh,560px);max-height:none}
  #zine #finale{padding-bottom:84px}

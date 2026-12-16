@@ -1,931 +1,2279 @@
 <!doctype html>
 <html lang="ru">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070709">
-<meta name="description" content="Интерактивная лекция Александра Гущина «Художник и нейросеть»: процесс создания выставочного фильма, подборка инструментов, чек-лист на 15 минут и шаблоны запросов.">
-<link rel="icon" type="image/svg+xml" href="media/flame-mark.svg">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://ai.axlgch.art/">
-<meta property="og:title" content="Художник и нейросеть — интерактивная лекция · AXEL GUCH">
-<meta property="og:description" content="От замысла до выставки: разбор фильма, инструменты, чек-лист на 15 минут, сервисы для РФ и готовые шаблоны запросов.">
-<meta property="og:image" content="https://ai.axlgch.art/media/exhibition-frame.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<title>ХУДОЖНИК / НЕЙРОСЕТЬ — Интерактивная лекция · AXEL GUCH</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#070709">
+  <meta name="description"
+    content="Интерактивная лекция Александра Гущина «Художник и нейросеть»: процесс создания выставочного фильма, подборка инструментов, чек-лист на 15 минут и шаблоны запросов.">
+  <link rel="icon" type="image/svg+xml" href="media/flame-mark.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ai.axlgch.art/">
+  <meta property="og:title" content="Художник и нейросеть — интерактивная лекция · AXEL GUCH">
+  <meta property="og:description"
+    content="От замысла до выставки: разбор фильма, инструменты, чек-лист на 15 минут, сервисы для РФ и готовые шаблоны запросов.">
+  <meta property="og:image" content="https://ai.axlgch.art/media/exhibition-frame.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>ХУДОЖНИК / НЕЙРОСЕТЬ — Интерактивная лекция · AXEL GUCH</title>
 
 
 
-<style>
-@font-face{font-family:"Unbounded";font-weight:200 900;font-style:normal;src:url(fonts/unbounded-latin-wght-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-03FF,U+2000-206F,U+20AC,U+2190-21FF}
-@font-face{font-family:"Unbounded";font-weight:200 900;font-style:normal;src:url(fonts/unbounded-cyrillic-wght-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0400-04FF,U+2116}
-@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-03FF,U+2000-206F,U+20AC,U+2190-21FF}
-@font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;src:url(fonts/cormorant-garamond-cyrillic-500-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0400-04FF,U+2116}
-@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:normal;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-03FF,U+2000-206F,U+20AC,U+2190-21FF}
-@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:normal;src:url(fonts/cormorant-garamond-cyrillic-600-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0400-04FF,U+2116}
-@font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:italic;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");font-display:swap;unicode-range:U+0000-03FF,U+2000-206F,U+20AC,U+2190-21FF}
-@font-face{font-family:"Cormorant Garamond";font-weight:400;font-style:italic;src:url(fonts/cormorant-garamond-cyrillic-400-italic.woff2) format("woff2");font-display:swap;unicode-range:U+0400-04FF,U+2116}
-@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:italic;src:url(fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2");font-display:swap;unicode-range:U+0000-03FF,U+2000-206F,U+20AC,U+2190-21FF}
-@font-face{font-family:"Cormorant Garamond";font-weight:600;font-style:italic;src:url(fonts/cormorant-garamond-cyrillic-600-italic.woff2) format("woff2");font-display:swap;unicode-range:U+0400-04FF,U+2116}
-@font-face{font-family:"Cormorant Garamond";font-weight:700;font-style:italic;src:url(fonts/cormorant-garamond-latin-700-italic.woff2) format("woff2");font-display:swap;unicode-range:U+0000-03FF,U+2000-206F,U+20AC,U+2190-21FF}
-@font-face{font-family:"Cormorant Garamond";font-weight:700;font-style:italic;src:url(fonts/cormorant-garamond-cyrillic-700-italic.woff2) format("woff2");font-display:swap;unicode-range:U+0400-04FF,U+2116}
-@font-face{font-family:"IBM Plex Mono";font-weight:400;font-style:normal;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-03FF,U+2000-206F,U+20AC,U+2190-21FF}
-@font-face{font-family:"IBM Plex Mono";font-weight:400;font-style:normal;src:url(fonts/ibm-plex-mono-cyrillic-400-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0400-04FF,U+2116}
-@font-face{font-family:"IBM Plex Mono";font-weight:500;font-style:normal;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-03FF,U+2000-206F,U+20AC,U+2190-21FF}
-@font-face{font-family:"IBM Plex Mono";font-weight:500;font-style:normal;src:url(fonts/ibm-plex-mono-cyrillic-500-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0400-04FF,U+2116}
-@font-face{font-family:"IBM Plex Mono";font-weight:600;font-style:normal;src:url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0000-03FF,U+2000-206F,U+20AC,U+2190-21FF}
-@font-face{font-family:"IBM Plex Mono";font-weight:600;font-style:normal;src:url(fonts/ibm-plex-mono-cyrillic-600-normal.woff2) format("woff2");font-display:swap;unicode-range:U+0400-04FF,U+2116}
+  <style>
+    @font-face {
+      font-family: "Unbounded";
+      font-weight: 200 900;
+      font-style: normal;
+      src: url(fonts/unbounded-latin-wght-normal.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0000-03FF, U+2000-206F, U+20AC, U+2190-21FF
+    }
 
-@font-face{
-  font-family:"ManropeLocal";
-  src:url("fonts/Manrope-Variable.ttf") format("truetype");
-  font-weight:200 800;font-style:normal;font-display:swap;
-}
-:root{
-  color-scheme:light;
-  --void:#070709;
-  --ink:#0b0b0e;
-  --paper:#f2efe7;
-  --paper-warm:#e6e1d5;
-  --white:#ffffff;
-  --muted:#585650;
-  --muted-dark:#b8b5ab;
-  --cobalt:#234ee0;
-  --cobalt-hi:#6b8fff;
-  --crimson:#dc3226;
-  --ochre:#e2a829;
-  --hair:rgba(11,11,14,.2);
-  --hair-dark:rgba(242,239,231,.2);
-  --ease:cubic-bezier(.22,.8,.22,1);
-  --font-display:"Unbounded","ManropeLocal",sans-serif;
-  --font-serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
-  --font-body:"ManropeLocal",Inter,sans-serif;
-  --font-mono:"IBM Plex Mono",Consolas,monospace;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-snap-type:y proximity;background:var(--void)}
-body{
-  margin:0;background:var(--void);color:var(--ink);
-  font-family:var(--font-body);font-size:17px;line-height:1.42;
-  -webkit-font-smoothing:antialiased;overflow-x:clip;
-}
-button,a,input{font:inherit}
-button{color:inherit}
-:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
-.dark :focus-visible{outline-color:var(--cobalt-hi)}
+    @font-face {
+      font-family: "Unbounded";
+      font-weight: 200 900;
+      font-style: normal;
+      src: url(fonts/unbounded-cyrillic-wght-normal.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0400-04FF, U+2116
+    }
 
-/* =========================================================
+    @font-face {
+      font-family: "Cormorant Garamond";
+      font-weight: 500;
+      font-style: normal;
+      src: url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0000-03FF, U+2000-206F, U+20AC, U+2190-21FF
+    }
+
+    @font-face {
+      font-family: "Cormorant Garamond";
+      font-weight: 500;
+      font-style: normal;
+      src: url(fonts/cormorant-garamond-cyrillic-500-normal.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0400-04FF, U+2116
+    }
+
+    @font-face {
+      font-family: "Cormorant Garamond";
+      font-weight: 600;
+      font-style: normal;
+      src: url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0000-03FF, U+2000-206F, U+20AC, U+2190-21FF
+    }
+
+    @font-face {
+      font-family: "Cormorant Garamond";
+      font-weight: 600;
+      font-style: normal;
+      src: url(fonts/cormorant-garamond-cyrillic-600-normal.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0400-04FF, U+2116
+    }
+
+    @font-face {
+      font-family: "Cormorant Garamond";
+      font-weight: 400;
+      font-style: italic;
+      src: url(fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0000-03FF, U+2000-206F, U+20AC, U+2190-21FF
+    }
+
+    @font-face {
+      font-family: "Cormorant Garamond";
+      font-weight: 400;
+      font-style: italic;
+      src: url(fonts/cormorant-garamond-cyrillic-400-italic.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0400-04FF, U+2116
+    }
+
+    @font-face {
+      font-family: "Cormorant Garamond";
+      font-weight: 600;
+      font-style: italic;
+      src: url(fonts/cormorant-garamond-latin-600-italic.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0000-03FF, U+2000-206F, U+20AC, U+2190-21FF
+    }
+
+    @font-face {
+      font-family: "Cormorant Garamond";
+      font-weight: 600;
+      font-style: italic;
+      src: url(fonts/cormorant-garamond-cyrillic-600-italic.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0400-04FF, U+2116
+    }
+
+    @font-face {
+      font-family: "Cormorant Garamond";
+      font-weight: 700;
+      font-style: italic;
+      src: url(fonts/cormorant-garamond-latin-700-italic.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0000-03FF, U+2000-206F, U+20AC, U+2190-21FF
+    }
+
+    @font-face {
+      font-family: "Cormorant Garamond";
+      font-weight: 700;
+      font-style: italic;
+      src: url(fonts/cormorant-garamond-cyrillic-700-italic.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0400-04FF, U+2116
+    }
+
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-weight: 400;
+      font-style: normal;
+      src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0000-03FF, U+2000-206F, U+20AC, U+2190-21FF
+    }
+
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-weight: 400;
+      font-style: normal;
+      src: url(fonts/ibm-plex-mono-cyrillic-400-normal.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0400-04FF, U+2116
+    }
+
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-weight: 500;
+      font-style: normal;
+      src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0000-03FF, U+2000-206F, U+20AC, U+2190-21FF
+    }
+
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-weight: 500;
+      font-style: normal;
+      src: url(fonts/ibm-plex-mono-cyrillic-500-normal.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0400-04FF, U+2116
+    }
+
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-weight: 600;
+      font-style: normal;
+      src: url(fonts/ibm-plex-mono-latin-600-normal.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0000-03FF, U+2000-206F, U+20AC, U+2190-21FF
+    }
+
+    @font-face {
+      font-family: "IBM Plex Mono";
+      font-weight: 600;
+      font-style: normal;
+      src: url(fonts/ibm-plex-mono-cyrillic-600-normal.woff2) format("woff2");
+      font-display: swap;
+      unicode-range: U+0400-04FF, U+2116
+    }
+
+    @font-face {
+      font-family: "ManropeLocal";
+      src: url("fonts/Manrope-Variable.ttf") format("truetype");
+      font-weight: 200 800;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --void: #070709;
+      --ink: #0b0b0e;
+      --paper: #f2efe7;
+      --paper-warm: #e6e1d5;
+      --white: #ffffff;
+      --muted: #585650;
+      --muted-dark: #b8b5ab;
+      --cobalt: #234ee0;
+      --cobalt-hi: #6b8fff;
+      --crimson: #dc3226;
+      --ochre: #e2a829;
+      --hair: rgba(11, 11, 14, .2);
+      --hair-dark: rgba(242, 239, 231, .2);
+      --ease: cubic-bezier(.22, .8, .22, 1);
+      --font-display: "Unbounded", "ManropeLocal", sans-serif;
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-body: "ManropeLocal", Inter, sans-serif;
+      --font-mono: "IBM Plex Mono", Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+      background: var(--void)
+    }
+
+    body {
+      margin: 0;
+      background: var(--void);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.42;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    button,
+    a,
+    input {
+      font: inherit
+    }
+
+    button {
+      color: inherit
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--cobalt);
+      outline-offset: 3px
+    }
+
+    .dark :focus-visible {
+      outline-color: var(--cobalt-hi)
+    }
+
+    /* =========================================================
    LIVING 35MM FILM GRAIN OVERLAY (SVG NOISE)
    ========================================================= */
-.film-grain{
-  position:fixed;z-index:80;inset:-10%;width:120%;height:120%;pointer-events:none;
-  opacity:.065;mix-blend-mode:overlay;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation:grainShift .35s steps(2) infinite;
-}
-@keyframes grainShift{
-  0%{transform:translate(0,0)}
-  50%{transform:translate(-1.5%,1%)}
-  100%{transform:translate(1%,-1.5%)}
-}
+    .film-grain {
+      position: fixed;
+      z-index: 80;
+      inset: -10%;
+      width: 120%;
+      height: 120%;
+      pointer-events: none;
+      opacity: .065;
+      mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      animation: grainShift .35s steps(2) infinite;
+    }
 
-/* =========================================================
+    @keyframes grainShift {
+      0% {
+        transform: translate(0, 0)
+      }
+
+      50% {
+        transform: translate(-1.5%, 1%)
+      }
+
+      100% {
+        transform: translate(1%, -1.5%)
+      }
+    }
+
+    /* =========================================================
    GLOBAL LIVE ARTIST MARKER LAYER (DRAW OVER ANY SLIDE!)
    ========================================================= */
-#markerCanvas{
-  position:fixed;z-index:70;inset:0;width:100vw;height:100vh;
-  pointer-events:none;cursor:crosshair;
-}
-body.marker-on #markerCanvas{pointer-events:auto}
-.marker-dock{
-  position:fixed;z-index:75;left:50%;bottom:14px;transform:translateX(-50%);
-  display:flex;align-items:center;gap:6px;padding:6px 10px;
-  background:rgba(7,7,9,.9);backdrop-filter:blur(8px);
-  border:1px solid rgba(242,239,231,.25);color:var(--paper);
-  font:500 11.5px var(--font-mono);
-  opacity:0;pointer-events:none;transition:opacity .25s var(--ease);
-}
-body.marker-on .marker-dock{opacity:1;pointer-events:auto}
-.swatch{width:18px;height:18px;border:2px solid rgba(255,255,255,.45);cursor:pointer;padding:0;border-radius:50%}
-.swatch.active{border-color:#fff;transform:scale(1.16)}
+    #markerCanvas {
+      position: fixed;
+      z-index: 70;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      cursor: crosshair;
+    }
 
-/* =========================================================
+    body.marker-on #markerCanvas {
+      pointer-events: auto
+    }
+
+    .marker-dock {
+      position: fixed;
+      z-index: 75;
+      left: 50%;
+      bottom: 14px;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      background: rgba(7, 7, 9, .9);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(242, 239, 231, .25);
+      color: var(--paper);
+      font: 500 11.5px var(--font-mono);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s var(--ease);
+    }
+
+    body.marker-on .marker-dock {
+      opacity: 1;
+      pointer-events: auto
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border: 2px solid rgba(255, 255, 255, .45);
+      cursor: pointer;
+      padding: 0;
+      border-radius: 50%
+    }
+
+    .swatch.active {
+      border-color: #fff;
+      transform: scale(1.16)
+    }
+
+    /* =========================================================
    MINIMAL ZINE CHROME & VERTICAL MUSEUM SPINE
    ========================================================= */
-.progress-rail{position:fixed;z-index:65;inset:0 0 auto;height:3px;background:rgba(242,239,231,.12);pointer-events:none}
-.progress-rail span{display:block;width:0;height:100%;background:var(--crimson);transition:width .35s var(--ease)}
+    .progress-rail {
+      position: fixed;
+      z-index: 65;
+      inset: 0 0 auto;
+      height: 3px;
+      background: rgba(242, 239, 231, .12);
+      pointer-events: none
+    }
 
-.spine-rail{
-  position:fixed;z-index:45;left:14px;top:50%;
-  writing-mode:vertical-rl;text-orientation:mixed;white-space:nowrap;
-  transform:translateY(-50%) rotate(180deg);
-  font:500 10.5px/1 var(--font-mono);letter-spacing:.18em;text-transform:uppercase;
-  color:rgba(242,239,231,.62);mix-blend-mode:difference;pointer-events:none;
-  display:flex;align-items:center;gap:14px;
-}
-.spine-rail b{color:#fff;font-weight:600}
+    .progress-rail span {
+      display: block;
+      width: 0;
+      height: 100%;
+      background: var(--crimson);
+      transition: width .35s var(--ease)
+    }
 
-.hud-bar{
-  position:fixed;z-index:60;top:12px;right:18px;
-  display:flex;align-items:center;gap:6px;
-}
-.hud-btn{
-  min-height:34px;padding:5px 11px;border:1px solid rgba(242,239,231,.28);border-radius:0;
-  background:rgba(7,7,9,.82);backdrop-filter:blur(8px);color:var(--paper);
-  font:500 11.5px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;
-  transition:border-color .2s var(--ease),background .2s var(--ease),color .2s var(--ease);
-}
-.hud-btn:hover{border-color:var(--cobalt-hi);color:#fff}
-.hud-btn[aria-pressed="true"]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-.hud-btn.crimson-on[aria-pressed="true"]{background:var(--crimson);border-color:var(--crimson)}
-.hud-num{
-  padding:6px 10px;background:rgba(7,7,9,.82);color:var(--paper);
-  border:1px solid rgba(242,239,231,.18);font:600 12px var(--font-mono);letter-spacing:.08em;
-}
+    .spine-rail {
+      position: fixed;
+      z-index: 45;
+      left: 14px;
+      top: 50%;
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      white-space: nowrap;
+      transform: translateY(-50%) rotate(180deg);
+      font: 500 10.5px/1 var(--font-mono);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(242, 239, 231, .62);
+      mix-blend-mode: difference;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
 
-.toc{
-  position:fixed;z-index:68;right:18px;top:54px;width:min(390px,calc(100vw - 36px));
-  max-height:76svh;overflow:auto;padding:14px 18px;
-  background:var(--void);color:var(--paper);border:1px solid rgba(242,239,231,.3);
-  box-shadow:0 24px 64px rgba(0,0,0,.68);
-}
-.toc[hidden]{display:none}
-.toc ol{list-style:none;padding:0;margin:0}
-.toc a{
-  display:flex;gap:12px;padding:7px 0;color:var(--paper);text-decoration:none;
-  border-bottom:1px solid rgba(242,239,231,.12);font-size:13.5px;
-}
-.toc a:hover,.toc a.now{color:var(--cobalt-hi)}
-.toc .n{font:600 11px var(--font-mono);color:var(--muted-dark);width:24px;flex:0 0 24px;padding-top:2px}
+    .spine-rail b {
+      color: #fff;
+      font-weight: 600
+    }
 
-.nav-arrows{
-  position:fixed;z-index:55;right:18px;bottom:14px;display:flex;gap:6px;
-}
-.nav-arrows button{
-  width:40px;height:36px;border:1px solid rgba(242,239,231,.28);background:rgba(7,7,9,.82);
-  color:var(--paper);cursor:pointer;font:600 15px var(--font-mono);
-}
-.nav-arrows button:hover:not(:disabled){background:var(--cobalt);border-color:var(--cobalt);color:#fff}
-.nav-arrows button:disabled{opacity:.28;cursor:default}
+    .hud-bar {
+      position: fixed;
+      z-index: 60;
+      top: 12px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-/* =========================================================
+    .hud-btn {
+      min-height: 34px;
+      padding: 5px 11px;
+      border: 1px solid rgba(242, 239, 231, .28);
+      border-radius: 0;
+      background: rgba(7, 7, 9, .82);
+      backdrop-filter: blur(8px);
+      color: var(--paper);
+      font: 500 11.5px var(--font-mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color .2s var(--ease), background .2s var(--ease), color .2s var(--ease);
+    }
+
+    .hud-btn:hover {
+      border-color: var(--cobalt-hi);
+      color: #fff
+    }
+
+    .hud-btn[aria-pressed="true"] {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #fff
+    }
+
+    .hud-btn.crimson-on[aria-pressed="true"] {
+      background: var(--crimson);
+      border-color: var(--crimson)
+    }
+
+    .hud-num {
+      padding: 6px 10px;
+      background: rgba(7, 7, 9, .82);
+      color: var(--paper);
+      border: 1px solid rgba(242, 239, 231, .18);
+      font: 600 12px var(--font-mono);
+      letter-spacing: .08em;
+    }
+
+    .toc {
+      position: fixed;
+      z-index: 68;
+      right: 18px;
+      top: 54px;
+      width: min(390px, calc(100vw - 36px));
+      max-height: 76svh;
+      overflow: auto;
+      padding: 14px 18px;
+      background: var(--void);
+      color: var(--paper);
+      border: 1px solid rgba(242, 239, 231, .3);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, .68);
+    }
+
+    .toc[hidden] {
+      display: none
+    }
+
+    .toc ol {
+      list-style: none;
+      padding: 0;
+      margin: 0
+    }
+
+    .toc a {
+      display: flex;
+      gap: 12px;
+      padding: 7px 0;
+      color: var(--paper);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(242, 239, 231, .12);
+      font-size: 13.5px;
+    }
+
+    .toc a:hover,
+    .toc a.now {
+      color: var(--cobalt-hi)
+    }
+
+    .toc .n {
+      font: 600 11px var(--font-mono);
+      color: var(--muted-dark);
+      width: 24px;
+      flex: 0 0 24px;
+      padding-top: 2px
+    }
+
+    .nav-arrows {
+      position: fixed;
+      z-index: 55;
+      right: 18px;
+      bottom: 14px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .nav-arrows button {
+      width: 40px;
+      height: 36px;
+      border: 1px solid rgba(242, 239, 231, .28);
+      background: rgba(7, 7, 9, .82);
+      color: var(--paper);
+      cursor: pointer;
+      font: 600 15px var(--font-mono);
+    }
+
+    .nav-arrows button:hover:not(:disabled) {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #fff
+    }
+
+    .nav-arrows button:disabled {
+      opacity: .28;
+      cursor: default
+    }
+
+    /* =========================================================
    BASE ZINE PAGE ARCHITECTURE (EDITORIAL, ASYMMETRIC)
    ========================================================= */
-.page{
-  position:relative;min-height:100svh;display:flex;align-items:center;
-  padding:54px clamp(44px,5.2vw,84px) 46px clamp(52px,6vw,92px);
-  background:var(--paper);color:var(--ink);overflow:hidden;scroll-snap-align:start;isolation:isolate;
-}
-.page.dark{background:var(--void);color:var(--paper)}
-.present .page{height:100svh;min-height:100svh;padding:42px clamp(40px,4.5vw,76px) 38px clamp(48px,5.2vw,84px)}
-html.present,html.present body{overflow:hidden}
-.present .page:not(.active){display:none}
-.present .page.active{display:flex}
-.present .page.active.dir-next{animation:zineInNext .46s var(--ease) both}
-.present .page.active.dir-prev{animation:zineInPrev .46s var(--ease) both}
-@keyframes zineInNext{from{opacity:.2;clip-path:inset(0 0 0 6%)}to{opacity:1;clip-path:inset(0)}}
-@keyframes zineInPrev{from{opacity:.2;clip-path:inset(0 6% 0 0)}to{opacity:1;clip-path:inset(0)}}
+    .page {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 54px clamp(44px, 5.2vw, 84px) 46px clamp(52px, 6vw, 92px);
+      background: var(--paper);
+      color: var(--ink);
+      overflow: hidden;
+      scroll-snap-align: start;
+      isolation: isolate;
+    }
 
-.stage{position:relative;z-index:2;width:min(100%,1240px);margin-inline:auto}
+    .page.dark {
+      background: var(--void);
+      color: var(--paper)
+    }
 
-/* Editorial Typography Pair: Unbounded + Cormorant Garamond Italic + IBM Plex Mono */
-.kicker{
-  display:inline-flex;align-items:center;gap:10px;margin:0 0 12px;
-  font:500 11px/1.2 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cobalt);
-}
-.dark .kicker{color:var(--cobalt-hi)}
-.kicker.red{color:var(--crimson)}
-.kicker:before{content:"";width:22px;height:2px;background:currentColor}
+    .present .page {
+      height: 100svh;
+      min-height: 100svh;
+      padding: 42px clamp(40px, 4.5vw, 76px) 38px clamp(48px, 5.2vw, 84px)
+    }
 
-h1,h2,h3,p{margin-top:0}
-.z-title{
-  font-family:var(--font-display);font-weight:900;text-transform:uppercase;
-  letter-spacing:-.04em;line-height:.92;font-size:clamp(34px,4.5vw,68px);margin-bottom:14px;
-}
-.z-title em{
-  font-family:var(--font-serif);font-style:italic;font-weight:600;text-transform:none;
-  letter-spacing:-.01em;font-size:1.22em;line-height:.88;color:var(--cobalt);
-}
-.dark .z-title em{color:var(--cobalt-hi)}
-.z-title em.red{color:var(--crimson)}
-.z-lead{
-  font-family:var(--font-serif);font-size:clamp(22px,2.2vw,31px);line-height:1.24;font-weight:500;
-  max-width:44ch;color:var(--ink);margin-bottom:16px;
-}
-.dark .z-lead{color:#e8e5dc}
-.z-mono{font:500 11.5px/1.45 var(--font-mono);letter-spacing:.05em;color:var(--muted)}
-.dark .z-mono{color:var(--muted-dark)}
+    html.present,
+    html.present body {
+      overflow: hidden
+    }
 
-/* Avant-garde Buttons & Tape Labels */
-.z-btn{
-  display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:7px 14px;
-  border:1.5px solid currentColor;border-radius:0;background:transparent;cursor:pointer;
-  font:600 12px var(--font-mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
-  transition:background .18s var(--ease),color .18s var(--ease),border-color .18s var(--ease);
-}
-.z-btn:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.dark .z-btn:hover{background:var(--paper);color:var(--void);border-color:var(--paper)}
-.z-btn.fill,.z-btn[aria-pressed="true"]{background:var(--cobalt);color:#fff;border-color:var(--cobalt)}
-.z-btn.red,.z-btn.red[aria-pressed="true"]{background:var(--crimson);color:#fff;border-color:var(--crimson)}
-.z-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .present .page:not(.active) {
+      display: none
+    }
 
-/* Diagonal suprematist accent strips */
-.sup-bar{position:absolute;pointer-events:none;z-index:0}
+    .present .page.active {
+      display: flex
+    }
 
-/* =========================================================
+    .present .page.active.dir-next {
+      animation: zineInNext .46s var(--ease) both
+    }
+
+    .present .page.active.dir-prev {
+      animation: zineInPrev .46s var(--ease) both
+    }
+
+    @keyframes zineInNext {
+      from {
+        opacity: .2;
+        clip-path: inset(0 0 0 6%)
+      }
+
+      to {
+        opacity: 1;
+        clip-path: inset(0)
+      }
+    }
+
+    @keyframes zineInPrev {
+      from {
+        opacity: .2;
+        clip-path: inset(0 6% 0 0)
+      }
+
+      to {
+        opacity: 1;
+        clip-path: inset(0)
+      }
+    }
+
+    .stage {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 1240px);
+      margin-inline: auto
+    }
+
+    /* Editorial Typography Pair: Unbounded + Cormorant Garamond Italic + IBM Plex Mono */
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 12px;
+      font: 500 11px/1.2 var(--font-mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--cobalt);
+    }
+
+    .dark .kicker {
+      color: var(--cobalt-hi)
+    }
+
+    .kicker.red {
+      color: var(--crimson)
+    }
+
+    .kicker:before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: currentColor
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0
+    }
+
+    .z-title {
+      font-family: var(--font-display);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -.04em;
+      line-height: .92;
+      font-size: clamp(34px, 4.5vw, 68px);
+      margin-bottom: 14px;
+    }
+
+    .z-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: -.01em;
+      font-size: 1.22em;
+      line-height: .88;
+      color: var(--cobalt);
+    }
+
+    .dark .z-title em {
+      color: var(--cobalt-hi)
+    }
+
+    .z-title em.red {
+      color: var(--crimson)
+    }
+
+    .z-lead {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.2vw, 31px);
+      line-height: 1.24;
+      font-weight: 500;
+      max-width: 44ch;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+
+    .dark .z-lead {
+      color: #e8e5dc
+    }
+
+    .z-mono {
+      font: 500 11.5px/1.45 var(--font-mono);
+      letter-spacing: .05em;
+      color: var(--muted)
+    }
+
+    .dark .z-mono {
+      color: var(--muted-dark)
+    }
+
+    /* Avant-garde Buttons & Tape Labels */
+    .z-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 7px 14px;
+      border: 1.5px solid currentColor;
+      border-radius: 0;
+      background: transparent;
+      cursor: pointer;
+      font: 600 12px var(--font-mono);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+    }
+
+    .z-btn:hover {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink)
+    }
+
+    .dark .z-btn:hover {
+      background: var(--paper);
+      color: var(--void);
+      border-color: var(--paper)
+    }
+
+    .z-btn.fill,
+    .z-btn[aria-pressed="true"] {
+      background: var(--cobalt);
+      color: #fff;
+      border-color: var(--cobalt)
+    }
+
+    .z-btn.red,
+    .z-btn.red[aria-pressed="true"] {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson)
+    }
+
+    .z-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center
+    }
+
+    /* Diagonal suprematist accent strips */
+    .sup-bar {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0
+    }
+
+    /* =========================================================
    01. SHOWSTOPPER #1: REAL-TIME ALGORITHMIC DITHER COVER
    ========================================================= */
-.page.cover{padding:0}
-#ditherCanvas{
-  position:absolute;inset:0;width:100%;height:100%;display:block;cursor:none;
-}
-.cover-scrim{
-  position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(100deg,rgba(7,7,9,.86) 0%,rgba(7,7,9,.46) 46%,rgba(7,7,9,.14) 100%),
-             linear-gradient(180deg,rgba(7,7,9,.3) 0%,transparent 35%,rgba(7,7,9,.84) 100%);
-}
-.cover-stage{
-  position:relative;z-index:3;width:min(100%,1240px);margin-inline:auto;
-  min-height:100svh;padding:56px clamp(44px,5vw,76px) 36px clamp(52px,6vw,88px);
-  display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;
-}
-.cover-stage button,.cover-stage a{pointer-events:auto}
-.cover-mega{
-  font-family:var(--font-display);font-weight:900;text-transform:uppercase;
-  letter-spacing:-.045em;line-height:.86;font-size:clamp(46px,6.8vw,102px);margin:0 0 12px;
-}
-.cover-mega .serif-sub{
-  display:block;font-family:var(--font-serif);font-style:italic;font-weight:600;text-transform:none;
-  letter-spacing:-.01em;font-size:1.14em;color:var(--cobalt-hi);margin-top:4px;
-}
-.cover-cursor-ring{
-  position:fixed;z-index:50;width:130px;height:130px;border:1.5px solid rgba(242,239,231,.75);
-  border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);
-  display:grid;place-items:center;opacity:0;transition:opacity .2s ease;mix-blend-mode:difference;
-}
-.cover-cursor-ring span{font:600 9.5px var(--font-mono);letter-spacing:.12em;color:#fff}
-.cover-bottom{
-  display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;
-  padding:14px 96px 0 0;border-top:1px solid rgba(242,239,231,.25);
-}
+    .page.cover {
+      padding: 0
+    }
 
-/* =========================================================
+    #ditherCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: none;
+    }
+
+    .cover-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(100deg, rgba(7, 7, 9, .86) 0%, rgba(7, 7, 9, .46) 46%, rgba(7, 7, 9, .14) 100%),
+        linear-gradient(180deg, rgba(7, 7, 9, .3) 0%, transparent 35%, rgba(7, 7, 9, .84) 100%);
+    }
+
+    .cover-stage {
+      position: relative;
+      z-index: 3;
+      width: min(100%, 1240px);
+      margin-inline: auto;
+      min-height: 100svh;
+      padding: 56px clamp(44px, 5vw, 76px) 36px clamp(52px, 6vw, 88px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .cover-stage button,
+    .cover-stage a {
+      pointer-events: auto
+    }
+
+    .cover-mega {
+      font-family: var(--font-display);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -.045em;
+      line-height: .86;
+      font-size: clamp(46px, 6.8vw, 102px);
+      margin: 0 0 12px;
+    }
+
+    .cover-mega .serif-sub {
+      display: block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 600;
+      text-transform: none;
+      letter-spacing: -.01em;
+      font-size: 1.14em;
+      color: var(--cobalt-hi);
+      margin-top: 4px;
+    }
+
+    .cover-cursor-ring {
+      position: fixed;
+      z-index: 50;
+      width: 130px;
+      height: 130px;
+      border: 1.5px solid rgba(242, 239, 231, .75);
+      border-radius: 50%;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      transition: opacity .2s ease;
+      mix-blend-mode: difference;
+    }
+
+    .cover-cursor-ring span {
+      font: 600 9.5px var(--font-mono);
+      letter-spacing: .12em;
+      color: #fff
+    }
+
+    .cover-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 14px;
+      padding: 14px 96px 0 0;
+      border-top: 1px solid rgba(242, 239, 231, .25);
+    }
+
+    /* =========================================================
    02. EDITORIAL ASYMMETRIC COLLAGE: ABOUT THE ARTIST
    ========================================================= */
-.collage-bio{
-  display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.25fr);gap:clamp(24px,4vw,54px);align-items:center;
-}
-.collage-stack{position:relative;height:min(490px,68vh)}
-.c-photo{
-  position:absolute;margin:0;background:#111;border:0;padding:0;cursor:zoom-in;
-  box-shadow:0 22px 48px rgba(7,7,9,.22);overflow:hidden;transition:transform .4s var(--ease),z-index 0s;
-}
-.c-photo img{display:block;width:100%;height:100%;object-fit:cover}
-.c-photo.p1{left:0;top:2%;width:52%;height:84%;transform:rotate(-2.2deg);z-index:2}
-.c-photo.p2{right:0;top:0;width:54%;height:52%;transform:rotate(1.8deg);z-index:1}
-.c-photo.p3{right:6%;bottom:0;width:48%;height:48%;transform:rotate(-1.5deg);z-index:3;border:4px solid var(--paper)}
-.c-photo:hover{transform:rotate(0deg) scale(1.03);z-index:10}
-.c-photo span{
-  position:absolute;left:8px;bottom:8px;padding:3px 7px;background:var(--void);color:var(--paper);
-  font:500 10px var(--font-mono);letter-spacing:.08em;
-}
-.tape{
-  position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);
-  width:76px;height:20px;background:rgba(226,168,41,.55);backdrop-filter:blur(1px);z-index:4;pointer-events:none;
-}
+    .collage-bio {
+      display: grid;
+      grid-template-columns: minmax(0, .84fr) minmax(0, 1.25fr);
+      gap: clamp(24px, 4vw, 54px);
+      align-items: center;
+    }
 
-/* =========================================================
+    .collage-stack {
+      position: relative;
+      height: min(490px, 68vh)
+    }
+
+    .c-photo {
+      position: absolute;
+      margin: 0;
+      background: #111;
+      border: 0;
+      padding: 0;
+      cursor: zoom-in;
+      box-shadow: 0 22px 48px rgba(7, 7, 9, .22);
+      overflow: hidden;
+      transition: transform .4s var(--ease), z-index 0s;
+    }
+
+    .c-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .c-photo.p1 {
+      left: 0;
+      top: 2%;
+      width: 52%;
+      height: 84%;
+      transform: rotate(-2.2deg);
+      z-index: 2
+    }
+
+    .c-photo.p2 {
+      right: 0;
+      top: 0;
+      width: 54%;
+      height: 52%;
+      transform: rotate(1.8deg);
+      z-index: 1
+    }
+
+    .c-photo.p3 {
+      right: 6%;
+      bottom: 0;
+      width: 48%;
+      height: 48%;
+      transform: rotate(-1.5deg);
+      z-index: 3;
+      border: 4px solid var(--paper)
+    }
+
+    .c-photo:hover {
+      transform: rotate(0deg) scale(1.03);
+      z-index: 10
+    }
+
+    .c-photo span {
+      position: absolute;
+      left: 8px;
+      bottom: 8px;
+      padding: 3px 7px;
+      background: var(--void);
+      color: var(--paper);
+      font: 500 10px var(--font-mono);
+      letter-spacing: .08em;
+    }
+
+    .tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 76px;
+      height: 20px;
+      background: rgba(226, 168, 41, .55);
+      backdrop-filter: blur(1px);
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    /* =========================================================
    03. MONUMENTAL AVANT-GARDE MANIFESTO (NO CARDS)
    ========================================================= */
-.av-manifesto{position:relative;max-width:1140px}
-.av-manifesto .z-title{font-size:clamp(40px,5.6vw,84px);line-height:.9}
-.av-cols{
-  display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,76px);
-  margin-top:26px;padding-top:20px;border-top:2px solid var(--hair-dark);
-}
-.av-cols p{font-family:var(--font-serif);font-size:clamp(22px,2.1vw,29px);line-height:1.28;margin:6px 0 0;color:#ece9df}
+    .av-manifesto {
+      position: relative;
+      max-width: 1140px
+    }
 
-/* =========================================================
+    .av-manifesto .z-title {
+      font-size: clamp(40px, 5.6vw, 84px);
+      line-height: .9
+    }
+
+    .av-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(24px, 5vw, 76px);
+      margin-top: 26px;
+      padding-top: 20px;
+      border-top: 2px solid var(--hair-dark);
+    }
+
+    .av-cols p {
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 2.1vw, 29px);
+      line-height: 1.28;
+      margin: 6px 0 0;
+      color: #ece9df
+    }
+
+    /* =========================================================
    04. VIDEO SCREENING + REAL PROCESS COLLAGE ("СКВОЗЬ ВРЕМЯ")
    ========================================================= */
-.cinema-split{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(20px,3vw,42px);align-items:center}
-.video-box{position:relative;aspect-ratio:16/9;background:#030406;border:1px solid var(--hair-dark);overflow:hidden}
-.video-box video{display:block;width:100%;height:100%;object-fit:contain}
+    .cinema-split {
+      display: grid;
+      grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr);
+      gap: clamp(20px, 3vw, 42px);
+      align-items: center
+    }
 
-/* =========================================================
+    .video-box {
+      position: relative;
+      aspect-ratio: 16/9;
+      background: #030406;
+      border: 1px solid var(--hair-dark);
+      overflow: hidden
+    }
+
+    .video-box video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain
+    }
+
+    /* =========================================================
    05. SHOWSTOPPER #2: FREE-DRAG ARTIST STUDIO DESK (DISCIPLINE)
    ========================================================= */
-.desk-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:10px}
-.desk-surface{
-  position:relative;width:100%;height:min(475px,66vh);
-  background:
-    radial-gradient(circle at 20% 25%,rgba(35,78,224,.09),transparent 42%),
-    radial-gradient(circle at 82% 76%,rgba(220,50,38,.09),transparent 40%),
-    repeating-linear-gradient(0deg,transparent 0,transparent 31px,rgba(242,239,231,.05) 31px,rgba(242,239,231,.05) 32px),
-    repeating-linear-gradient(90deg,transparent 0,transparent 31px,rgba(242,239,231,.05) 31px,rgba(242,239,231,.05) 32px),
-    #101116;
-  border:1px solid rgba(242,239,231,.24);overflow:hidden;user-select:none;touch-action:none;
-}
-.desk-hint{
-  position:absolute;left:14px;bottom:10px;z-index:1;pointer-events:none;
-  font:500 11px var(--font-mono);letter-spacing:.08em;color:rgba(242,239,231,.55);
-}
-.desk-item{
-  position:absolute;cursor:grab;touch-action:none;
-  transition:box-shadow .2s ease;
-}
-.desk-item:active{cursor:grabbing;box-shadow:0 26px 56px rgba(0,0,0,.62)}
-.polaroid{
-  width:210px;padding:9px 9px 26px;background:var(--paper);color:var(--ink);
-  box-shadow:0 16px 36px rgba(0,0,0,.48);
-}
-.polaroid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;pointer-events:none}
-.polaroid small{display:block;margin-top:7px;font:600 10px/1.25 var(--font-mono);letter-spacing:.05em;color:var(--ink)}
-.polaroid.slot-photo{
-  background:#1a1c24;color:var(--paper);border:1.5px dashed var(--cobalt-hi);padding:12px;width:218px;
-}
-.polaroid.slot-photo .slot-inner{
-  aspect-ratio:4/3;border:1px dashed rgba(242,239,231,.28);display:grid;place-items:center;text-align:center;
-  padding:10px;font:500 11px/1.35 var(--font-mono);color:#c9c6bc;
-}
-.sticky-note{
-  width:230px;padding:15px 16px;background:var(--ochre);color:var(--void);
-  box-shadow:0 14px 32px rgba(0,0,0,.42);
-}
-.sticky-note.crimson{background:var(--crimson);color:#fff}
-.sticky-note.cobalt{background:var(--cobalt);color:#fff}
-.sticky-note b{display:block;font:600 10px var(--font-mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;opacity:.82}
-.sticky-note p{margin:0;font-family:var(--font-serif);font-size:20px;line-height:1.18;font-weight:600}
+    .desk-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px 24px;
+      margin-bottom: 10px
+    }
 
-/* =========================================================
+    .desk-surface {
+      position: relative;
+      width: 100%;
+      height: min(475px, 66vh);
+      background:
+        radial-gradient(circle at 20% 25%, rgba(35, 78, 224, .09), transparent 42%),
+        radial-gradient(circle at 82% 76%, rgba(220, 50, 38, .09), transparent 40%),
+        repeating-linear-gradient(0deg, transparent 0, transparent 31px, rgba(242, 239, 231, .05) 31px, rgba(242, 239, 231, .05) 32px),
+        repeating-linear-gradient(90deg, transparent 0, transparent 31px, rgba(242, 239, 231, .05) 31px, rgba(242, 239, 231, .05) 32px),
+        #101116;
+      border: 1px solid rgba(242, 239, 231, .24);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .desk-hint {
+      position: absolute;
+      left: 14px;
+      bottom: 10px;
+      z-index: 1;
+      pointer-events: none;
+      font: 500 11px var(--font-mono);
+      letter-spacing: .08em;
+      color: rgba(242, 239, 231, .55);
+    }
+
+    .desk-item {
+      position: absolute;
+      cursor: grab;
+      touch-action: none;
+      transition: box-shadow .2s ease;
+    }
+
+    .desk-item:active {
+      cursor: grabbing;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, .62)
+    }
+
+    .polaroid {
+      width: 210px;
+      padding: 9px 9px 26px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, .48);
+    }
+
+    .polaroid img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      pointer-events: none
+    }
+
+    .polaroid small {
+      display: block;
+      margin-top: 7px;
+      font: 600 10px/1.25 var(--font-mono);
+      letter-spacing: .05em;
+      color: var(--ink)
+    }
+
+    .polaroid.slot-photo {
+      background: #1a1c24;
+      color: var(--paper);
+      border: 1.5px dashed var(--cobalt-hi);
+      padding: 12px;
+      width: 218px;
+    }
+
+    .polaroid.slot-photo .slot-inner {
+      aspect-ratio: 4/3;
+      border: 1px dashed rgba(242, 239, 231, .28);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 10px;
+      font: 500 11px/1.35 var(--font-mono);
+      color: #c9c6bc;
+    }
+
+    .sticky-note {
+      width: 230px;
+      padding: 15px 16px;
+      background: var(--ochre);
+      color: var(--void);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, .42);
+    }
+
+    .sticky-note.crimson {
+      background: var(--crimson);
+      color: #fff
+    }
+
+    .sticky-note.cobalt {
+      background: var(--cobalt);
+      color: #fff
+    }
+
+    .sticky-note b {
+      display: block;
+      font: 600 10px var(--font-mono);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      opacity: .82
+    }
+
+    .sticky-note p {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      line-height: 1.18;
+      font-weight: 600
+    }
+
+    /* =========================================================
    06. SHOWSTOPPER #3: REAL 2D RIGID-BODY PHYSICS AVALANCHE
    ========================================================= */
-.physics-theater{
-  position:relative;width:100%;height:min(460px,64vh);
-  background:#090a0e;border:2px solid var(--ink);overflow:hidden;
-}
-#physicsCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;z-index:3}
-.phys-counter-bg{
-  position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  pointer-events:none;z-index:1;text-align:center;padding:20px;
-  transition:opacity .45s var(--ease);
-}
-.physics-theater.silence .phys-counter-bg{opacity:0}
-.phys-big-num{
-  font-family:var(--font-display);font-weight:900;font-size:clamp(54px,8vw,116px);line-height:.88;
-  color:rgba(220,50,38,.26);letter-spacing:-.04em;
-}
-.phys-big-sub{font:500 12px var(--font-mono);letter-spacing:.12em;color:rgba(242,239,231,.55);margin-top:8px;text-transform:uppercase}
+    .physics-theater {
+      position: relative;
+      width: 100%;
+      height: min(460px, 64vh);
+      background: #090a0e;
+      border: 2px solid var(--ink);
+      overflow: hidden;
+    }
 
-.phys-spotlight{
-  position:absolute;inset:0;z-index:2;display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,.86fr);
-  gap:28px;align-items:center;padding:24px 30px;
-  background:radial-gradient(circle at 30% 50%,rgba(35,78,224,.22),#070709 66%);
-  opacity:0;transform:scale(1.03);pointer-events:none;
-  transition:opacity .6s var(--ease) .18s,transform .6s var(--ease) .18s;
-}
-.physics-theater.silence .phys-spotlight{opacity:1;transform:none;pointer-events:auto}
-.phys-art{position:relative;overflow:hidden;border:1px solid rgba(242,239,231,.26)}
-.phys-art img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
-.phys-caption{
-  position:absolute;left:14px;bottom:14px;padding:8px 14px;background:rgba(7,7,9,.92);color:#fff;
-  border-left:3px solid var(--cobalt-hi);font-family:var(--font-serif);font-style:italic;font-size:24px;
-  opacity:0;transform:translateY(10px);transition:opacity .45s var(--ease),transform .45s var(--ease);
-}
-.phys-caption.shown{opacity:1;transform:none}
-.phys-plaque{
-  padding:14px 16px;background:var(--paper);color:var(--ink);border-left:4px solid var(--cobalt);
-  opacity:0;transform:translateY(8px);transition:opacity .45s var(--ease),transform .45s var(--ease);
-}
-.phys-plaque.shown{opacity:1;transform:none}
-.phys-plaque small{display:block;font:600 10.5px var(--font-mono);color:var(--cobalt);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
-.phys-plaque p{margin:0;font-size:14px;line-height:1.4}
+    #physicsCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+      z-index: 3
+    }
 
-/* =========================================================
+    .phys-counter-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+      text-align: center;
+      padding: 20px;
+      transition: opacity .45s var(--ease);
+    }
+
+    .physics-theater.silence .phys-counter-bg {
+      opacity: 0
+    }
+
+    .phys-big-num {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(54px, 8vw, 116px);
+      line-height: .88;
+      color: rgba(220, 50, 38, .26);
+      letter-spacing: -.04em;
+    }
+
+    .phys-big-sub {
+      font: 500 12px var(--font-mono);
+      letter-spacing: .12em;
+      color: rgba(242, 239, 231, .55);
+      margin-top: 8px;
+      text-transform: uppercase
+    }
+
+    .phys-spotlight {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, .86fr);
+      gap: 28px;
+      align-items: center;
+      padding: 24px 30px;
+      background: radial-gradient(circle at 30% 50%, rgba(35, 78, 224, .22), #070709 66%);
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+      transition: opacity .6s var(--ease) .18s, transform .6s var(--ease) .18s;
+    }
+
+    .physics-theater.silence .phys-spotlight {
+      opacity: 1;
+      transform: none;
+      pointer-events: auto
+    }
+
+    .phys-art {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(242, 239, 231, .26)
+    }
+
+    .phys-art img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover
+    }
+
+    .phys-caption {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      padding: 8px 14px;
+      background: rgba(7, 7, 9, .92);
+      color: #fff;
+      border-left: 3px solid var(--cobalt-hi);
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 24px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .45s var(--ease), transform .45s var(--ease);
+    }
+
+    .phys-caption.shown {
+      opacity: 1;
+      transform: none
+    }
+
+    .phys-plaque {
+      padding: 14px 16px;
+      background: var(--paper);
+      color: var(--ink);
+      border-left: 4px solid var(--cobalt);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity .45s var(--ease), transform .45s var(--ease);
+    }
+
+    .phys-plaque.shown {
+      opacity: 1;
+      transform: none
+    }
+
+    .phys-plaque small {
+      display: block;
+      font: 600 10.5px var(--font-mono);
+      color: var(--cobalt);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 4px
+    }
+
+    .phys-plaque p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.4
+    }
+
+    /* =========================================================
    07. TIME-WIPE EVOLUTION OF AXLGCH.ART (EDITORIAL)
    ========================================================= */
-.evo-zine{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,.8fr);gap:clamp(20px,3vw,42px);align-items:center}
-.wipe-box{
-  position:relative;aspect-ratio:16/9.6;background:var(--void);border:2px solid var(--ink);
-  overflow:hidden;user-select:none;touch-action:none;cursor:ew-resize;
-}
-.wipe-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;pointer-events:none}
-.wipe-line{position:absolute;inset-block:0;width:2px;background:#fff;box-shadow:0 0 16px rgba(35,78,224,.95);pointer-events:none;z-index:5}
-.wipe-knob{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  width:36px;height:36px;background:var(--cobalt);color:#fff;border:2px solid #fff;
-  display:grid;place-items:center;font:700 12px var(--font-mono);
-}
-.wipe-tag{
-  position:absolute;top:12px;z-index:4;padding:4px 9px;background:rgba(7,7,9,.85);color:var(--paper);
-  font:600 10.5px var(--font-mono);letter-spacing:.08em;text-transform:uppercase;pointer-events:none;
-}
-.wipe-tag.l{left:12px;border-left:2px solid var(--paper)}
-.wipe-tag.r{right:12px;border-right:2px solid var(--cobalt-hi)}
+    .evo-zine {
+      display: grid;
+      grid-template-columns: minmax(0, 1.42fr) minmax(0, .8fr);
+      gap: clamp(20px, 3vw, 42px);
+      align-items: center
+    }
 
-/* =========================================================
+    .wipe-box {
+      position: relative;
+      aspect-ratio: 16/9.6;
+      background: var(--void);
+      border: 2px solid var(--ink);
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+    }
+
+    .wipe-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      pointer-events: none
+    }
+
+    .wipe-line {
+      position: absolute;
+      inset-block: 0;
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 16px rgba(35, 78, 224, .95);
+      pointer-events: none;
+      z-index: 5
+    }
+
+    .wipe-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      background: var(--cobalt);
+      color: #fff;
+      border: 2px solid #fff;
+      display: grid;
+      place-items: center;
+      font: 700 12px var(--font-mono);
+    }
+
+    .wipe-tag {
+      position: absolute;
+      top: 12px;
+      z-index: 4;
+      padding: 4px 9px;
+      background: rgba(7, 7, 9, .85);
+      color: var(--paper);
+      font: 600 10.5px var(--font-mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      pointer-events: none;
+    }
+
+    .wipe-tag.l {
+      left: 12px;
+      border-left: 2px solid var(--paper)
+    }
+
+    .wipe-tag.r {
+      right: 12px;
+      border-right: 2px solid var(--cobalt-hi)
+    }
+
+    /* =========================================================
    08. EDITORIAL PHOTO SLOTS (WAITING FOR REAL PHOTOS — NO LAME CANVAS)
    ========================================================= */
-.slots-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:16px}
-.film-slot{
-  position:relative;padding:14px;background:#121319;border:1px solid rgba(242,239,231,.22);
-  display:flex;flex-direction:column;gap:10px;
-}
-.film-frame{
-  aspect-ratio:4/3;border:1.5px dashed rgba(107,143,255,.55);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;padding:16px;gap:8px;
-  background:radial-gradient(circle at 50% 45%,rgba(35,78,224,.15),transparent 65%);
-}
-.film-frame strong{font-family:var(--font-display);font-size:15px;color:#fff;text-transform:uppercase}
-.film-frame span{font:500 11px/1.4 var(--font-mono);color:var(--muted-dark)}
+    .slots-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 16px
+    }
 
-/* =========================================================
+    .film-slot {
+      position: relative;
+      padding: 14px;
+      background: #121319;
+      border: 1px solid rgba(242, 239, 231, .22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .film-frame {
+      aspect-ratio: 4/3;
+      border: 1.5px dashed rgba(107, 143, 255, .55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      gap: 8px;
+      background: radial-gradient(circle at 50% 45%, rgba(35, 78, 224, .15), transparent 65%);
+    }
+
+    .film-frame strong {
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: #fff;
+      text-transform: uppercase
+    }
+
+    .film-frame span {
+      font: 500 11px/1.4 var(--font-mono);
+      color: var(--muted-dark)
+    }
+
+    /* =========================================================
    09. FINALE + REAL SCANNABLE QR CODE
    ========================================================= */
-.finale-zine{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.76fr);gap:clamp(24px,4vw,56px);align-items:center}
-.qr-zine{
-  padding:22px;background:#fff;color:var(--ink);border:2px solid var(--ink);
-  display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
-  box-shadow:10px 10px 0 var(--cobalt);
-}
-.qr-zine canvas{display:block;width:210px;height:210px;image-rendering:pixelated}
+    .finale-zine {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(260px, .76fr);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center
+    }
 
-/* Lightbox */
-.lightbox{position:fixed;z-index:90;inset:0;background:rgba(7,7,9,.94);display:grid;place-items:center;padding:24px}
-.lightbox[hidden]{display:none}
-.lightbox img{max-width:90vw;max-height:80vh;object-fit:contain;border:1px solid rgba(242,239,231,.2)}
-.lightbox figcaption{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:10px;color:var(--paper);font:500 12px var(--font-mono)}
+    .qr-zine {
+      padding: 22px;
+      background: #fff;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      box-shadow: 10px 10px 0 var(--cobalt);
+    }
 
-@media (max-height:760px) and (min-width:900px){
-  .z-title{font-size:clamp(30px,3.8vw,54px);margin-bottom:10px}
-  .z-lead{font-size:clamp(19px,1.8vw,25px);margin-bottom:12px}
-  .cover-mega{font-size:clamp(44px,6.2vw,86px)}
-  .collage-stack{height:440px}
-  .desk-surface{height:450px}
-  .physics-theater{height:430px}
-  .qr-zine canvas{width:190px;height:190px}
-}
-@media (max-width:899px){
-  .spine-rail{display:none}
-  .page{padding:64px 20px 64px}
-  .collage-bio,.av-cols,.cinema-split,.phys-spotlight,.evo-zine,.slots-row,.finale-zine{grid-template-columns:1fr;gap:18px}
-  .collage-stack{height:380px}
-  .desk-surface{height:420px}
-  html.present,html.present body{overflow:auto}
-  .present .page{height:auto;min-height:100svh}
-}
-@media (prefers-reduced-motion:reduce){
-  *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
-  .film-grain{animation:none}
-}
-</style>
-<link rel="stylesheet" href="inserts.css">
-<link rel="stylesheet" href="edition.css">
-<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="paper.css"><link rel="stylesheet" href="filmwork.css"><script src="assets.js"></script><style>
-#cover .cover-art{position:absolute;inset:0 0 0 23.7%;pointer-events:none;overflow:hidden;mask-image:linear-gradient(to right,transparent 0%,#0002 13%,#000 42%);z-index:0}
-#cover .cover-art img{position:absolute;inset:0;width:100vw;max-width:none;height:100%;object-fit:cover;object-position:center}
-#cover .cover-art{mask-image:linear-gradient(to right,transparent 10%,#0002 28%,#000 61%);mix-blend-mode:multiply}
-#cover .cover-mono{filter:grayscale(1) contrast(1.4)}
-#cover .cover-color{mask-image:radial-gradient(ellipse 250px 230px at var(--px,-1000px) var(--py,-1000px),#000 0%,#000 24%,#0009 48%,transparent 76%);opacity:0;transition:opacity .45s}
-#cover .cover-art.hover-color .cover-color,#cover .cover-art.all-color .cover-color{opacity:1}
-#cover .cover-art.all-color .cover-color{mask-image:none}
-#cover .cover-bottom{justify-content:flex-start;padding-right:14vw}
-#cover .cover-cursor-ring{display:none}
-@media(max-width:800px){
- #cover .cover-art{inset:22% 0 2%;mask-image:linear-gradient(to bottom,transparent 0%,#0003 20%,#000 53%)}
- #cover .cover-art img{object-fit:cover;object-position:center}
- #cover .cover-bottom{padding:14px 4vw;min-height:68px;justify-content:center}
- #cover .cover-bottom .filmstrip{display:flex;gap:1.2vw}
- #cover .cover-bottom .filmstrip img{width:11vw}
-}
-@media(prefers-reduced-motion:reduce){#cover .cover-color{transition:none}}
-</style><link rel="stylesheet" href="author.css"><link rel="stylesheet" href="inspect.css"><link rel="stylesheet" href="chapter.css"><link rel=stylesheet href=notebook.css><style>
-#cover .cover-art{inset:0;z-index:0;isolation:isolate;mix-blend-mode:normal;background:transparent;-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 46%,rgba(0,0,0,.22) 56%,#000 72%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.08) 46%,rgba(0,0,0,.22) 56%,#000 72%)}
-#coverMotion{display:block;width:148%;height:100%;object-fit:cover;object-position:66.2% center;position:absolute;left:-24%;top:0;max-width:none;pointer-events:none}
-#cover .cover-art::after{content:"";position:absolute;inset:0;background:#14161942;-webkit-backdrop-filter:grayscale(1) brightness(.8);backdrop-filter:grayscale(1) brightness(.8);-webkit-mask-image:radial-gradient(ellipse 23vw 46% at var(--px,75%) var(--py,50%),transparent 16%,#000 99%);mask-image:radial-gradient(ellipse 23vw 46% at var(--px,75%) var(--py,50%),transparent 16%,#000 99%);transition:opacity .45s}
-#cover .cover-art::before{content:"";position:absolute;inset:0;z-index:1;background:#14161942;-webkit-backdrop-filter:grayscale(1) brightness(.8);backdrop-filter:grayscale(1) brightness(.8);-webkit-mask-image:radial-gradient(ellipse 23vw 46% at var(--px,75%) var(--py,50%),black 16%,transparent 99%);mask-image:radial-gradient(ellipse 23vw 46% at var(--px,75%) var(--py,50%),black 16%,transparent 99%);transition:opacity .35s}
-#cover .cover-art.hover-color::before,#cover .cover-art.all-color::before,#cover .cover-art.all-color::after{opacity:0}
-#cover .cover-stage{position:relative;z-index:4}
-#cover .hero-copy{margin:0}
-#cover .cover-mega{letter-spacing:-.055em;font-size:min(8vw,15vh);line-height:1;margin:0 0 3.6vh}
-#cover .cover-mega span{white-space:nowrap;color:#d92d1b}
-#cover .tagline{margin:0;letter-spacing:-.042em}
-#cover .event{margin:0 0 4.5vh}
-@media(max-aspect-ratio:1/1){
- #cover .cover-stage{justify-content:flex-start;padding:9vh 5vw 0}
- #cover .cover-art{inset:38% 0 0;-webkit-mask-image:linear-gradient(transparent,#000 34%);mask-image:linear-gradient(transparent,#000 34%)}
- #coverMotion{width:100%;left:0;object-position:68% center}
- #cover .cover-mega{font-size:12.4vw;margin-bottom:2vh}
- #cover .event{font-size:clamp(9px,2.45vw,15px);margin-bottom:2.5vh}
- #cover .tagline{font-size:5vw}
-}
-</style>
+    .qr-zine canvas {
+      display: block;
+      width: 210px;
+      height: 210px;
+      image-rendering: pixelated
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      z-index: 90;
+      inset: 0;
+      background: rgba(7, 7, 9, .94);
+      display: grid;
+      place-items: center;
+      padding: 24px
+    }
+
+    .lightbox[hidden] {
+      display: none
+    }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border: 1px solid rgba(242, 239, 231, .2)
+    }
+
+    .lightbox figcaption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-top: 10px;
+      color: var(--paper);
+      font: 500 12px var(--font-mono)
+    }
+
+    @media (max-height:760px) and (min-width:900px) {
+      .z-title {
+        font-size: clamp(30px, 3.8vw, 54px);
+        margin-bottom: 10px
+      }
+
+      .z-lead {
+        font-size: clamp(19px, 1.8vw, 25px);
+        margin-bottom: 12px
+      }
+
+      .cover-mega {
+        font-size: clamp(44px, 6.2vw, 86px)
+      }
+
+      .collage-stack {
+        height: 440px
+      }
+
+      .desk-surface {
+        height: 450px
+      }
+
+      .physics-theater {
+        height: 430px
+      }
+
+      .qr-zine canvas {
+        width: 190px;
+        height: 190px
+      }
+    }
+
+    @media (max-width:899px) {
+      .spine-rail {
+        display: none
+      }
+
+      .page {
+        padding: 64px 20px 64px
+      }
+
+      .collage-bio,
+      .av-cols,
+      .cinema-split,
+      .phys-spotlight,
+      .evo-zine,
+      .slots-row,
+      .finale-zine {
+        grid-template-columns: 1fr;
+        gap: 18px
+      }
+
+      .collage-stack {
+        height: 380px
+      }
+
+      .desk-surface {
+        height: 420px
+      }
+
+      html.present,
+      html.present body {
+        overflow: auto
+      }
+
+      .present .page {
+        height: auto;
+        min-height: 100svh
+      }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+
+      *,
+      *:before,
+      *:after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important
+      }
+
+      .film-grain {
+        animation: none
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="inserts.css">
+  <link rel="stylesheet" href="edition.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="filmwork.css">
+  <script src="assets.js"></script>
+  <style>
+    #cover .cover-art {
+      position: absolute;
+      inset: 0 0 0 23.7%;
+      pointer-events: none;
+      overflow: hidden;
+      mask-image: linear-gradient(to right, transparent 0%, #0002 13%, #000 42%);
+      z-index: 0
+    }
+
+    #cover .cover-art img {
+      position: absolute;
+      inset: 0;
+      width: 100vw;
+      max-width: none;
+      height: 100%;
+      object-fit: cover;
+      object-position: center
+    }
+
+    #cover .cover-art {
+      mask-image: linear-gradient(to right, transparent 10%, #0002 28%, #000 61%);
+      mix-blend-mode: multiply
+    }
+
+    #cover .cover-mono {
+      filter: grayscale(1) contrast(1.4)
+    }
+
+    #cover .cover-color {
+      mask-image: radial-gradient(ellipse 250px 230px at var(--px, -1000px) var(--py, -1000px), #000 0%, #000 24%, #0009 48%, transparent 76%);
+      opacity: 0;
+      transition: opacity .45s
+    }
+
+    #cover .cover-art.hover-color .cover-color,
+    #cover .cover-art.all-color .cover-color {
+      opacity: 1
+    }
+
+    #cover .cover-art.all-color .cover-color {
+      mask-image: none
+    }
+
+    #cover .cover-bottom {
+      justify-content: flex-start;
+      padding-right: 14vw
+    }
+
+    #cover .cover-cursor-ring {
+      display: none
+    }
+
+    @media(max-width:800px) {
+      #cover .cover-art {
+        inset: 22% 0 2%;
+        mask-image: linear-gradient(to bottom, transparent 0%, #0003 20%, #000 53%)
+      }
+
+      #cover .cover-art img {
+        object-fit: cover;
+        object-position: center
+      }
+
+      #cover .cover-bottom {
+        padding: 14px 4vw;
+        min-height: 68px;
+        justify-content: center
+      }
+
+      #cover .cover-bottom .filmstrip {
+        display: flex;
+        gap: 1.2vw
+      }
+
+      #cover .cover-bottom .filmstrip img {
+        width: 11vw
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      #cover .cover-color {
+        transition: none
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="author.css">
+  <link rel="stylesheet" href="inspect.css">
+  <link rel="stylesheet" href="chapter.css">
+  <link rel=stylesheet href=notebook.css>
+  <style>
+    #cover .cover-art {
+      inset: 0;
+      z-index: 0;
+      isolation: isolate;
+      mix-blend-mode: normal;
+      background: transparent;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .08) 46%, rgba(0, 0, 0, .22) 56%, #000 72%);
+      mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, .08) 46%, rgba(0, 0, 0, .22) 56%, #000 72%)
+    }
+
+    #coverMotion {
+      display: block;
+      width: 148%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 66.2% center;
+      position: absolute;
+      left: -24%;
+      top: 0;
+      max-width: none;
+      pointer-events: none
+    }
+
+    #cover .cover-art::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #14161942;
+      -webkit-backdrop-filter: grayscale(1) brightness(.8);
+      backdrop-filter: grayscale(1) brightness(.8);
+      -webkit-mask-image: radial-gradient(ellipse 23vw 46% at var(--px, 75%) var(--py, 50%), transparent 16%, #000 99%);
+      mask-image: radial-gradient(ellipse 23vw 46% at var(--px, 75%) var(--py, 50%), transparent 16%, #000 99%);
+      transition: opacity .45s
+    }
+
+    #cover .cover-art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: #14161942;
+      -webkit-backdrop-filter: grayscale(1) brightness(.8);
+      backdrop-filter: grayscale(1) brightness(.8);
+      -webkit-mask-image: radial-gradient(ellipse 23vw 46% at var(--px, 75%) var(--py, 50%), black 16%, transparent 99%);
+      mask-image: radial-gradient(ellipse 23vw 46% at var(--px, 75%) var(--py, 50%), black 16%, transparent 99%);
+      transition: opacity .35s
+    }
+
+    #cover .cover-art.hover-color::before,
+    #cover .cover-art.all-color::before,
+    #cover .cover-art.all-color::after {
+      opacity: 0
+    }
+
+    #cover .cover-stage {
+      position: relative;
+      z-index: 4
+    }
+
+    #cover .hero-copy {
+      margin: 0
+    }
+
+    #cover .cover-mega {
+      letter-spacing: -.055em;
+      font-size: min(8vw, 15vh);
+      line-height: 1;
+      margin: 0 0 3.6vh
+    }
+
+    #cover .cover-mega span {
+      white-space: nowrap;
+      color: #d92d1b
+    }
+
+    #cover .tagline {
+      margin: 0;
+      letter-spacing: -.042em
+    }
+
+    #cover .event {
+      margin: 0 0 4.5vh
+    }
+
+    @media(max-aspect-ratio:1/1) {
+      #cover .cover-stage {
+        justify-content: flex-start;
+        padding: 9vh 5vw 0
+      }
+
+      #cover .cover-art {
+        inset: 38% 0 0;
+        -webkit-mask-image: linear-gradient(transparent, #000 34%);
+        mask-image: linear-gradient(transparent, #000 34%)
+      }
+
+      #coverMotion {
+        width: 100%;
+        left: 0;
+        object-position: 68% center
+      }
+
+      #cover .cover-mega {
+        font-size: 12.4vw;
+        margin-bottom: 2vh
+      }
+
+      #cover .event {
+        font-size: clamp(9px, 2.45vw, 15px);
+        margin-bottom: 2.5vh
+      }
+
+      #cover .tagline {
+        font-size: 5vw
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="film-grain" aria-hidden="true"></div>
-<canvas id="markerCanvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="markerCanvas" aria-hidden="true"></canvas>
 
-<div class="progress-rail" role="progressbar" aria-valuemin="1" aria-valuemax="13" aria-valuenow="1"><span></span></div>
-<div class="spine-rail" aria-hidden="true"><b>AXEL GUCH</b> · ХУДОЖНИК И НЕЙРОСЕТЬ · ВЫСТАВОЧНЫЙ ЗИН · 19 ДЕК</div>
-
-<div class="hud-bar"><a class="mast" href="#cover"><img src="media/flame-mark.svg" alt=""> AXEL GUCH</a>
-  <span class="hud-num" id="hudCounter">01 / 13</span>
-  <button class="hud-btn crimson-on" id="markerBtn" type="button" aria-pressed="false" title="Рисовать поверх слайда (клавиша D)">✎ Маркер (D)</button>
-<button class="hud-btn" id="toolkitButton" type="button" aria-haspopup="dialog">Гайд</button>  <button class="hud-btn" id="tocBtn" type="button" aria-expanded="false">Оглавление</button>
-  <button class="hud-btn" id="presentBtn" type="button" aria-pressed="false">Показ (P)</button>
-</div>
-
-<div class="marker-dock" id="markerDock">
-  <span>МАРКЕР:</span>
-  <button class="swatch active" type="button" data-color="#234ee0" style="background:#234ee0" aria-label="Кобальт"></button>
-  <button class="swatch" type="button" data-color="#dc3226" style="background:#dc3226" aria-label="Алый"></button>
-  <button class="swatch" type="button" data-color="#f2efe7" style="background:#f2efe7" aria-label="Белый"></button>
-  <button class="hud-btn" id="clearMarkerBtn" type="button" style="min-height:26px;padding:3px 8px">Стереть</button>
-  <button class="hud-btn" id="exitMarkerBtn" type="button" style="min-height:26px;padding:3px 8px">Готово</button>
-</div>
-
-<nav class="toc" id="toc" hidden aria-label="Оглавление зина">
-  <ol></ol>
-  <p class="z-mono" style="margin:10px 0 0;color:#9d9b93">← → слайды · P Показ · D Маркер · Esc выход</p>
-</nav>
-
-<main id="zine">
-<section class="page dark cover" id="cover" aria-labelledby="t-cover">
-  <div class="cover-art" aria-hidden="true">
-    <video id="coverMotion" src="media/cover-wide.mp4" poster="media/exhibition-frame.jpg" muted loop playsinline webkit-playsinline disablepictureinpicture preload="auto"></video>
+  <div class="progress-rail" role="progressbar" aria-valuemin="1" aria-valuemax="13" aria-valuenow="1"><span></span>
   </div>
-  <div class="cover-stage">
-<div class="signature"><img src="media/flame-mark.svg" alt="">AXEL GUCH</div>
-<div class="hero-copy"><p class="event">19 декабря &nbsp; / &nbsp; Музейно-выставочный центр</p>
-<h1 id="t-cover" class="cover-mega">Художник<br><span>и нейросеть</span></h1>
-<p class="tagline">От замысла до выставки</p>
-</div></div></section>
-<section class="page" id="bio" aria-labelledby="t-bio">
-  <div class="stage archive" id="pathArchive"></div></section>
-<section class="page" id="video" aria-labelledby="t-vid">
-  <div class="stage cinema-split">
-    <div>
-      <p class="kicker">03 / Видео для выставки</p>
-      <h2 class="z-title" id="t-vid">«Сквозь<br><em>время</em>»</h2>
-      <p class="z-lead">Иваново глазами героя с целым городом на голове.</p>
-      <div class="z-row">
-        <button class="z-btn fill" id="playVidBtn" type="button">▶ Смотреть видео</button>
-      </div>
-    </div>
-    <div class="video-box">
-      <video id="exVid" controls playsinline webkit-playsinline preload="metadata" poster="media/exhibition-frame.jpg">
-        <source src="media/exhibition-video.mp4" type="video/mp4">
-      </video>
-    </div>
+  <div class="spine-rail" aria-hidden="true"><b>AXEL GUCH</b> · ХУДОЖНИК И НЕЙРОСЕТЬ · ВЫСТАВОЧНЫЙ ЗИН · 19 ДЕК</div>
+
+  <div class="hud-bar"><a class="mast" href="#cover"><img src="media/flame-mark.svg" alt=""> AXEL GUCH</a>
+    <span class="hud-num" id="hudCounter">01 / 13</span>
+    <button class="hud-btn crimson-on" id="markerBtn" type="button" aria-pressed="false"
+      title="Рисовать поверх слайда (клавиша D)">✎ Маркер (D)</button>
+    <button class="hud-btn" id="toolkitButton" type="button" aria-haspopup="dialog">Гайд</button> <button
+      class="hud-btn" id="tocBtn" type="button" aria-expanded="false">Оглавление</button>
+    <button class="hud-btn" id="presentBtn" type="button" aria-pressed="false">Показ (P)</button>
   </div>
-</section>
-<section class="page dark" id="manifesto" aria-labelledby="t-man">
-  <div class="sup-bar" style="right:6%;top:12%;width:140px;height:140px;border-radius:50%;background:var(--crimson);opacity:.16"></div>
-  <div class="stage av-manifesto">
-    <p class="kicker">04 / ИИ в творчестве</p>
-    <h2 class="z-title" id="t-man">Почему столько<br>споров <em>об ИИ?</em></h2>
-    <div class="av-cols">
-      <div>
-        <span class="kicker" style="margin-bottom:6px">Восторг</span>
-        <ul><li>Один художник может создать фантастическую сцену без студии и съёмочной группы.</li><li>Музей может показать, как выглядела исчезнувшая улица, по нескольким старым снимкам.</li><li>Лекцию можно озвучить на десятках языков, сохранив голос автора.</li></ul>
-      </div>
-      <div>
-        <span class="kicker red" style="margin-bottom:6px">Тревога</span>
-        <ul><li>Работы художников могут попасть в обучение модели без их согласия.</li><li>Заказчик может сымитировать стиль художника и выпустить целую серию без него.</li><li>Можно подделать лицо и голос человека и заставить его на видео сказать то, чего он не говорил.</li></ul>
-      </div>
-    </div>
+
+  <div class="marker-dock" id="markerDock">
+    <span>МАРКЕР:</span>
+    <button class="swatch active" type="button" data-color="#234ee0" style="background:#234ee0"
+      aria-label="Кобальт"></button>
+    <button class="swatch" type="button" data-color="#dc3226" style="background:#dc3226" aria-label="Алый"></button>
+    <button class="swatch" type="button" data-color="#f2efe7" style="background:#f2efe7" aria-label="Белый"></button>
+    <button class="hud-btn" id="clearMarkerBtn" type="button" style="min-height:26px;padding:3px 8px">Стереть</button>
+    <button class="hud-btn" id="exitMarkerBtn" type="button" style="min-height:26px;padding:3px 8px">Готово</button>
   </div>
-</section>
-<section class="page" id="z-sketch" aria-labelledby="z-sketch-title">
-  <div id="notebook"></div></section>
-<section class="page dark" id="z-process" aria-labelledby="z-process-title"></section>
-<section class="page dark" id="z-risks" aria-labelledby="z-risks-title" data-mode="cliche">
-  <canvas class="slop-bg" id="slopBgCanvas" aria-hidden="true"></canvas>
-  <p class="kicker">07 / Отбор изображений</p>
-  <h2 class="z-title" id="z-risks-title">Какие работы я <em>запоминаю?</em></h2>
-  <div id="comparison"></div>
-  <div class="slop-meter" id="slopMeter">
-    <div class="slop-state slop-state-cliche" aria-live="off">
-      <div class="slop-meter-num">
-        <span class="slop-dot" aria-hidden="true"></span>
-        <strong id="slopCount">~0</strong>
-      </div>
-      <div class="slop-meter-copy">
-        <b>ИИ-изображений появилось в мире, пока мы говорим</b>
-        <span>Оценка потока: ~390 картинок в секунду (~34 млн в день)</span>
-      </div>
-      <button type="button" class="z-btn slop-reset" id="slopResetBtn">С начала слайда</button>
-    </div>
-    <div class="slop-state slop-state-curated">
-      <div class="slop-curated-num">
-        <strong>5</strong>
-        <small>из потока</small>
-      </div>
-      <div class="slop-meter-copy">
-        <b>Работ, на которых взгляд действительно остановился</b>
-        <span>Когда количество перестаёт работать, решает интонация и отбор</span>
-      </div>
-      <div class="slop-tags" aria-label="Критерии отбора">
-        <span>Живая фактура</span>
-        <span>Воздух и пауза</span>
-        <span>Почерк автора</span>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="page dark" id="z-tools" aria-labelledby="z-tools-title">
-<div class="stage lab"><div class="lab-header"><h2 id="z-tools-title" class="z-title">Чем я пользуюсь</h2><div id="categories"></div></div>
-<div class="lab-grid"><div id="models"></div><div id="demo"><img id="example" alt=""><span id="example-tag"></span><div id="brand-info"><img alt="" id="brand-icon"><div><h3 id="model"></h3><p id="purpose"></p></div><a target="_blank" rel="noopener noreferrer" id="service">Открыть ↗</a></div>
-<div class="prompt-area"><div class="example-label">Пример промпта <button id="variant">Другой вариант ↻</button></div><button id="prompt-copy"><span id="prompt-body"></span><b id="copy-status" aria-live="polite">Скопировать</b></button></div></div></div>
-<div class="lab-end"><span>Это мои основные рабочие инструменты. Бесплатные варианты для РФ (ГигаЧат, Шедеврум) и доступ к зарубежным моделям через Telegram-бот Syntax — на слайде 12 и в гайде.</span><button data-open-toolkit="services" class="z-btn">Доступ из РФ</button></div>
-</div></section>
-<section class="page dark" id="desk" aria-labelledby="t-desk">
-  <div class="stage">
-    <div class="desk-header">
-      <div>
-        <p class="kicker">09 / Дисциплина ума</p>
-        <h2 class="z-title" id="t-desk" style="margin-bottom:0">Зачем я до сих пор <em>рисую?</em></h2>
-      </div>
-      <div class="z-row"><button class="z-btn" data-open-toolkit="checklist">Чек-лист</button>
-        <button class="z-btn" id="scatterDeskBtn" type="button">Разложить свободно</button>
-        <button class="z-btn fill" id="tidyDeskBtn" type="button">Собрать по сетке</button>
-      </div>
-    </div>
 
-    <div class="desk-surface" id="deskSurface" aria-label="Интерактивный стол художника со свободно перетаскиваемыми материалами">
-      <div class="desk-hint">ХВАТАЙТЕ И ПЕРЕТАСКИВАЙТЕ ЛЮБОЙ ОБЪЕКТ НА СТОЛЕ · НАЖМИТЕ «D», ЧТОБЫ РИСОВАТЬ МАРКЕРОМ ПОВЕРХ</div>
+  <nav class="toc" id="toc" hidden aria-label="Оглавление зина">
+    <ol></ol>
+    <p class="z-mono" style="margin:10px 0 0;color:#9d9b93">← → слайды · P Показ · D Маркер · Esc выход</p>
+  </nav>
 
-      <div class="desk-item sticky-note crimson" data-x="28" data-y="22" data-r="-3">
-        <b>СКЕТЧБУК</b>
-        <p>Я до сих пор веду скетчбук. Пока рисую рукой, успеваю передумать.</p>
+  <main id="zine">
+    <section class="page dark cover" id="cover" aria-labelledby="t-cover">
+      <div class="cover-art" aria-hidden="true">
+        <video id="coverMotion" src="media/cover-wide.mp4" poster="media/exhibition-frame.jpg" muted loop playsinline
+          webkit-playsinline disablepictureinpicture preload="auto"></video>
       </div>
-
-      <div class="desk-item polaroid" data-x="285" data-y="32" data-r="2.5">
-        <span class="tape"></span>
-        <img src="art/31.webp" alt="Улица Иванова · фасады, вывески и вечерний свет">
-        <small>01 · ГОРОД — ФАСАДЫ, ВЫВЕСКИ И СВЕТ</small>
-      </div>
-
-      <div class="desk-item polaroid" data-x="530" data-y="18" data-r="-2">
-<img src="art/37.webp" alt="Разворот с рисунками">
-<small>РИСУНКИ НА БУМАГЕ</small>
-      </div>
-
-      <div class="desk-item polaroid" data-x="780" data-y="26" data-r="3.2">
-        <span class="tape"></span>
-        <img src="media/book-spread.jpg" alt="Варианты рисунка на развороте">
-        <small>02 · ПОИСК ФОРМЫ</small>
-      </div>
-
-      <div class="desk-item sticky-note" data-x="46" data-y="240" data-r="2">
-        <b>ПРОГУЛКИ</b>
-        <p>Снимаю фактуры, фасады, вывески и свет — из этого растут работы.</p>
-      </div>
-
-      <div class="desk-item polaroid" data-x="320" data-y="235" data-r="-2.8">
-<img src="art/78.webp" alt="Роспись фасада">
-<small>РОСПИСЬ · ВЕЛИКИЙ НОВГОРОД</small>
-      </div>
-
-      <div class="desk-item polaroid" data-x="575" data-y="228" data-r="1.8">
-        <img src="media/vf1.jpg" alt="Кадр из Сквозь время">
-        <small>03 · ЖИВОЕ НАБЛЮДЕНИЕ → ОБРАЗ НА ВЫСТАВКЕ</small>
-      </div>
-
-      <div class="desk-item sticky-note cobalt" data-x="840" data-y="252" data-r="-2.2">
-        <b>НАСМОТРЕННОСТЬ</b>
-        <p>Собираю свою коллекцию референсов на площадках для художников.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="page" id="z-independence" aria-labelledby="z-independence-title">
-  <p class="kicker">10 · Творческая независимость</p>
-  <h2 class="z-title" id="z-independence-title">Что я оставляю за собой</h2>
-  <p class="z-lead">Если привычный сервис исчезнет, смогу ли я продолжить работу?</p>
-  <button type="button" id="author-work" aria-label="Рассмотреть работу"><img alt=""></button><div class="zi-practice">
-    <div class="zi-practice-line"><span>01</span><b>Фокус и время</b><p>Одна проба, одна задача. Оставляю время на поиск, отбор и проверку.</p><i>для кого</i></div>
-    <div class="zi-practice-line"><span>02</span><b>Контекст и постановка задачи</b><p>Объясняю, для кого работа, где её увидят и что важно сохранить.</p><i>где</i></div>
-    <div class="zi-practice-line"><span>03</span><b>Отбор и ручная правка</b><p>Решаю, что исправить самому, что переделать и когда остановиться.</p><i>что оставить</i></div>
-  </div>
-  <p class="zi-manifesto"><em>Хочу уметь объяснить, почему выбрал именно этот вариант.</em></p>
-</section>
-<section class="page dark" id="site" aria-labelledby="t-site">
-  <div class="stage site-showcase">
-    <div class="site-head">
-      <div>
-        <p class="kicker">11 / Мой сайт</p>
-        <h2 class="z-title" id="t-site">axlgch.art</h2>
-      </div>
-      <div class="z-row">
-        <button class="z-btn" type="button" id="siteReloadBtn">Обновить</button>
-        <button class="z-btn fill" type="button" data-live>На весь экран ⤢</button>
-        <a class="z-btn" href="https://axlgch.art/" target="_blank" rel="noopener noreferrer">Открыть ↗</a>
-      </div>
-    </div>
-
-    <div class="site-browser" id="siteBrowser">
-      <div class="site-bar">
-        <span class="site-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="site-url" id="siteUrlBar">https://axlgch.art/</span>
-        <span class="site-stage-badge" id="siteBadge">LIVE</span>
-      </div>
-      <div class="site-viewport" id="siteViewport"></div>
-    </div>
-
-    <div class="site-cues" aria-label="На что обратить внимание на сайте">
-      <div><span>01</span><b>Потяните буквы</b><p>Живой отклик заставки на движение курсора</p></div>
-      <div><span>02</span><b>Нажмите на знак</b><p>Быстрый переход внутрь без лишних экранов</p></div>
-      <div><span>03</span><b>Раздел работ</b><p>Воздух и спокойная подача каждого проекта</p></div>
-    </div>
-  </div>
-</section>
-<section class="page" id="z-home-start" aria-labelledby="z-home-title">
-  <div class="stage home-start">
-    <div class="home-head">
-      <div>
-        <p class="kicker">12 / Старт дома · 15 минут</p>
-        <h2 class="z-title" id="z-home-title">Как попробовать <em>сегодня вечером</em></h2>
-      </div>
-      <p class="home-sub">Чек-лист на один вечер + доступные из РФ инструменты. Отметки сохраняются в браузере.</p>
-    </div>
-
-    <div class="home-grid">
-      <div class="home-col">
-        <span class="home-label">01 / Короткий чек-лист</span>
-        <div class="home-checks">
-          <label class="home-step"><input type="checkbox" data-check="home_own"><div><b>01 · Возьми свой материал</b><span>Одно фото улицы, предмета или быстрый набросок — не начинай с пустого листа.</span></div></label>
-          <label class="home-step"><input type="checkbox" data-check="home_rules"><div><b>02 · Задай 3 условия</b><span>Напиши, что сохранить, что изменить и чего точно не добавлять.</span></div></label>
-          <label class="home-step"><input type="checkbox" data-check="home_tries"><div><b>03 · Сделай 3–5 попыток</b><span>Не останавливайся на первом кадре: сравни с исходником и отбрось клише.</span></div></label>
-          <label class="home-step"><input type="checkbox" data-check="home_finish"><div><b>04 · Докрути под задачу</b><span>Поправь одну деталь в запросе или руками — оставь один точный вариант.</span></div></label>
+      <div class="cover-stage">
+        <div class="signature"><img src="media/flame-mark.svg" alt="">AXEL GUCH</div>
+        <div class="hero-copy">
+          <p class="event">19 декабря &nbsp; / &nbsp; Музейно-выставочный центр</p>
+          <h1 id="t-cover" class="cover-mega">Художник<br><span>и нейросеть</span></h1>
+          <p class="tagline">От замысла до выставки</p>
         </div>
-
-        <div class="home-recipe">
-          <div class="home-recipe-top">
-            <span class="home-label">Готовый запрос</span>
-            <div class="home-recipe-tabs" id="homeRecipeTabs" role="group" aria-label="Примеры запросов">
-              <button type="button" data-recipe="0" aria-pressed="true">Свет на фото</button>
-              <button type="button" data-recipe="1" aria-pressed="false">Оживить набросок</button>
-              <button type="button" data-recipe="2" aria-pressed="false">3 ракурса</button>
-            </div>
+      </div>
+    </section>
+    <section class="page" id="bio" aria-labelledby="t-bio">
+      <div class="stage archive" id="pathArchive"></div>
+    </section>
+    <section class="page" id="video" aria-labelledby="t-vid">
+      <div class="stage cinema-split">
+        <div>
+          <p class="kicker">03 / Видео для выставки</p>
+          <h2 class="z-title" id="t-vid">«Сквозь<br><em>время</em>»</h2>
+          <p class="z-lead">Иваново глазами героя с целым городом на голове.</p>
+          <div class="z-row">
+            <button class="z-btn fill" id="playVidBtn" type="button">▶ Смотреть видео</button>
           </div>
-          <p id="homeRecipeText"></p>
-          <div class="home-recipe-bar">
-            <button type="button" class="z-btn fill" id="homeCopyBtn">Скопировать запрос ↗</button>
-            <span class="z-mono" id="homeCopyStatus" role="status" aria-live="polite"></span>
+        </div>
+        <div class="video-box">
+          <video id="exVid" controls playsinline webkit-playsinline preload="metadata"
+            poster="media/exhibition-frame.jpg">
+            <source src="media/exhibition-video.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+    <section class="page dark" id="manifesto" aria-labelledby="t-man">
+      <div class="sup-bar"
+        style="right:6%;top:12%;width:140px;height:140px;border-radius:50%;background:var(--crimson);opacity:.16"></div>
+      <div class="stage av-manifesto">
+        <p class="kicker">04 / ИИ в творчестве</p>
+        <h2 class="z-title" id="t-man">Почему столько<br>споров <em>об ИИ?</em></h2>
+        <div class="av-cols">
+          <div>
+            <span class="kicker" style="margin-bottom:6px">Восторг</span>
+            <ul>
+              <li>Один художник может создать фантастическую сцену без студии и съёмочной группы.</li>
+              <li>Музей может показать, как выглядела исчезнувшая улица, по нескольким старым снимкам.</li>
+              <li>Лекцию можно озвучить на десятках языков, сохранив голос автора.</li>
+            </ul>
+          </div>
+          <div>
+            <span class="kicker red" style="margin-bottom:6px">Тревога</span>
+            <ul>
+              <li>Работы художников могут попасть в обучение модели без их согласия.</li>
+              <li>Заказчик может сымитировать стиль художника и выпустить целую серию без него.</li>
+              <li>Можно подделать лицо и голос человека и заставить его на видео сказать то, чего он не говорил.</li>
+            </ul>
           </div>
         </div>
       </div>
-
-      <div class="home-col">
-        <span class="home-label">02 / Где открыть из РФ</span>
-        <div class="home-tools">
-          <a class="home-svc featured" href="https://t.me/SyntaxAbot?start=ref_user914919010" target="_blank" rel="noopener noreferrer">
-            <div class="home-svc-top">
-              <span class="home-svc-brand">
-                <svg class="tg-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M21.4 4.3 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 11-6.9c.5-.3 1-.1.6.2l-8.9 8-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.6-1.6z"/></svg>
-                <strong>Syntax в Telegram</strong>
-              </span>
-              <span class="home-badge red">Все зарубежные ИИ · из РФ</span>
+    </section>
+    <section class="page" id="z-sketch" aria-labelledby="z-sketch-title">
+      <div id="notebook"></div>
+    </section>
+    <section class="page dark" id="z-process" aria-labelledby="z-process-title"></section>
+    <section class="page dark" id="z-risks" aria-labelledby="z-risks-title" data-mode="cliche">
+      <canvas class="slop-bg" id="slopBgCanvas" aria-hidden="true"></canvas>
+      <p class="kicker">07 / Отбор изображений</p>
+      <h2 class="z-title" id="z-risks-title">Какие работы я <em>запоминаю?</em></h2>
+      <div id="comparison"></div>
+      <div class="slop-meter" id="slopMeter">
+        <div class="slop-state slop-state-cliche" aria-live="off">
+          <div class="slop-meter-num">
+            <span class="slop-dot" aria-hidden="true"></span>
+            <strong id="slopCount">~0</strong>
+          </div>
+          <div class="slop-meter-copy">
+            <b>ИИ-изображений появилось в мире, пока мы говорим</b>
+            <span>Оценка потока: ~390 картинок в секунду (~34 млн в день)</span>
+          </div>
+          <button type="button" class="z-btn slop-reset" id="slopResetBtn">С начала слайда</button>
+        </div>
+        <div class="slop-state slop-state-curated">
+          <div class="slop-curated-num">
+            <strong>5</strong>
+            <small>из потока</small>
+          </div>
+          <div class="slop-meter-copy">
+            <b>Работ, на которых взгляд действительно остановился</b>
+            <span>Когда количество перестаёт работать, решает интонация и отбор</span>
+          </div>
+          <div class="slop-tags" aria-label="Критерии отбора">
+            <span>Живая фактура</span>
+            <span>Воздух и пауза</span>
+            <span>Почерк автора</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="page dark" id="z-tools" aria-labelledby="z-tools-title">
+      <div class="stage lab">
+        <div class="lab-header">
+          <h2 id="z-tools-title" class="z-title">Чем я пользуюсь</h2>
+          <div id="categories"></div>
+        </div>
+        <div class="lab-grid">
+          <div id="models"></div>
+          <div id="demo"><img id="example" alt=""><span id="example-tag"></span>
+            <div id="brand-info"><img alt="" id="brand-icon">
+              <div>
+                <h3 id="model"></h3>
+                <p id="purpose"></p>
+              </div><a target="_blank" rel="noopener noreferrer" id="service">Открыть ↗</a>
             </div>
-            <p>Доступ к Midjourney, Kling, Runway, Veo и топовым моделям прямо в Telegram — без зарубежной карты и сложных обходов.</p>
-            <span class="home-go">Открыть бота в Telegram ↗</span>
-          </a>
-
-          <a class="home-svc" href="https://giga.chat/" target="_blank" rel="noopener noreferrer">
-            <div class="home-svc-top">
-              <span class="home-svc-brand"><img src="brands/giga-chat.png" alt=""><strong>ГигаЧат (Kandinsky)</strong></span>
-              <span class="home-badge">Бесплатно · Без VPN</span>
+            <div class="prompt-area">
+              <div class="example-label">Пример промпта <button id="variant">Другой вариант ↻</button></div><button
+                id="prompt-copy"><span id="prompt-body"></span><b id="copy-status"
+                  aria-live="polite">Скопировать</b></button>
             </div>
-            <p>Вход по Сбер ID (достаточно номера телефона). Хорош для первых проб по тексту и по своей фотографии.</p>
-          </a>
+          </div>
+        </div>
+        <div class="lab-end"><span>Это мои основные рабочие инструменты. Бесплатные варианты для РФ (ГигаЧат, Шедеврум)
+            и доступ к зарубежным моделям через Telegram-бот Syntax — на слайде 12 и в гайде.</span><button
+            data-open-toolkit="services" class="z-btn">Доступ из РФ</button></div>
+      </div>
+    </section>
+    <section class="page dark" id="desk" aria-labelledby="t-desk">
+      <div class="stage">
+        <div class="desk-header">
+          <div>
+            <p class="kicker">09 / Дисциплина ума</p>
+            <h2 class="z-title" id="t-desk" style="margin-bottom:0">Зачем я до сих пор <em>рисую?</em></h2>
+          </div>
+          <div class="z-row"><button class="z-btn" data-open-toolkit="checklist">Чек-лист</button>
+            <button class="z-btn" id="scatterDeskBtn" type="button">Разложить свободно</button>
+            <button class="z-btn fill" id="tidyDeskBtn" type="button">Собрать по сетке</button>
+          </div>
+        </div>
 
-          <a class="home-svc" href="https://shedevrum.ai/" target="_blank" rel="noopener noreferrer">
-            <div class="home-svc-top">
-              <span class="home-svc-brand"><img src="brands/shedevrum.jpg" alt=""><strong>Шедеврум (YandexART)</strong></span>
-              <span class="home-badge">Базовый бесплатно</span>
+        <div class="desk-surface" id="deskSurface"
+          aria-label="Интерактивный стол художника со свободно перетаскиваемыми материалами">
+          <div class="desk-hint">ХВАТАЙТЕ И ПЕРЕТАСКИВАЙТЕ ЛЮБОЙ ОБЪЕКТ НА СТОЛЕ · НАЖМИТЕ «D», ЧТОБЫ РИСОВАТЬ МАРКЕРОМ
+            ПОВЕРХ</div>
+
+          <div class="desk-item sticky-note crimson" data-x="28" data-y="22" data-r="-3">
+            <b>СКЕТЧБУК</b>
+            <p>Я до сих пор веду скетчбук. Пока рисую рукой, успеваю передумать.</p>
+          </div>
+
+          <div class="desk-item polaroid" data-x="285" data-y="32" data-r="2.5">
+            <span class="tape"></span>
+            <img src="art/31.webp" alt="Улица Иванова · фасады, вывески и вечерний свет">
+            <small>01 · ГОРОД — ФАСАДЫ, ВЫВЕСКИ И СВЕТ</small>
+          </div>
+
+          <div class="desk-item polaroid" data-x="530" data-y="18" data-r="-2">
+            <img src="art/37.webp" alt="Разворот с рисунками">
+            <small>РИСУНКИ НА БУМАГЕ</small>
+          </div>
+
+          <div class="desk-item polaroid" data-x="780" data-y="26" data-r="3.2">
+            <span class="tape"></span>
+            <img src="media/book-spread.jpg" alt="Варианты рисунка на развороте">
+            <small>02 · ПОИСК ФОРМЫ</small>
+          </div>
+
+          <div class="desk-item sticky-note" data-x="46" data-y="240" data-r="2">
+            <b>ПРОГУЛКИ</b>
+            <p>Снимаю фактуры, фасады, вывески и свет — из этого растут работы.</p>
+          </div>
+
+          <div class="desk-item polaroid" data-x="320" data-y="235" data-r="-2.8">
+            <img src="art/78.webp" alt="Роспись фасада">
+            <small>РОСПИСЬ · ВЕЛИКИЙ НОВГОРОД</small>
+          </div>
+
+          <div class="desk-item polaroid" data-x="575" data-y="228" data-r="1.8">
+            <img src="media/vf1.jpg" alt="Кадр из Сквозь время">
+            <small>03 · ЖИВОЕ НАБЛЮДЕНИЕ → ОБРАЗ НА ВЫСТАВКЕ</small>
+          </div>
+
+          <div class="desk-item sticky-note cobalt" data-x="840" data-y="252" data-r="-2.2">
+            <b>НАСМОТРЕННОСТЬ</b>
+            <p>Собираю свою коллекцию референсов на площадках для художников.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="page" id="z-independence" aria-labelledby="z-independence-title">
+      <p class="kicker">10 · Творческая независимость</p>
+      <h2 class="z-title" id="z-independence-title">Что я оставляю за собой</h2>
+      <p class="z-lead">Если привычный сервис исчезнет, смогу ли я продолжить работу?</p>
+      <button type="button" id="author-work" aria-label="Рассмотреть работу"><img alt=""></button>
+      <div class="zi-practice">
+        <div class="zi-practice-line"><span>01</span><b>Фокус и время</b>
+          <p>Одна проба, одна задача. Оставляю время на поиск, отбор и проверку.</p><i>для кого</i>
+        </div>
+        <div class="zi-practice-line"><span>02</span><b>Контекст и постановка задачи</b>
+          <p>Объясняю, для кого работа, где её увидят и что важно сохранить.</p><i>где</i>
+        </div>
+        <div class="zi-practice-line"><span>03</span><b>Отбор и ручная правка</b>
+          <p>Решаю, что исправить самому, что переделать и когда остановиться.</p><i>что оставить</i>
+        </div>
+      </div>
+      <p class="zi-manifesto"><em>Хочу уметь объяснить, почему выбрал именно этот вариант.</em></p>
+    </section>
+    <section class="page dark" id="site" aria-labelledby="t-site">
+      <div class="stage site-showcase">
+        <div class="site-head">
+          <div>
+            <p class="kicker">11 / Мой сайт</p>
+            <h2 class="z-title" id="t-site">axlgch.art</h2>
+          </div>
+          <div class="z-row">
+            <button class="z-btn" type="button" id="siteReloadBtn">Обновить</button>
+            <button class="z-btn fill" type="button" data-live>На весь экран ⤢</button>
+            <a class="z-btn" href="https://axlgch.art/" target="_blank" rel="noopener noreferrer">Открыть ↗</a>
+          </div>
+        </div>
+
+        <div class="site-browser" id="siteBrowser">
+          <div class="site-bar">
+            <span class="site-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="site-url" id="siteUrlBar">https://axlgch.art/</span>
+            <span class="site-stage-badge" id="siteBadge">LIVE</span>
+          </div>
+          <div class="site-viewport" id="siteViewport"></div>
+        </div>
+
+        <div class="site-cues" aria-label="На что обратить внимание на сайте">
+          <div><span>01</span><b>Потяните буквы</b>
+            <p>Живой отклик заставки на движение курсора</p>
+          </div>
+          <div><span>02</span><b>Нажмите на знак</b>
+            <p>Быстрый переход внутрь без лишних экранов</p>
+          </div>
+          <div><span>03</span><b>Раздел работ</b>
+            <p>Воздух и спокойная подача каждого проекта</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="page" id="z-home-start" aria-labelledby="z-home-title">
+      <div class="stage home-start">
+        <div class="home-head">
+          <div>
+            <p class="kicker">12 / Старт дома · 15 минут</p>
+            <h2 class="z-title" id="z-home-title">Как попробовать <em>сегодня вечером</em></h2>
+          </div>
+          <p class="home-sub">Чек-лист на один вечер + доступные из РФ инструменты. Отметки сохраняются в браузере.</p>
+        </div>
+
+        <div class="home-grid">
+          <div class="home-col">
+            <span class="home-label">01 / Короткий чек-лист</span>
+            <div class="home-checks">
+              <label class="home-step"><input type="checkbox" data-check="home_own">
+                <div><b>01 · Возьми свой материал</b><span>Одно фото улицы, предмета или быстрый набросок — не начинай с
+                    пустого листа.</span></div>
+              </label>
+              <label class="home-step"><input type="checkbox" data-check="home_rules">
+                <div><b>02 · Задай 3 условия</b><span>Напиши, что сохранить, что изменить и чего точно не
+                    добавлять.</span></div>
+              </label>
+              <label class="home-step"><input type="checkbox" data-check="home_tries">
+                <div><b>03 · Сделай 3–5 попыток</b><span>Не останавливайся на первом кадре: сравни с исходником и
+                    отбрось клише.</span></div>
+              </label>
+              <label class="home-step"><input type="checkbox" data-check="home_finish">
+                <div><b>04 · Докрути под задачу</b><span>Поправь одну деталь в запросе или руками — оставь один точный
+                    вариант.</span></div>
+              </label>
             </div>
-            <p>Сайт и приложение по Яндекс ID. Картинки и короткие видео на русском языке без настройки.</p>
-          </a>
+
+            <div class="home-recipe">
+              <div class="home-recipe-top">
+                <span class="home-label">Готовый запрос</span>
+                <div class="home-recipe-tabs" id="homeRecipeTabs" role="group" aria-label="Примеры запросов">
+                  <button type="button" data-recipe="0" aria-pressed="true">Свет на фото</button>
+                  <button type="button" data-recipe="1" aria-pressed="false">Оживить набросок</button>
+                  <button type="button" data-recipe="2" aria-pressed="false">3 ракурса</button>
+                </div>
+              </div>
+              <p id="homeRecipeText"></p>
+              <div class="home-recipe-bar">
+                <button type="button" class="z-btn fill" id="homeCopyBtn">Скопировать запрос ↗</button>
+                <span class="z-mono" id="homeCopyStatus" role="status" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-col">
+            <span class="home-label">02 / Где открыть из РФ</span>
+            <div class="home-tools">
+              <a class="home-svc featured" href="https://t.me/SyntaxAbot?start=ref_user914919010" target="_blank"
+                rel="noopener noreferrer">
+                <div class="home-svc-top">
+                  <span class="home-svc-brand">
+                    <svg class="tg-mark" viewBox="0 0 24 24" aria-hidden="true">
+                      <path
+                        d="M21.4 4.3 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 11-6.9c.5-.3 1-.1.6.2l-8.9 8-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.6-1.6z" />
+                    </svg>
+                    <strong>Syntax в Telegram</strong>
+                  </span>
+                  <span class="home-badge red">Все зарубежные ИИ · из РФ</span>
+                </div>
+                <p>Доступ к Midjourney, Kling, Runway, Veo и топовым моделям прямо в Telegram — без зарубежной карты и
+                  сложных обходов.</p>
+                <span class="home-go">Открыть бота в Telegram ↗</span>
+              </a>
+
+              <div class="home-svc-grid">
+                <a class="home-svc compact" href="https://giga.chat/" target="_blank" rel="noopener noreferrer">
+                  <div class="home-svc-top">
+                    <span class="home-svc-brand"><img src="brands/giga-chat.png" alt=""><strong>ГигаЧат</strong></span>
+                    <span class="home-badge">Без VPN</span>
+                  </div>
+                  <p>Вход по Сбер ID. Первые пробы по тексту и по своему фото.</p>
+                </a>
+
+                <a class="home-svc compact" href="https://shedevrum.ai/" target="_blank" rel="noopener noreferrer">
+                  <div class="home-svc-top">
+                    <span class="home-svc-brand"><img src="brands/shedevrum.jpg" alt=""><strong>Шедеврум</strong></span>
+                    <span class="home-badge">Бесплатно</span>
+                  </div>
+                  <p>Яндекс ID. Картинки и короткие видео на русском.</p>
+                </a>
+
+                <a class="home-svc compact" href="https://chat.qwen.ai/" target="_blank" rel="noopener noreferrer">
+                  <div class="home-svc-top">
+                    <span class="home-svc-brand"><img src="brands/qwen.svg" alt=""><strong>Qwen</strong></span>
+                    <span class="home-badge">РФ · Фото и видео</span>
+                  </div>
+                  <p>Китайская модель от Alibaba: текст, генерация картинок и видео бесплатно.</p>
+                </a>
+
+                <a class="home-svc compact" href="https://chat.deepseek.com/" target="_blank" rel="noopener noreferrer">
+                  <div class="home-svc-top">
+                    <span class="home-svc-brand"><img src="brands/deepseek.svg" alt=""><strong>DeepSeek</strong></span>
+                    <span class="home-badge">РФ · Бесплатно</span>
+                  </div>
+                  <p>Сильная модель для мозгового штурма, формулировки промптов и кода.</p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="page" id="finale" aria-labelledby="t-fin">
+      <div class="stage finale-zine">
+        <div>
+          <p class="kicker">13 / Гайд и портфолио</p>
+          <h2 class="z-title" id="t-fin">Ваши вопросы</h2>
+          <p class="z-lead">Откройте гайд слушателя — там собраны ссылки на сервисы, Telegram-бот Syntax, шаблоны
+            запросов и чек-лист на 15 минут.</p>
+          <div class="z-row" style="margin-bottom:14px">
+            <button class="z-btn fill" data-open-toolkit="services">Гайд слушателя</button><button class="z-btn"
+              id="return-models">Промпты и сервисы</button>
+            <button class="z-btn fill" data-live>Открыть axlgch.art ⤢</button>
+          </div>
+          <p class="z-mono">АЛЕКСАНДР ГУЩИН &nbsp; / &nbsp; AXEL GUCH</p>
+        </div>
+
+        <div class="qr-zine">
+          <span class="kicker" style="margin:0">Сканируйте камерой</span>
+          <canvas id="qrCanvas" width="260" height="260" role="img"
+            aria-label="QR-код со ссылкой на презентацию и гайд"></canvas>
+          <a class="z-mono" id="qrLabel" href="https://ai.axlgch.art/" target="_blank" rel="noopener noreferrer"
+            style="color:var(--crimson);font-weight:700;text-decoration:none">https://ai.axlgch.art/</a>
+          <div class="qr-actions">
+            <button class="z-btn" id="qrCopyBtn" type="button"
+              style="min-height:30px;padding:4px 12px;font-size:11px">Скопировать ссылку</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="nav-arrows" aria-label="Листание">
+    <button id="prevBtn" type="button" aria-label="Предыдущий">←</button>
+    <button id="nextBtn" type="button" aria-label="Следующий">→</button>
+  </div>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+    <figure style="margin:0">
+      <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
+      <figcaption><span id="lbCap"></span><button class="z-btn fill" id="lbClose" type="button">Закрыть</button>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="toolkit-backdrop" id="toolkitModal" hidden role="dialog" aria-modal="true" aria-labelledby="toolkitTitle">
+    <div class="toolkit-drawer">
+      <div class="toolkit-head">
+        <div>
+          <p class="label" style="margin-bottom:6px">Библиотека слушателя</p>
+          <h2 id="toolkitTitle">Гайд и материалы к лекции</h2>
+        </div>
+        <button class="act" id="toolkitClose" type="button">Закрыть</button>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="Разделы библиотеки слушателя">
+        <button class="act" type="button" data-tk-tab="services" aria-pressed="true">Сервисы ИИ</button>
+        <button class="act" type="button" data-tk-tab="prompts" aria-pressed="false">Шаблоны промптов</button>
+        <button class="act" type="button" data-tk-tab="checklist" aria-pressed="false">Дисциплина ума</button>
+      </div>
+
+      <!-- TAB 1: AI SERVICES WITH RUSSIA FILTER -->
+      <div class="tk-panel" id="tk-services">
+        <div class="btn-row" style="margin-bottom:12px">
+          <button class="act" type="button" data-svc-filter="rf" aria-pressed="true">Работает в РФ без VPN</button>
+          <button class="act" type="button" data-svc-filter="all" aria-pressed="false">Показать все</button>
+        </div>
+        <div id="servicesList"></div>
+      </div>
+
+      <!-- TAB 2: COPYABLE PROMPT TEMPLATES -->
+      <div class="tk-panel" id="tk-prompts" hidden>
+        <p class="micro" id="tplCopyMsg" style="margin-bottom:10px;color:var(--cobalt)">Нажмите «Скопировать» и
+          подставьте свой сюжет в квадратные скобки.</p>
+        <div class="prompt-tpl">
+          <div class="prompt-tpl-top"><b>01 · Переосмыслить своё фото города</b><button class="act" type="button"
+              data-copy-tpl="Сохрани архитектуру и геометрию здания с исходного фото. Переведи кадр в низкий вечерний свет, глубокое кобальтовое небо и матовую фактуру. Добавь [один авторский цветовой или геометрический акцент]. Без текста и неонового клише.">Скопировать</button>
+          </div>
+          <p>Сохрани архитектуру и геометрию здания с исходного фото. Переведи кадр в низкий вечерний свет, глубокое
+            кобальтовое небо и матовую фактуру. Добавь [один авторский акцент]. Без текста и неонового клише.</p>
+        </div>
+        <div class="prompt-tpl">
+          <div class="prompt-tpl-top"><b>02 · Оживить набросок</b><button class="act" type="button"
+              data-copy-tpl="Оживи персонажа из моего наброска. Сохрани линии карандаша, пропорции и фон бумаги. Пусть персонаж [повернёт голову / поднимет руку / сделает один шаг]. Камера неподвижна. Остальные детали рисунка остаются на месте.">Скопировать</button>
+          </div>
+          <p>Оживи персонажа из моего наброска. Сохрани линии карандаша, пропорции и фон бумаги. Пусть персонаж
+            [повернёт голову / поднимет руку / сделает один шаг]. Камера неподвижна. Остальные детали рисунка остаются
+            на месте.</p>
+        </div>
+        <div class="prompt-tpl">
+          <div class="prompt-tpl-top"><b>03 · Постановка движения для видео из кадра</b><button class="act"
+              type="button"
+              data-copy-tpl="Медленный плавный пролёт камеры вперёд, без резких рывков. Сохрани стабильную геометрию архитектуры и лицо/силуэт героя. Движется только [один конкретный элемент: свет, облака или парящие геометрические плоскости]. Кинематографичный ритм, без морфинга и лишних объектов в финале.">Скопировать</button>
+          </div>
+          <p>Медленный плавный пролёт камеры вперёд, без рывков. Сохрани стабильную архитектуру. Движется только [один
+            элемент: свет, облака или плоскости]. Без морфинга и лишних деталей в финале.</p>
+        </div>
+        <div class="prompt-tpl">
+          <div class="prompt-tpl-top"><b>04 · Быстрая проверка идеи (3 разных ракурса)</b><button class="act"
+              type="button"
+              data-copy-tpl="Сюжет: [ваш замысел одной фразой]. Сделай композицию с акцентом на [масштаб среды / крупный план и свет / пустое пространство]. Матовая плёночная фактура, естественные тени, без глянцевого 3D-рендера и симметричного силуэта по центру.">Скопировать</button>
+          </div>
+          <p>Сюжет: [замысел одной фразой]. Акцент на [масштаб / крупный свет / паузу]. Матовая фактура, естественные
+            тени, без глянцевого 3D и шаблонной симметрии по центру.</p>
+        </div>
+      </div>
+
+      <!-- TAB 3: INTERACTIVE MIND DISCIPLINE CHECKLIST + 15-MIN EXERCISE -->
+      <div class="tk-panel" id="tk-checklist" hidden>
+        <p class="micro" style="margin-bottom:10px">Отметки сохраняются в вашем браузере — можно возвращаться к списку
+          как к трекеру практики.</p>
+        <label class="checklist-item"><input type="checkbox" data-check="sketch">
+          <div><strong>1. Сначала рука и бумага</strong><span>Сделайте 2–3 быстрых наброска в скетчбуке до открытия
+              нейросети.</span></div>
+        </label>
+        <label class="checklist-item"><input type="checkbox" data-check="refs">
+          <div><strong>2. Своя папка референсов</strong><span>Сохраните 5–10 сильных работ живых художников, фотографов
+              или архитекторов не из ИИ-ленты.</span></div>
+        </label>
+        <label class="checklist-item"><input type="checkbox" data-check="city">
+          <div><strong>3. Живые наблюдения в городе</strong><span>Снимите на телефон 3 фрагмента фасада, фактуры или
+              света — используйте их как основу.</span></div>
+        </label>
+        <label class="checklist-item"><input type="checkbox" data-check="reject">
+          <div><strong>4. Не останавливайтесь на первом кадре</strong><span>Сделайте серию из 10–20 проб, отбракуйте
+              клише и артефакты, оставьте один точный образ.</span></div>
+        </label>
+        <label class="checklist-item"><input type="checkbox" data-check="context">
+          <div><strong>5. Задайте контекст и название</strong><span>Сформулируйте одной фразой, какое высказывание несёт
+              работа и для какой аудитории она сделана.</span></div>
+        </label>
+        <div class="tk-card" style="margin-top:12px">
+          <div class="tk-card-top"><strong style="font-size:15px">Упражнение на 15 минут дома</strong><span
+              class="micro">ПРАКТИКА</span></div>
+          <p>Откройте раздел «Практика дома». Возьмите своё фото, выберите сервис с редактированием по исходнику и
+            сравните две попытки.</p>
         </div>
       </div>
     </div>
   </div>
-</section>
-<section class="page" id="finale" aria-labelledby="t-fin">
-  <div class="stage finale-zine">
-    <div>
-      <p class="kicker">13 / Гайд и портфолио</p>
-      <h2 class="z-title" id="t-fin">Ваши вопросы</h2>
-<p class="z-lead">Откройте гайд слушателя — там собраны ссылки на сервисы, Telegram-бот Syntax, шаблоны запросов и чек-лист на 15 минут.</p>
-      <div class="z-row" style="margin-bottom:14px">
-<button class="z-btn fill" data-open-toolkit="services">Гайд слушателя</button><button class="z-btn" id="return-models">Промпты и сервисы</button>
-        <button class="z-btn fill" data-live>Открыть axlgch.art ⤢</button>
-      </div>
-      <p class="z-mono">АЛЕКСАНДР ГУЩИН &nbsp; / &nbsp; AXEL GUCH</p>
-    </div>
+  <script src="qr.js"></script>
+  <script>
+    (() => {
+      'use strict';
+      const pages = [...document.querySelectorAll('.page')];
+      const hudCounter = document.querySelector('#hudCounter');
+      const bar = document.querySelector('.progress-rail span');
+      const toc = document.querySelector('#toc');
+      const tocList = toc.querySelector('ol');
+      const tocBtn = document.querySelector('#tocBtn');
+      const presentBtn = document.querySelector('#presentBtn');
+      const prevBtn = document.querySelector('#prevBtn');
+      const nextBtn = document.querySelector('#nextBtn');
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-    <div class="qr-zine">
-      <span class="kicker" style="margin:0">Сканируйте камерой</span>
-      <canvas id="qrCanvas" width="260" height="260" role="img" aria-label="QR-код со ссылкой на презентацию и гайд"></canvas>
-      <a class="z-mono" id="qrLabel" href="https://ai.axlgch.art/" target="_blank" rel="noopener noreferrer" style="color:var(--crimson);font-weight:700;text-decoration:none">https://ai.axlgch.art/</a>
-      <div class="qr-actions">
-        <button class="z-btn" id="qrCopyBtn" type="button" style="min-height:30px;padding:4px 12px;font-size:11px">Скопировать ссылку</button>
-      </div>
-    </div>
-  </div>
-</section>
-</main>
-
-<div class="nav-arrows" aria-label="Листание">
-  <button id="prevBtn" type="button" aria-label="Предыдущий">←</button>
-  <button id="nextBtn" type="button" aria-label="Следующий">→</button>
-</div>
-
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
-  <figure style="margin:0">
-    <img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="">
-    <figcaption><span id="lbCap"></span><button class="z-btn fill" id="lbClose" type="button">Закрыть</button></figcaption>
-  </figure>
-</div>
-
-<div class="toolkit-backdrop" id="toolkitModal" hidden role="dialog" aria-modal="true" aria-labelledby="toolkitTitle">
-  <div class="toolkit-drawer">
-    <div class="toolkit-head">
-      <div>
-        <p class="label" style="margin-bottom:6px">Библиотека слушателя</p>
-        <h2 id="toolkitTitle">Гайд и материалы к лекции</h2>
-      </div>
-      <button class="act" id="toolkitClose" type="button">Закрыть</button>
-    </div>
-
-    <div class="btn-row" role="group" aria-label="Разделы библиотеки слушателя">
-      <button class="act" type="button"  data-tk-tab="services" aria-pressed="true">Сервисы ИИ</button>
-      <button class="act" type="button"  data-tk-tab="prompts" aria-pressed="false">Шаблоны промптов</button>
-      <button class="act" type="button"  data-tk-tab="checklist" aria-pressed="false">Дисциплина ума</button>
-    </div>
-
-    <!-- TAB 1: AI SERVICES WITH RUSSIA FILTER -->
-    <div class="tk-panel" id="tk-services">
-      <div class="btn-row" style="margin-bottom:12px">
-        <button class="act" type="button" data-svc-filter="rf" aria-pressed="true">Работает в РФ без VPN</button>
-        <button class="act" type="button" data-svc-filter="all" aria-pressed="false">Показать все</button>
-      </div>
-      <div id="servicesList"></div>
-    </div>
-
-    <!-- TAB 2: COPYABLE PROMPT TEMPLATES -->
-    <div class="tk-panel" id="tk-prompts" hidden>
-      <p class="micro" id="tplCopyMsg" style="margin-bottom:10px;color:var(--cobalt)">Нажмите «Скопировать» и подставьте свой сюжет в квадратные скобки.</p>
-      <div class="prompt-tpl">
-        <div class="prompt-tpl-top"><b>01 · Переосмыслить своё фото города</b><button class="act" type="button" data-copy-tpl="Сохрани архитектуру и геометрию здания с исходного фото. Переведи кадр в низкий вечерний свет, глубокое кобальтовое небо и матовую фактуру. Добавь [один авторский цветовой или геометрический акцент]. Без текста и неонового клише.">Скопировать</button></div>
-        <p>Сохрани архитектуру и геометрию здания с исходного фото. Переведи кадр в низкий вечерний свет, глубокое кобальтовое небо и матовую фактуру. Добавь [один авторский акцент]. Без текста и неонового клише.</p>
-      </div>
-      <div class="prompt-tpl">
-        <div class="prompt-tpl-top"><b>02 · Оживить набросок</b><button class="act" type="button" data-copy-tpl="Оживи персонажа из моего наброска. Сохрани линии карандаша, пропорции и фон бумаги. Пусть персонаж [повернёт голову / поднимет руку / сделает один шаг]. Камера неподвижна. Остальные детали рисунка остаются на месте.">Скопировать</button></div>
-        <p>Оживи персонажа из моего наброска. Сохрани линии карандаша, пропорции и фон бумаги. Пусть персонаж [повернёт голову / поднимет руку / сделает один шаг]. Камера неподвижна. Остальные детали рисунка остаются на месте.</p>
-      </div>
-      <div class="prompt-tpl">
-        <div class="prompt-tpl-top"><b>03 · Постановка движения для видео из кадра</b><button class="act" type="button" data-copy-tpl="Медленный плавный пролёт камеры вперёд, без резких рывков. Сохрани стабильную геометрию архитектуры и лицо/силуэт героя. Движется только [один конкретный элемент: свет, облака или парящие геометрические плоскости]. Кинематографичный ритм, без морфинга и лишних объектов в финале.">Скопировать</button></div>
-        <p>Медленный плавный пролёт камеры вперёд, без рывков. Сохрани стабильную архитектуру. Движется только [один элемент: свет, облака или плоскости]. Без морфинга и лишних деталей в финале.</p>
-      </div>
-      <div class="prompt-tpl">
-        <div class="prompt-tpl-top"><b>04 · Быстрая проверка идеи (3 разных ракурса)</b><button class="act" type="button" data-copy-tpl="Сюжет: [ваш замысел одной фразой]. Сделай композицию с акцентом на [масштаб среды / крупный план и свет / пустое пространство]. Матовая плёночная фактура, естественные тени, без глянцевого 3D-рендера и симметричного силуэта по центру.">Скопировать</button></div>
-        <p>Сюжет: [замысел одной фразой]. Акцент на [масштаб / крупный свет / паузу]. Матовая фактура, естественные тени, без глянцевого 3D и шаблонной симметрии по центру.</p>
-      </div>
-    </div>
-
-    <!-- TAB 3: INTERACTIVE MIND DISCIPLINE CHECKLIST + 15-MIN EXERCISE -->
-    <div class="tk-panel" id="tk-checklist" hidden>
-      <p class="micro" style="margin-bottom:10px">Отметки сохраняются в вашем браузере — можно возвращаться к списку как к трекеру практики.</p>
-      <label class="checklist-item"><input type="checkbox" data-check="sketch"><div><strong>1. Сначала рука и бумага</strong><span>Сделайте 2–3 быстрых наброска в скетчбуке до открытия нейросети.</span></div></label>
-      <label class="checklist-item"><input type="checkbox" data-check="refs"><div><strong>2. Своя папка референсов</strong><span>Сохраните 5–10 сильных работ живых художников, фотографов или архитекторов не из ИИ-ленты.</span></div></label>
-      <label class="checklist-item"><input type="checkbox" data-check="city"><div><strong>3. Живые наблюдения в городе</strong><span>Снимите на телефон 3 фрагмента фасада, фактуры или света — используйте их как основу.</span></div></label>
-      <label class="checklist-item"><input type="checkbox" data-check="reject"><div><strong>4. Не останавливайтесь на первом кадре</strong><span>Сделайте серию из 10–20 проб, отбракуйте клише и артефакты, оставьте один точный образ.</span></div></label>
-      <label class="checklist-item"><input type="checkbox" data-check="context"><div><strong>5. Задайте контекст и название</strong><span>Сформулируйте одной фразой, какое высказывание несёт работа и для какой аудитории она сделана.</span></div></label>
-      <div class="tk-card" style="margin-top:12px">
-        <div class="tk-card-top"><strong style="font-size:15px">Упражнение на 15 минут дома</strong><span class="micro">ПРАКТИКА</span></div>
-        <p>Откройте раздел «Практика дома». Возьмите своё фото, выберите сервис с редактированием по исходнику и сравните две попытки.</p>
-      </div>
-    </div>
-  </div>
-</div>
-<script src="qr.js"></script>
-<script>
-(() => {
-  'use strict';
-  const pages = [...document.querySelectorAll('.page')];
-  const hudCounter = document.querySelector('#hudCounter');
-  const bar = document.querySelector('.progress-rail span');
-  const toc = document.querySelector('#toc');
-  const tocList = toc.querySelector('ol');
-  const tocBtn = document.querySelector('#tocBtn');
-  const presentBtn = document.querySelector('#presentBtn');
-  const prevBtn = document.querySelector('#prevBtn');
-  const nextBtn = document.querySelector('#nextBtn');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-
-const titles = ["Художник и нейросеть","От «Тавриды» до Кировска","Фильм «Сквозь время»","Почему столько споров об ИИ?","Как я работаю над идеей","Как я делал «Сквозь время»","Какие работы я запоминаю?","Чем я пользуюсь","Зачем я до сих пор рисую","Что я оставляю за собой","Мой сайт","Как попробовать сегодня вечером","Гайд и вопросы"];
+      const titles = ["Художник и нейросеть", "От «Тавриды» до Кировска", "Фильм «Сквозь время»", "Почему столько споров об ИИ?", "Как я работаю над идеей", "Как я делал «Сквозь время»", "Какие работы я запоминаю?", "Чем я пользуюсь", "Зачем я до сих пор рисую", "Что я оставляю за собой", "Мой сайт", "Как попробовать сегодня вечером", "Гайд и вопросы"];
 
 
 
@@ -936,571 +2284,573 @@ const titles = ["Художник и нейросеть","От «Тавриды�
 
 
 
-  let active = 0;
-  let present = false;
-  const speaker = new URLSearchParams(location.search).get('speaker') === '1' ? window.opener : null;
-  function reportSlide(){
-    if(speaker && !speaker.closed) speaker.postMessage({type:'lecture:slide',index:active},'*');
-  }
-  if(speaker) window.addEventListener('message',event=>{
-    if(event.source!==speaker || !event.data)return;
-    const {type,index}=event.data;
-    if(type==='lecture:get')reportSlide();
-    if(type==='lecture:go' && Number.isInteger(index) && index>=0 && index<pages.length){
-      if(!present)togglePresent();
-      go(index);
-    }
-  });
-
-  /* =========================================================
-     NAVIGATION & PRESENT MODE
-     ========================================================= */
-  function setActive(i, updateHash = false, dir = 1) {
-if(i!==active) mCtx.clearRect(0,0,mCanvas.width,mCanvas.height);    active = Math.max(0, Math.min(pages.length - 1, i));
-bar.parentElement.setAttribute('aria-valuenow',active+1);
-    hudCounter.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(pages.length).padStart(2, '0');
-    bar.style.width = ((active + 1) / pages.length * 100) + '%';
-    prevBtn.disabled = active === 0;
-    nextBtn.disabled = active === pages.length - 1;
-    pages.forEach((p, idx) => {
-      const now = idx === active;
-      p.classList.remove('dir-next', 'dir-prev');
-      if (now) {
-        p.classList.add('active');
-        if (present && !reduced.matches) { void p.offsetWidth; p.classList.add(dir < 0 ? 'dir-prev' : 'dir-next'); }
-      } else p.classList.remove('active');
-      tocList.children[idx]?.querySelector('a')?.classList.toggle('now', now);
-    });
-    if (updateHash && location.hash !== '#' + pages[active].id) history.replaceState(null, '', '#' + pages[active].id);
-    reportSlide();if(active===4)window.reportBook?.();
-    const v = document.querySelector('#exVid');
-    if (v && pages[active].id !== 'video' && !v.paused) v.pause();
-    const cm = document.querySelector('#coverMotion');
-    if (cm && pages[active].id !== 'cover' && !cm.paused) cm.pause();
-  }
-  function go(i) {
-    const t = Math.max(0, Math.min(pages.length - 1, i));
-    const dir = t < active ? -1 : 1;
-    if(present)window.scrollTo({top:0,behavior:"instant"});else pages[t].scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
-    setActive(t, true, dir);
-  }
-  pages.forEach((p, i) => {
-    const li = document.createElement('li'), a = document.createElement('a');
-    a.href = '#' + p.id;
-    a.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span><span>${titles[i]}</span>`;
-    a.addEventListener('click', (e) => { e.preventDefault(); go(i); toc.hidden = true; tocBtn.setAttribute('aria-expanded', 'false'); });
-    li.append(a); tocList.append(li);
-  });
-  tocBtn.addEventListener('click', () => { toc.hidden = !toc.hidden; tocBtn.setAttribute('aria-expanded', String(!toc.hidden)); });
-  prevBtn.addEventListener('click', () => go(active - 1));
-  nextBtn.addEventListener('click', () => go(active + 1));
-
-  document.querySelector('#return-models').onclick=()=>go(pages.findIndex(p=>p.id==='z-tools'));
-const io = new IntersectionObserver((entries) => {
-    if (present) return;
-const best=pages.map(target=>({target,r:target.getBoundingClientRect()})).find(({r})=>r.top<=innerHeight/2&&r.bottom>innerHeight/2);
-    if (best) setActive(pages.indexOf(best.target), false, 1);
-  }, { threshold: [0,.1,.25,.45,.5,.7,.9,1] });
-  pages.forEach((p) => io.observe(p));
-
-  function togglePresent() {
-    present = !present;
-    document.documentElement.classList.toggle('present', present);
-    presentBtn.setAttribute('aria-pressed', String(present));
-    presentBtn.textContent = present ? 'Выйти (Esc)' : 'Показ (P)';
-    setActive(active, true, 1);
-    if (present) window.scrollTo({ top: 0, behavior: 'instant' });
-    else requestAnimationFrame(() => pages[active].scrollIntoView({ behavior: 'instant', block: 'start' }));
-  }
-  presentBtn.addEventListener('click', togglePresent);
-
-  /* =========================================================
-     GLOBAL LIVE ARTIST MARKER (DRAW OVER ANY SLIDE — KEY "D")
-     ========================================================= */
-  const mCanvas = document.querySelector('#markerCanvas');
-  const mCtx = mCanvas.getContext('2d');
-  const markerBtn = document.querySelector('#markerBtn');
-  let markerOn = false, drawing = false, markerColor = '#234ee0', lastPt = null;
-
-  function resizeMarker() {
-    const snap = mCanvas.width ? mCtx.getImageData(0, 0, mCanvas.width, mCanvas.height) : null;
-    mCanvas.width = window.innerWidth; mCanvas.height = window.innerHeight;
-    if (snap) mCtx.putImageData(snap, 0, 0);
-  }
-  resizeMarker();
-  window.addEventListener('resize', resizeMarker);
-
-  function setMarker(on) {
-    markerOn = on;
-    document.body.classList.toggle('marker-on', on);
-    markerBtn.setAttribute('aria-pressed', String(on));
-  }
-  markerBtn.addEventListener('click', () => setMarker(!markerOn));
-  document.querySelector('#exitMarkerBtn').addEventListener('click', () => setMarker(false));
-  document.querySelector('#clearMarkerBtn').addEventListener('click', () => mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height));
-  document.querySelectorAll('.swatch').forEach((s) => s.addEventListener('click', () => {
-    document.querySelectorAll('.swatch').forEach((x) => x.classList.remove('active'));
-    s.classList.add('active'); markerColor = s.dataset.color;
-  }));
-
-  mCanvas.addEventListener('pointerdown', (e) => {
-    if (!markerOn) return;
-    drawing = true; mCanvas.setPointerCapture(e.pointerId);
-    lastPt = [e.clientX, e.clientY];
-  });
-  mCanvas.addEventListener('pointermove', (e) => {
-    if (!drawing || !lastPt) return;
-    mCtx.strokeStyle = markerColor;
-    mCtx.lineWidth = 4.5;
-    mCtx.lineCap = 'round';
-    mCtx.lineJoin = 'round';
-    mCtx.beginPath(); mCtx.moveTo(lastPt[0], lastPt[1]); mCtx.lineTo(e.clientX, e.clientY); mCtx.stroke();
-    lastPt = [e.clientX, e.clientY];
-  });
-  ['pointerup', 'pointercancel'].forEach((ev) => mCanvas.addEventListener(ev, () => { drawing = false; lastPt = null; }));
-
-  const coverEl=document.querySelector('#cover');
-  const artLayer=coverEl.querySelector('.cover-art');
-  const motion=document.querySelector('#coverMotion');
-  let visible=false;
-  function syncCover(){
-    if(visible&&!document.hidden&&!reduced.matches) motion.play().catch(()=>{});
-    else motion.pause();
-  }
-  new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting;
-    syncCover();
-  }).observe(coverEl);
-  document.addEventListener('visibilitychange',syncCover);
-  reduced.addEventListener('change',syncCover);
-  let tx=-1000,ty=-1000,x=-1000,y=-1000,raf=0;
-  function animateColor(){
-    x+=(tx-x)*.2;y+=(ty-y)*.2;
-    artLayer.style.setProperty('--px',x+'px');artLayer.style.setProperty('--py',y+'px');
-    if(Math.abs(tx-x)+Math.abs(ty-y)>.3)raf=requestAnimationFrame(animateColor);
-    else raf=0;
-  }
-  coverEl.addEventListener('pointermove',e=>{
-    if(e.pointerType==='touch')return;
-    const r=artLayer.getBoundingClientRect();
-    tx=e.clientX-r.left;ty=e.clientY-r.top;
-    if(!artLayer.classList.contains('hover-color')){x=tx;y=ty;artLayer.classList.add('hover-color')}
-    if(!raf)raf=requestAnimationFrame(animateColor);
-  });
-  coverEl.addEventListener('pointerleave',()=>{
-    artLayer.classList.remove('hover-color');
-    cancelAnimationFrame(raf);raf=0;
-  });
-  coverEl.addEventListener('click',e=>{
-    if(!e.target.closest('button,a,canvas'))artLayer.classList.toggle('all-color');
-  });
-
-  /* =========================================================
-     SHOWSTOPPER #2: FREE-DRAG ARTIST STUDIO DESK
-     ========================================================= */
-  const lb = document.querySelector('#lightbox');
-  const exVid = document.querySelector('#exVid'), playVidBtn = document.querySelector('#playVidBtn');
-  playVidBtn.addEventListener('click', () => { if (exVid.paused) exVid.play().catch(() => {}); else exVid.pause(); });
-  ['play', 'pause', 'ended'].forEach(ev => exVid.addEventListener(ev, () => { playVidBtn.textContent = exVid.paused ? '▶ Смотреть видео' : '❚❚ Пауза'; }));
-  const desk = document.querySelector('#deskSurface');
-  const deskItems = [...desk.querySelectorAll('.desk-item')];
-  let topZ = 10;
-
-  function layoutDesk(tidy = false) {
-    const w = desk.clientWidth || 1100;
-    const h = desk.clientHeight || 450;
-    deskItems.forEach((el, idx) => {
-if(w<850){el.style.left=(idx%2?52:3)+'%';el.style.top=(10+Math.floor(idx/2)*h/4)+'px';el.style.transform='rotate('+(tidy?0:el.dataset.r/2)+'deg)'}else if(tidy){
-        const col = idx % 4, row = Math.floor(idx / 4);
-        const cellW = (w - 40) / 4;
-        el.style.left = (20 + col * cellW) + 'px';
-        el.style.top = (20 + row * (h / 2 - 12)) + 'px';
-        el.style.transform = 'rotate(0deg)';
-      } else {
-        const x = Math.min(w - el.offsetWidth - 12, Number(el.dataset.x) * (w / 1100));
-        const y = Math.min(h - el.offsetHeight - 10, Number(el.dataset.y) * (h / 460));
-        el.style.left = Math.max(12, x) + 'px';
-        el.style.top = Math.max(12, y) + 'px';
-        el.style.transform = `rotate(${el.dataset.r}deg)`;
+      let active = 0;
+      let present = false;
+      const speaker = new URLSearchParams(location.search).get('speaker') === '1' ? window.opener : null;
+      function reportSlide() {
+        if (speaker && !speaker.closed) speaker.postMessage({ type: 'lecture:slide', index: active }, '*');
       }
-      el.style.zIndex = String(idx + 2);
-    });
-  }
-layoutDesk(false);new ResizeObserver(()=>{if(desk.clientWidth)layoutDesk(false)}).observe(desk);
-
-  deskItems.forEach((el) => {
-    let dragging = false, offX = 0, offY = 0;
-    el.addEventListener('pointerdown', (e) => {
-      if (markerOn) return;
-      dragging = true;
-      el.setPointerCapture(e.pointerId);
-      el.style.zIndex = String(++topZ);
-      const r = el.getBoundingClientRect();
-      offX = e.clientX - r.left;
-      offY = e.clientY - r.top;
-    });
-    el.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
-      const dr = desk.getBoundingClientRect();
-      const nx = Math.max(-40, Math.min(dr.width - 80, e.clientX - dr.left - offX));
-      const ny = Math.max(-20, Math.min(dr.height - 60, e.clientY - dr.top - offY));
-      el.style.left = nx + 'px';
-      el.style.top = ny + 'px';
-    });
-    ['pointerup', 'pointercancel'].forEach((ev) => el.addEventListener(ev, () => { dragging = false; }));
-  });
-  document.querySelector('#scatterDeskBtn').addEventListener('click', () => layoutDesk(false));
-  document.querySelector('#tidyDeskBtn').addEventListener('click', () => layoutDesk(true));
-
-  /* =========================================================
-     SLIDE 07: LIVE AI STREAM COUNTER & DISSOLVING BACKGROUND
-     ========================================================= */
-  const proofs=[60,61,62,54,49,50,51,52,53,55].map(i=>{let im=new Image;im.src=art[i].src;return im});
-
-  // Live AI-image stream counter (~34M/day ≈ 393.5 images/sec)
-  const AI_RATE_PER_SEC = 393.5;
-  let aiStreamStart = performance.now();
-  const slopCountEl = document.querySelector('#slopCount');
-  const slopResetBtn = document.querySelector('#slopResetBtn');
-  const numFmt = new Intl.NumberFormat('ru-RU');
-  function formatStreamCount() {
-    if (reduced.matches) return '~390 / сек';
-    const sec = Math.max(0, (performance.now() - aiStreamStart) / 1000);
-    return '~' + numFmt.format(Math.floor(sec * AI_RATE_PER_SEC));
-  }
-  function tickStreamCounters() {
-    const val = formatStreamCount();
-    if (slopCountEl) slopCountEl.textContent = val;
-  }
-  if (slopResetBtn) {
-    slopResetBtn.addEventListener('click', () => {
-      aiStreamStart = performance.now();
-      tickStreamCounters();
-    });
-  }
-  tickStreamCounters();
-  if (!reduced.matches) setInterval(tickStreamCounters, 80);
-
-  // Slide 07 gentle background slop pile (accumulates on "Знакомые клише", dissolves on "Что меня зацепило")
-  const risksSec = document.querySelector('#z-risks');
-  const sBg = document.querySelector('#slopBgCanvas');
-  if (risksSec && sBg) {
-    const sCtx = sBg.getContext('2d');
-    let sCards = [], sRaf = 0, sMode = 0, sVisible = false, sSpawnAt = 0, sIdx = 0;
-    const MAX_BG_CARDS = 30;
-    function resizeSlopBg() {
-      const r = risksSec.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const w = Math.max(320, Math.round(r.width || window.innerWidth));
-      const h = Math.max(320, Math.round(r.height || window.innerHeight));
-      sBg.width = Math.round(w * dpr);
-      sBg.height = Math.round(h * dpr);
-      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      sBg._w = w; sBg._h = h;
-    }
-    function addBgCard(immediate = false) {
-      if (sCards.length >= MAX_BG_CARDS) return;
-      const w = sBg._w || 1280, h = sBg._h || 720;
-      const cw = 68 + Math.random() * 34;
-      const ch = cw * (0.64 + Math.random() * 0.16);
-      const slot = sCards.length;
-      const col = (slot * 0.6180339887) % 1; // golden-ratio spread across full width
-      const tx = 24 + col * Math.max(80, w - cw - 48);
-      const rowLayer = Math.floor(slot / 7);
-      const ty = h - ch * 0.55 - rowLayer * (ch * 0.52) - Math.random() * 24;
-      sCards.push({
-        photo: (sIdx++) % proofs.length,
-        x: tx + (Math.random() - 0.5) * 18,
-        y: immediate ? ty : -ch - Math.random() * 50,
-        ty,
-        vy: immediate ? 0 : 1.1 + Math.random() * 1.4,
-        w: cw, h: ch,
-        ang: (Math.random() - 0.5) * 0.34,
-        alpha: immediate ? 1 : 0,
-        settled: immediate
+      if (speaker) window.addEventListener('message', event => {
+        if (event.source !== speaker || !event.data) return;
+        const { type, index } = event.data;
+        if (type === 'lecture:get') reportSlide();
+        if (type === 'lecture:go' && Number.isInteger(index) && index >= 0 && index < pages.length) {
+          if (!present) togglePresent();
+          go(index);
+        }
       });
-    }
-    function seedBgPile(count = 10) {
-      sCards = [];
-      for (let i = 0; i < count; i++) addBgCard(true);
-    }
-    function drawSlopBg(now) {
-      const w = sBg._w || 1280, h = sBg._h || 720;
-      sCtx.clearRect(0, 0, w, h);
-      if (!reduced.matches && sMode === 0 && sVisible && sCards.length < MAX_BG_CARDS && now > sSpawnAt) {
-        addBgCard(false);
-        sSpawnAt = now + 460;
+
+      /* =========================================================
+         NAVIGATION & PRESENT MODE
+         ========================================================= */
+      function setActive(i, updateHash = false, dir = 1) {
+        if (i !== active) mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height); active = Math.max(0, Math.min(pages.length - 1, i));
+        bar.parentElement.setAttribute('aria-valuenow', active + 1);
+        hudCounter.textContent = String(active + 1).padStart(2, '0') + ' / ' + String(pages.length).padStart(2, '0');
+        bar.style.width = ((active + 1) / pages.length * 100) + '%';
+        prevBtn.disabled = active === 0;
+        nextBtn.disabled = active === pages.length - 1;
+        pages.forEach((p, idx) => {
+          const now = idx === active;
+          p.classList.remove('dir-next', 'dir-prev');
+          if (now) {
+            p.classList.add('active');
+            if (present && !reduced.matches) { void p.offsetWidth; p.classList.add(dir < 0 ? 'dir-prev' : 'dir-next'); }
+          } else p.classList.remove('active');
+          tocList.children[idx]?.querySelector('a')?.classList.toggle('now', now);
+        });
+        if (updateHash && location.hash !== '#' + pages[active].id) history.replaceState(null, '', '#' + pages[active].id);
+        reportSlide(); if (active === 4) window.reportBook?.();
+        const v = document.querySelector('#exVid');
+        if (v && pages[active].id !== 'video' && !v.paused) v.pause();
+        const cm = document.querySelector('#coverMotion');
+        if (cm && pages[active].id !== 'cover' && !cm.paused) cm.pause();
       }
-      let moving = false;
-      for (const c of sCards) {
-        if (!c.settled) {
-          c.vy = Math.min(c.vy + 0.18, 7.5);
-          c.y += c.vy;
-          c.alpha = Math.min(1, c.alpha + 0.06);
-          if (c.y >= c.ty) {
-            c.y = c.ty;
-            c.vy = 0;
-            c.settled = true;
+      function go(i) {
+        const t = Math.max(0, Math.min(pages.length - 1, i));
+        const dir = t < active ? -1 : 1;
+        if (present) window.scrollTo({ top: 0, behavior: "instant" }); else pages[t].scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth', block: 'start' });
+        setActive(t, true, dir);
+      }
+      pages.forEach((p, i) => {
+        const li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#' + p.id;
+        a.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span><span>${titles[i]}</span>`;
+        a.addEventListener('click', (e) => { e.preventDefault(); go(i); toc.hidden = true; tocBtn.setAttribute('aria-expanded', 'false'); });
+        li.append(a); tocList.append(li);
+      });
+      tocBtn.addEventListener('click', () => { toc.hidden = !toc.hidden; tocBtn.setAttribute('aria-expanded', String(!toc.hidden)); });
+      prevBtn.addEventListener('click', () => go(active - 1));
+      nextBtn.addEventListener('click', () => go(active + 1));
+
+      document.querySelector('#return-models').onclick = () => go(pages.findIndex(p => p.id === 'z-tools'));
+      const io = new IntersectionObserver((entries) => {
+        if (present) return;
+        const best = pages.map(target => ({ target, r: target.getBoundingClientRect() })).find(({ r }) => r.top <= innerHeight / 2 && r.bottom > innerHeight / 2);
+        if (best) setActive(pages.indexOf(best.target), false, 1);
+      }, { threshold: [0, .1, .25, .45, .5, .7, .9, 1] });
+      pages.forEach((p) => io.observe(p));
+
+      function togglePresent() {
+        present = !present;
+        document.documentElement.classList.toggle('present', present);
+        presentBtn.setAttribute('aria-pressed', String(present));
+        presentBtn.textContent = present ? 'Выйти (Esc)' : 'Показ (P)';
+        setActive(active, true, 1);
+        if (present) window.scrollTo({ top: 0, behavior: 'instant' });
+        else requestAnimationFrame(() => pages[active].scrollIntoView({ behavior: 'instant', block: 'start' }));
+      }
+      presentBtn.addEventListener('click', togglePresent);
+
+      /* =========================================================
+         GLOBAL LIVE ARTIST MARKER (DRAW OVER ANY SLIDE — KEY "D")
+         ========================================================= */
+      const mCanvas = document.querySelector('#markerCanvas');
+      const mCtx = mCanvas.getContext('2d');
+      const markerBtn = document.querySelector('#markerBtn');
+      let markerOn = false, drawing = false, markerColor = '#234ee0', lastPt = null;
+
+      function resizeMarker() {
+        const snap = mCanvas.width ? mCtx.getImageData(0, 0, mCanvas.width, mCanvas.height) : null;
+        mCanvas.width = window.innerWidth; mCanvas.height = window.innerHeight;
+        if (snap) mCtx.putImageData(snap, 0, 0);
+      }
+      resizeMarker();
+      window.addEventListener('resize', resizeMarker);
+
+      function setMarker(on) {
+        markerOn = on;
+        document.body.classList.toggle('marker-on', on);
+        markerBtn.setAttribute('aria-pressed', String(on));
+      }
+      markerBtn.addEventListener('click', () => setMarker(!markerOn));
+      document.querySelector('#exitMarkerBtn').addEventListener('click', () => setMarker(false));
+      document.querySelector('#clearMarkerBtn').addEventListener('click', () => mCtx.clearRect(0, 0, mCanvas.width, mCanvas.height));
+      document.querySelectorAll('.swatch').forEach((s) => s.addEventListener('click', () => {
+        document.querySelectorAll('.swatch').forEach((x) => x.classList.remove('active'));
+        s.classList.add('active'); markerColor = s.dataset.color;
+      }));
+
+      mCanvas.addEventListener('pointerdown', (e) => {
+        if (!markerOn) return;
+        drawing = true; mCanvas.setPointerCapture(e.pointerId);
+        lastPt = [e.clientX, e.clientY];
+      });
+      mCanvas.addEventListener('pointermove', (e) => {
+        if (!drawing || !lastPt) return;
+        mCtx.strokeStyle = markerColor;
+        mCtx.lineWidth = 4.5;
+        mCtx.lineCap = 'round';
+        mCtx.lineJoin = 'round';
+        mCtx.beginPath(); mCtx.moveTo(lastPt[0], lastPt[1]); mCtx.lineTo(e.clientX, e.clientY); mCtx.stroke();
+        lastPt = [e.clientX, e.clientY];
+      });
+      ['pointerup', 'pointercancel'].forEach((ev) => mCanvas.addEventListener(ev, () => { drawing = false; lastPt = null; }));
+
+      const coverEl = document.querySelector('#cover');
+      const artLayer = coverEl.querySelector('.cover-art');
+      const motion = document.querySelector('#coverMotion');
+      let visible = false;
+      function syncCover() {
+        if (visible && !document.hidden && !reduced.matches) motion.play().catch(() => { });
+        else motion.pause();
+      }
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncCover();
+      }).observe(coverEl);
+      document.addEventListener('visibilitychange', syncCover);
+      reduced.addEventListener('change', syncCover);
+      let tx = -1000, ty = -1000, x = -1000, y = -1000, raf = 0;
+      function animateColor() {
+        x += (tx - x) * .2; y += (ty - y) * .2;
+        artLayer.style.setProperty('--px', x + 'px'); artLayer.style.setProperty('--py', y + 'px');
+        if (Math.abs(tx - x) + Math.abs(ty - y) > .3) raf = requestAnimationFrame(animateColor);
+        else raf = 0;
+      }
+      coverEl.addEventListener('pointermove', e => {
+        if (e.pointerType === 'touch') return;
+        const r = artLayer.getBoundingClientRect();
+        tx = e.clientX - r.left; ty = e.clientY - r.top;
+        if (!artLayer.classList.contains('hover-color')) { x = tx; y = ty; artLayer.classList.add('hover-color') }
+        if (!raf) raf = requestAnimationFrame(animateColor);
+      });
+      coverEl.addEventListener('pointerleave', () => {
+        artLayer.classList.remove('hover-color');
+        cancelAnimationFrame(raf); raf = 0;
+      });
+      coverEl.addEventListener('click', e => {
+        if (!e.target.closest('button,a,canvas')) artLayer.classList.toggle('all-color');
+      });
+
+      /* =========================================================
+         SHOWSTOPPER #2: FREE-DRAG ARTIST STUDIO DESK
+         ========================================================= */
+      const lb = document.querySelector('#lightbox');
+      const exVid = document.querySelector('#exVid'), playVidBtn = document.querySelector('#playVidBtn');
+      playVidBtn.addEventListener('click', () => { if (exVid.paused) exVid.play().catch(() => { }); else exVid.pause(); });
+      ['play', 'pause', 'ended'].forEach(ev => exVid.addEventListener(ev, () => { playVidBtn.textContent = exVid.paused ? '▶ Смотреть видео' : '❚❚ Пауза'; }));
+      const desk = document.querySelector('#deskSurface');
+      const deskItems = [...desk.querySelectorAll('.desk-item')];
+      let topZ = 10;
+
+      function layoutDesk(tidy = false) {
+        const w = desk.clientWidth || 1100;
+        const h = desk.clientHeight || 450;
+        deskItems.forEach((el, idx) => {
+          if (w < 850) { el.style.left = (idx % 2 ? 52 : 3) + '%'; el.style.top = (10 + Math.floor(idx / 2) * h / 4) + 'px'; el.style.transform = 'rotate(' + (tidy ? 0 : el.dataset.r / 2) + 'deg)' } else if (tidy) {
+            const col = idx % 4, row = Math.floor(idx / 4);
+            const cellW = (w - 40) / 4;
+            el.style.left = (20 + col * cellW) + 'px';
+            el.style.top = (20 + row * (h / 2 - 12)) + 'px';
+            el.style.transform = 'rotate(0deg)';
           } else {
-            moving = true;
+            const x = Math.min(w - el.offsetWidth - 12, Number(el.dataset.x) * (w / 1100));
+            const y = Math.min(h - el.offsetHeight - 10, Number(el.dataset.y) * (h / 460));
+            el.style.left = Math.max(12, x) + 'px';
+            el.style.top = Math.max(12, y) + 'px';
+            el.style.transform = `rotate(${el.dataset.r}deg)`;
+          }
+          el.style.zIndex = String(idx + 2);
+        });
+      }
+      layoutDesk(false); new ResizeObserver(() => { if (desk.clientWidth) layoutDesk(false) }).observe(desk);
+
+      deskItems.forEach((el) => {
+        let dragging = false, offX = 0, offY = 0;
+        el.addEventListener('pointerdown', (e) => {
+          if (markerOn) return;
+          dragging = true;
+          el.setPointerCapture(e.pointerId);
+          el.style.zIndex = String(++topZ);
+          const r = el.getBoundingClientRect();
+          offX = e.clientX - r.left;
+          offY = e.clientY - r.top;
+        });
+        el.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dr = desk.getBoundingClientRect();
+          const nx = Math.max(-40, Math.min(dr.width - 80, e.clientX - dr.left - offX));
+          const ny = Math.max(-20, Math.min(dr.height - 60, e.clientY - dr.top - offY));
+          el.style.left = nx + 'px';
+          el.style.top = ny + 'px';
+        });
+        ['pointerup', 'pointercancel'].forEach((ev) => el.addEventListener(ev, () => { dragging = false; }));
+      });
+      document.querySelector('#scatterDeskBtn').addEventListener('click', () => layoutDesk(false));
+      document.querySelector('#tidyDeskBtn').addEventListener('click', () => layoutDesk(true));
+
+      /* =========================================================
+         SLIDE 07: LIVE AI STREAM COUNTER & DISSOLVING BACKGROUND
+         ========================================================= */
+      const proofs = [60, 61, 62, 54, 49, 50, 51, 52, 53, 55].map(i => { let im = new Image; im.src = art[i].src; return im });
+
+      // Live AI-image stream counter (~34M/day ≈ 393.5 images/sec)
+      const AI_RATE_PER_SEC = 393.5;
+      let aiStreamStart = performance.now();
+      const slopCountEl = document.querySelector('#slopCount');
+      const slopResetBtn = document.querySelector('#slopResetBtn');
+      const numFmt = new Intl.NumberFormat('ru-RU');
+      function formatStreamCount() {
+        if (reduced.matches) return '~390 / сек';
+        const sec = Math.max(0, (performance.now() - aiStreamStart) / 1000);
+        return '~' + numFmt.format(Math.floor(sec * AI_RATE_PER_SEC));
+      }
+      function tickStreamCounters() {
+        const val = formatStreamCount();
+        if (slopCountEl) slopCountEl.textContent = val;
+      }
+      if (slopResetBtn) {
+        slopResetBtn.addEventListener('click', () => {
+          aiStreamStart = performance.now();
+          tickStreamCounters();
+        });
+      }
+      tickStreamCounters();
+      if (!reduced.matches) setInterval(tickStreamCounters, 80);
+
+      // Slide 07 gentle background slop pile (accumulates on "Знакомые клише", dissolves on "Что меня зацепило")
+      const risksSec = document.querySelector('#z-risks');
+      const sBg = document.querySelector('#slopBgCanvas');
+      if (risksSec && sBg) {
+        const sCtx = sBg.getContext('2d');
+        let sCards = [], sRaf = 0, sMode = 0, sVisible = false, sSpawnAt = 0, sIdx = 0;
+        const MAX_BG_CARDS = 30;
+        function resizeSlopBg() {
+          const r = risksSec.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = Math.max(320, Math.round(r.width || window.innerWidth));
+          const h = Math.max(320, Math.round(r.height || window.innerHeight));
+          sBg.width = Math.round(w * dpr);
+          sBg.height = Math.round(h * dpr);
+          sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          sBg._w = w; sBg._h = h;
+        }
+        function addBgCard(immediate = false) {
+          if (sCards.length >= MAX_BG_CARDS) return;
+          const w = sBg._w || 1280, h = sBg._h || 720;
+          const cw = 68 + Math.random() * 34;
+          const ch = cw * (0.64 + Math.random() * 0.16);
+          const slot = sCards.length;
+          const col = (slot * 0.6180339887) % 1; // golden-ratio spread across full width
+          const tx = 24 + col * Math.max(80, w - cw - 48);
+          const rowLayer = Math.floor(slot / 7);
+          const ty = h - ch * 0.55 - rowLayer * (ch * 0.52) - Math.random() * 24;
+          sCards.push({
+            photo: (sIdx++) % proofs.length,
+            x: tx + (Math.random() - 0.5) * 18,
+            y: immediate ? ty : -ch - Math.random() * 50,
+            ty,
+            vy: immediate ? 0 : 1.1 + Math.random() * 1.4,
+            w: cw, h: ch,
+            ang: (Math.random() - 0.5) * 0.34,
+            alpha: immediate ? 1 : 0,
+            settled: immediate
+          });
+        }
+        function seedBgPile(count = 10) {
+          sCards = [];
+          for (let i = 0; i < count; i++) addBgCard(true);
+        }
+        function drawSlopBg(now) {
+          const w = sBg._w || 1280, h = sBg._h || 720;
+          sCtx.clearRect(0, 0, w, h);
+          if (!reduced.matches && sMode === 0 && sVisible && sCards.length < MAX_BG_CARDS && now > sSpawnAt) {
+            addBgCard(false);
+            sSpawnAt = now + 460;
+          }
+          let moving = false;
+          for (const c of sCards) {
+            if (!c.settled) {
+              c.vy = Math.min(c.vy + 0.18, 7.5);
+              c.y += c.vy;
+              c.alpha = Math.min(1, c.alpha + 0.06);
+              if (c.y >= c.ty) {
+                c.y = c.ty;
+                c.vy = 0;
+                c.settled = true;
+              } else {
+                moving = true;
+              }
+            }
+            const im = proofs[c.photo];
+            sCtx.save();
+            sCtx.globalAlpha = 0.28 * c.alpha;
+            sCtx.translate(c.x + c.w / 2, c.y + c.h / 2);
+            sCtx.rotate(c.ang);
+            sCtx.fillStyle = '#fff';
+            sCtx.fillRect(-c.w / 2 - 2, -c.h / 2 - 2, c.w + 4, c.h + 4);
+            if (im && im.naturalWidth) {
+              const k = Math.min(im.width / c.w, im.height / c.h);
+              sCtx.drawImage(im, (im.width - c.w * k) / 2, (im.height - c.h * k) / 2, c.w * k, c.h * k, -c.w / 2, -c.h / 2, c.w, c.h);
+            } else {
+              sCtx.fillStyle = '#c8c6be';
+              sCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+            }
+            sCtx.restore();
+          }
+          if (!reduced.matches && sMode === 0 && sVisible && (moving || sCards.length < MAX_BG_CARDS)) {
+            sRaf = requestAnimationFrame(drawSlopBg);
+          } else {
+            sRaf = 0;
           }
         }
-        const im = proofs[c.photo];
-        sCtx.save();
-        sCtx.globalAlpha = 0.28 * c.alpha;
-        sCtx.translate(c.x + c.w / 2, c.y + c.h / 2);
-        sCtx.rotate(c.ang);
-        sCtx.fillStyle = '#fff';
-        sCtx.fillRect(-c.w / 2 - 2, -c.h / 2 - 2, c.w + 4, c.h + 4);
-        if (im && im.naturalWidth) {
-          const k = Math.min(im.width / c.w, im.height / c.h);
-          sCtx.drawImage(im, (im.width - c.w * k) / 2, (im.height - c.h * k) / 2, c.w * k, c.h * k, -c.w / 2, -c.h / 2, c.w, c.h);
-        } else {
-          sCtx.fillStyle = '#c8c6be';
-          sCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+        function startSlopBg(reset = false) {
+          resizeSlopBg();
+          if (reset || !sCards.length) seedBgPile(reduced.matches ? 14 : 9);
+          sSpawnAt = performance.now() + 260;
+          if (sRaf) cancelAnimationFrame(sRaf);
+          sRaf = requestAnimationFrame(drawSlopBg);
         }
-        sCtx.restore();
+        function stopSlopBg() {
+          if (sRaf) { cancelAnimationFrame(sRaf); sRaf = 0; }
+        }
+        document.addEventListener('risks-tab', (e) => {
+          sMode = e.detail?.index ? 1 : 0;
+          risksSec.dataset.mode = sMode ? 'curated' : 'cliche';
+          if (sMode === 0 && sVisible) startSlopBg(true);
+          else stopSlopBg();
+        });
+        const syncSlopVis = () => {
+          const nowVis = present ? risksSec.classList.contains('active') : (() => {
+            const r = risksSec.getBoundingClientRect();
+            return r.bottom > 0 && r.top < window.innerHeight;
+          })();
+          if (nowVis !== sVisible) {
+            sVisible = nowVis;
+            if (sVisible && sMode === 0) startSlopBg(false);
+            else stopSlopBg();
+          }
+        };
+        new MutationObserver(syncSlopVis).observe(risksSec, { attributes: true, attributeFilter: ['class'] });
+        new IntersectionObserver(syncSlopVis, { threshold: 0.08 }).observe(risksSec);
+        window.addEventListener('resize', () => { if (sVisible && sMode === 0) startSlopBg(false); });
+        proofs.forEach(im => im.addEventListener('load', () => { if (sVisible && sMode === 0 && !sRaf) sRaf = requestAnimationFrame(drawSlopBg); }, { once: true }));
+        syncSlopVis();
       }
-      if (!reduced.matches && sMode === 0 && sVisible && (moving || sCards.length < MAX_BG_CARDS)) {
-        sRaf = requestAnimationFrame(drawSlopBg);
-      } else {
-        sRaf = 0;
+
+      /* =========================================================
+         SLIDE 11: LIVE AXLGCH.ART SHOWCASE (RESPONSIVE VIEWPORT FIT)
+         ========================================================= */
+      const siteSec = document.querySelector('#site');
+      const siteViewport = document.querySelector('#siteViewport');
+      const siteUrlBar = document.querySelector('#siteUrlBar');
+      const siteBadge = document.querySelector('#siteBadge');
+      const siteReloadBtn = document.querySelector('#siteReloadBtn');
+      let siteFrame = null;
+
+      function fitSiteFrame() {
+        if (!siteViewport || !siteFrame) return;
+        const bw = siteViewport.clientWidth;
+        const bh = siteViewport.clientHeight;
+        if (!bw || !bh) return;
+        // On mobile/narrow screens, render axlgch.art native mobile layout 1:1
+        if (bw < 680) {
+          siteFrame.style.width = '100%';
+          siteFrame.style.height = '100%';
+          siteFrame.style.transform = 'none';
+          return;
+        }
+        // On desktop/tablet, scale a crisp 1440×820+ virtual viewport so the full hero fits cleanly
+        const targetH = 840;
+        const targetW = 1440;
+        const scale = Math.min(bw / targetW, bh / targetH);
+        const virtualW = Math.round(bw / scale);
+        const virtualH = Math.round(bh / scale);
+        siteFrame.style.width = virtualW + 'px';
+        siteFrame.style.height = virtualH + 'px';
+        siteFrame.style.transform = `scale(${scale.toFixed(4)})`;
       }
-    }
-    function startSlopBg(reset = false) {
-      resizeSlopBg();
-      if (reset || !sCards.length) seedBgPile(reduced.matches ? 14 : 9);
-      sSpawnAt = performance.now() + 260;
-      if (sRaf) cancelAnimationFrame(sRaf);
-      sRaf = requestAnimationFrame(drawSlopBg);
-    }
-    function stopSlopBg() {
-      if (sRaf) { cancelAnimationFrame(sRaf); sRaf = 0; }
-    }
-    document.addEventListener('risks-tab', (e) => {
-      sMode = e.detail?.index ? 1 : 0;
-      risksSec.dataset.mode = sMode ? 'curated' : 'cliche';
-      if (sMode === 0 && sVisible) startSlopBg(true);
-      else stopSlopBg();
-    });
-    const syncSlopVis = () => {
-      const nowVis = present ? risksSec.classList.contains('active') : (() => {
-        const r = risksSec.getBoundingClientRect();
-        return r.bottom > 0 && r.top < window.innerHeight;
-      })();
-      if (nowVis !== sVisible) {
-        sVisible = nowVis;
-        if (sVisible && sMode === 0) startSlopBg(false);
-        else stopSlopBg();
+
+      function mountLiveSite(force = false) {
+        if (!siteViewport) return;
+        if (siteFrame && !force) { fitSiteFrame(); return; }
+        siteViewport.classList.add('is-live');
+        if (siteUrlBar) siteUrlBar.textContent = 'https://axlgch.art/';
+        if (siteBadge) siteBadge.textContent = 'LIVE';
+        const frame = document.createElement('iframe');
+        frame.src = 'https://axlgch.art/';
+        frame.title = 'Живой сайт axlgch.art';
+        frame.allow = 'fullscreen';
+        frame.loading = 'eager';
+        siteFrame = frame;
+        siteViewport.replaceChildren(frame);
+        fitSiteFrame();
       }
-    };
-    new MutationObserver(syncSlopVis).observe(risksSec, { attributes: true, attributeFilter: ['class'] });
-    new IntersectionObserver(syncSlopVis, { threshold: 0.08 }).observe(risksSec);
-    window.addEventListener('resize', () => { if (sVisible && sMode === 0) startSlopBg(false); });
-    proofs.forEach(im => im.addEventListener('load', () => { if (sVisible && sMode === 0 && !sRaf) sRaf = requestAnimationFrame(drawSlopBg); }, { once: true }));
-    syncSlopVis();
-  }
-
-  /* =========================================================
-     SLIDE 11: LIVE AXLGCH.ART SHOWCASE (RESPONSIVE VIEWPORT FIT)
-     ========================================================= */
-  const siteSec = document.querySelector('#site');
-  const siteViewport = document.querySelector('#siteViewport');
-  const siteUrlBar = document.querySelector('#siteUrlBar');
-  const siteBadge = document.querySelector('#siteBadge');
-  const siteReloadBtn = document.querySelector('#siteReloadBtn');
-  let siteFrame = null;
-
-  function fitSiteFrame() {
-    if (!siteViewport || !siteFrame) return;
-    const bw = siteViewport.clientWidth;
-    const bh = siteViewport.clientHeight;
-    if (!bw || !bh) return;
-    // On mobile/narrow screens, render axlgch.art native mobile layout 1:1
-    if (bw < 680) {
-      siteFrame.style.width = '100%';
-      siteFrame.style.height = '100%';
-      siteFrame.style.transform = 'none';
-      return;
-    }
-    // On desktop/tablet, scale a crisp 1440×820+ virtual viewport so the full hero fits cleanly
-    const targetH = 840;
-    const targetW = 1440;
-    const scale = Math.min(bw / targetW, bh / targetH);
-    const virtualW = Math.round(bw / scale);
-    const virtualH = Math.round(bh / scale);
-    siteFrame.style.width = virtualW + 'px';
-    siteFrame.style.height = virtualH + 'px';
-    siteFrame.style.transform = `scale(${scale.toFixed(4)})`;
-  }
-
-  function mountLiveSite(force = false) {
-    if (!siteViewport) return;
-    if (siteFrame && !force) { fitSiteFrame(); return; }
-    siteViewport.classList.add('is-live');
-    if (siteUrlBar) siteUrlBar.textContent = 'https://axlgch.art/';
-    if (siteBadge) siteBadge.textContent = 'LIVE';
-    const frame = document.createElement('iframe');
-    frame.src = 'https://axlgch.art/';
-    frame.title = 'Живой сайт axlgch.art';
-    frame.allow = 'fullscreen';
-    frame.loading = 'eager';
-    siteFrame = frame;
-    siteViewport.replaceChildren(frame);
-    fitSiteFrame();
-  }
-
-  if (siteViewport && 'ResizeObserver' in window) {
-    new ResizeObserver(fitSiteFrame).observe(siteViewport);
-  }
-  window.addEventListener('resize', fitSiteFrame);
-
-  if (siteReloadBtn) {
-    siteReloadBtn.addEventListener('click', () => mountLiveSite(true));
-  }
-  if (siteSec) {
-    const checkSiteVisible = () => {
-      const vis = present ? siteSec.classList.contains('active') : (() => {
-        const r = siteSec.getBoundingClientRect();
-        return r.bottom > 0 && r.top < window.innerHeight;
-      })();
-      if (vis) mountLiveSite(false);
-    };
-    new MutationObserver(checkSiteVisible).observe(siteSec, { attributes: true, attributeFilter: ['class'] });
-    new IntersectionObserver(checkSiteVisible, { threshold: 0.15 }).observe(siteSec);
-    checkSiteVisible();
-  }
-
-  /* =========================================================
-     SLIDE 12: HOME START CHECKLIST & COPYABLE STARTER PROMPTS
-     ========================================================= */
-  const homeRecipes = [
-    'Используй моё фото как основу. Сохрани геометрию здания, ракурс и пропорции. Переведи кадр в мягкий вечерний свет и добавь один спокойный цветовой акцент. Без надписей, неона и лишних объектов.',
-    'Оживи персонажа из моего наброска. Сохрани линии карандаша, пропорции и фактуру бумаги. Пусть герой слегка повернёт голову и сделает одно спокойное движение. Камера неподвижна.',
-    'Сюжет: [твоя идея одной фразой]. Сделай композицию с акцентом на масштаб и воздух, матовую фактуру и естественные тени. Без шаблонного глянца, лишнего свечения и симметрии ровно по центру.'
-  ];
-  const homeRecipeText = document.querySelector('#homeRecipeText');
-  const homeRecipeBtns = [...document.querySelectorAll('[data-recipe]')];
-  const homeCopyBtn = document.querySelector('#homeCopyBtn');
-  const homeCopyStatus = document.querySelector('#homeCopyStatus');
-  let homeRecipeIdx = 0;
-  function setHomeRecipe(i) {
-    homeRecipeIdx = i;
-    homeRecipeBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
-    if (homeRecipeText) homeRecipeText.textContent = homeRecipes[i];
-    if (homeCopyStatus) homeCopyStatus.textContent = '';
-  }
-  homeRecipeBtns.forEach(b => b.addEventListener('click', () => setHomeRecipe(Number(b.dataset.recipe))));
-  if (homeCopyBtn) {
-    homeCopyBtn.addEventListener('click', async () => {
-      const ok = await copyText(homeRecipes[homeRecipeIdx]);
-      if (homeCopyStatus) homeCopyStatus.textContent = ok ? 'Скопировано ✓' : 'Выделите текст и нажмите Ctrl+C';
-    });
-  }
-  setHomeRecipe(0);
-
-  /* =========================================================
-     ISO 18004 QR GENERATOR (REAL SCANNABLE)
-     ========================================================= */
-let lastFocus;
-function lock(on){
- document.querySelectorAll('body > :is(main,nav,.hud-bar,.nav-arrows,.marker-dock)').forEach(el=>el.inert=on);
- document.documentElement.classList.toggle('guide-open',on);
-}
-async function copyText(text){
- try{await navigator.clipboard.writeText(text);return true}catch{}
- const el=document.createElement('textarea');el.value=text;toolkitModal.append(el);el.select();
- try{return document.execCommand('copy')}catch{return false}finally{el.remove()}
-}
-const local=location.protocol==='file:';
-let qrUrl=local?'https://ai.axlgch.art/':location.origin+location.pathname;
-function drawQr(value){
- const url=new URL(value);
- if(!['https:','http:'].includes(url.protocol)||url.href.length>500)throw Error();
- const qr=qrcode(0,'M');qr.addData(url.href);qr.make();
- const canvas=document.querySelector('#qrCanvas'),n=qr.getModuleCount(),scale=10;
- canvas.width=canvas.height=(n+8)*scale;
- const ctx=canvas.getContext('2d');ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
- ctx.fillStyle='#000000';
- for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(qr.isDark(y,x))ctx.fillRect((x+4)*scale,(y+4)*scale,scale,scale);
- qrUrl=url.href;
- const lbl=document.querySelector('#qrLabel');
- if(lbl){lbl.textContent=qrUrl;if(lbl.tagName==='A')lbl.href=qrUrl;}
-}
-try{drawQr(new URLSearchParams(location.search).get('qr')||qrUrl)}catch{drawQr(qrUrl)}
-const qrCopyBtn=document.querySelector('#qrCopyBtn');
-if(qrCopyBtn){
- qrCopyBtn.onclick=async()=>{
-  const ok=await copyText(qrUrl);
-  qrCopyBtn.textContent=ok?'Скопировано ✓':'Нажмите на ссылку';
-  setTimeout(()=>{qrCopyBtn.textContent='Скопировать ссылку'},2200);
- };
-}
 
-  const toolkitModal = document.querySelector('#toolkitModal');
-  const toolkitClose = document.querySelector('#toolkitClose');
-  const tkTabBtns = [...document.querySelectorAll('[data-tk-tab]')];
-  const tkPanels = {
-    services: document.querySelector('#tk-services'),
-    prompts: document.querySelector('#tk-prompts'),
-    checklist: document.querySelector('#tk-checklist')
-  };
+      if (siteViewport && 'ResizeObserver' in window) {
+        new ResizeObserver(fitSiteFrame).observe(siteViewport);
+      }
+      window.addEventListener('resize', fitSiteFrame);
+
+      if (siteReloadBtn) {
+        siteReloadBtn.addEventListener('click', () => mountLiveSite(true));
+      }
+      if (siteSec) {
+        const checkSiteVisible = () => {
+          const vis = present ? siteSec.classList.contains('active') : (() => {
+            const r = siteSec.getBoundingClientRect();
+            return r.bottom > 0 && r.top < window.innerHeight;
+          })();
+          if (vis) mountLiveSite(false);
+        };
+        new MutationObserver(checkSiteVisible).observe(siteSec, { attributes: true, attributeFilter: ['class'] });
+        new IntersectionObserver(checkSiteVisible, { threshold: 0.15 }).observe(siteSec);
+        checkSiteVisible();
+      }
+
+      /* =========================================================
+         SLIDE 12: HOME START CHECKLIST & COPYABLE STARTER PROMPTS
+         ========================================================= */
+      const homeRecipes = [
+        'Используй моё фото как основу. Сохрани геометрию здания, ракурс и пропорции. Переведи кадр в мягкий вечерний свет и добавь один спокойный цветовой акцент. Без надписей, неона и лишних объектов.',
+        'Оживи персонажа из моего наброска. Сохрани линии карандаша, пропорции и фактуру бумаги. Пусть герой слегка повернёт голову и сделает одно спокойное движение. Камера неподвижна.',
+        'Сюжет: [твоя идея одной фразой]. Сделай композицию с акцентом на масштаб и воздух, матовую фактуру и естественные тени. Без шаблонного глянца, лишнего свечения и симметрии ровно по центру.'
+      ];
+      const homeRecipeText = document.querySelector('#homeRecipeText');
+      const homeRecipeBtns = [...document.querySelectorAll('[data-recipe]')];
+      const homeCopyBtn = document.querySelector('#homeCopyBtn');
+      const homeCopyStatus = document.querySelector('#homeCopyStatus');
+      let homeRecipeIdx = 0;
+      function setHomeRecipe(i) {
+        homeRecipeIdx = i;
+        homeRecipeBtns.forEach((b, k) => b.setAttribute('aria-pressed', String(k === i)));
+        if (homeRecipeText) homeRecipeText.textContent = homeRecipes[i];
+        if (homeCopyStatus) homeCopyStatus.textContent = '';
+      }
+      homeRecipeBtns.forEach(b => b.addEventListener('click', () => setHomeRecipe(Number(b.dataset.recipe))));
+      if (homeCopyBtn) {
+        homeCopyBtn.addEventListener('click', async () => {
+          const ok = await copyText(homeRecipes[homeRecipeIdx]);
+          if (homeCopyStatus) homeCopyStatus.textContent = ok ? 'Скопировано ✓' : 'Выделите текст и нажмите Ctrl+C';
+        });
+      }
+      setHomeRecipe(0);
+
+      /* =========================================================
+         ISO 18004 QR GENERATOR (REAL SCANNABLE)
+         ========================================================= */
+      let lastFocus;
+      function lock(on) {
+        document.querySelectorAll('body > :is(main,nav,.hud-bar,.nav-arrows,.marker-dock)').forEach(el => el.inert = on);
+        document.documentElement.classList.toggle('guide-open', on);
+      }
+      async function copyText(text) {
+        try { await navigator.clipboard.writeText(text); return true } catch { }
+        const el = document.createElement('textarea'); el.value = text; toolkitModal.append(el); el.select();
+        try { return document.execCommand('copy') } catch { return false } finally { el.remove() }
+      }
+      const local = location.protocol === 'file:';
+      let qrUrl = local ? 'https://ai.axlgch.art/' : location.origin + location.pathname;
+      function drawQr(value) {
+        const url = new URL(value);
+        if (!['https:', 'http:'].includes(url.protocol) || url.href.length > 500) throw Error();
+        const qr = qrcode(0, 'M'); qr.addData(url.href); qr.make();
+        const canvas = document.querySelector('#qrCanvas'), n = qr.getModuleCount(), scale = 10;
+        canvas.width = canvas.height = (n + 8) * scale;
+        const ctx = canvas.getContext('2d'); ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#000000';
+        for (let y = 0; y < n; y++)for (let x = 0; x < n; x++)if (qr.isDark(y, x)) ctx.fillRect((x + 4) * scale, (y + 4) * scale, scale, scale);
+        qrUrl = url.href;
+        const lbl = document.querySelector('#qrLabel');
+        if (lbl) { lbl.textContent = qrUrl; if (lbl.tagName === 'A') lbl.href = qrUrl; }
+      }
+      try { drawQr(new URLSearchParams(location.search).get('qr') || qrUrl) } catch { drawQr(qrUrl) }
+      const qrCopyBtn = document.querySelector('#qrCopyBtn');
+      if (qrCopyBtn) {
+        qrCopyBtn.onclick = async () => {
+          const ok = await copyText(qrUrl);
+          qrCopyBtn.textContent = ok ? 'Скопировано ✓' : 'Нажмите на ссылку';
+          setTimeout(() => { qrCopyBtn.textContent = 'Скопировать ссылку' }, 2200);
+        };
+      }
+
+      const toolkitModal = document.querySelector('#toolkitModal');
+      const toolkitClose = document.querySelector('#toolkitClose');
+      const tkTabBtns = [...document.querySelectorAll('[data-tk-tab]')];
+      const tkPanels = {
+        services: document.querySelector('#tk-services'),
+        prompts: document.querySelector('#tk-prompts'),
+        checklist: document.querySelector('#tk-checklist')
+      };
 
-  function openToolkit(tab = 'services') {
-    lastFocus=document.activeElement;toc.hidden=true;tocBtn.setAttribute("aria-expanded","false");toolkitModal.hidden=false;lock(true);
-    setTkTab(tab);
-    toolkitClose.focus();
-  }
-  function closeToolkit() { toolkitModal.hidden=true;lock(false);lastFocus?.focus({preventScroll:true}); }
-  function setTkTab(tab) {
-    document.querySelector(".toolkit-drawer").scrollTop=0;tkTabBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tkTab === tab)));
-    Object.entries(tkPanels).forEach(([k, el]) => { el.hidden = k !== tab; });
-  }
-  tkTabBtns.forEach((b) => b.addEventListener('click', () => setTkTab(b.dataset.tkTab)));
-  document.querySelector('#toolkitButton').addEventListener('click', () => openToolkit('services'));
-  document.querySelectorAll('[data-open-toolkit]').forEach((b) => {
-    b.addEventListener('click', () => openToolkit(b.dataset.openToolkit || 'services'));
-  });
-  toolkitClose.addEventListener('click', closeToolkit);
-  toolkitModal.addEventListener('click', (e) => { if (e.target === toolkitModal) closeToolkit(); });
+      function openToolkit(tab = 'services') {
+        lastFocus = document.activeElement; toc.hidden = true; tocBtn.setAttribute("aria-expanded", "false"); toolkitModal.hidden = false; lock(true);
+        setTkTab(tab);
+        toolkitClose.focus();
+      }
+      function closeToolkit() { toolkitModal.hidden = true; lock(false); lastFocus?.focus({ preventScroll: true }); }
+      function setTkTab(tab) {
+        document.querySelector(".toolkit-drawer").scrollTop = 0; tkTabBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.tkTab === tab)));
+        Object.entries(tkPanels).forEach(([k, el]) => { el.hidden = k !== tab; });
+      }
+      tkTabBtns.forEach((b) => b.addEventListener('click', () => setTkTab(b.dataset.tkTab)));
+      document.querySelector('#toolkitButton').addEventListener('click', () => openToolkit('services'));
+      document.querySelectorAll('[data-open-toolkit]').forEach((b) => {
+        b.addEventListener('click', () => openToolkit(b.dataset.openToolkit || 'services'));
+      });
+      toolkitClose.addEventListener('click', closeToolkit);
+      toolkitModal.addEventListener('click', (e) => { if (e.target === toolkitModal) closeToolkit(); });
 
-  // Services directory with RF filter
-  const servicesCatalog = [
-    { name: 'Syntax (Telegram-бот)', url: 'https://t.me/SyntaxAbot?start=ref_user914919010', rf: true, badge: 'РФ · Все зарубежные ИИ в Telegram', desc: 'Доступ к Midjourney, Kling, Runway, Veo и другим зарубежным нейросетям прямо внутри Telegram, с оплатой из РФ без зарубежной карты.' },
-    { name: 'ГигаЧат (Kandinsky)', url: 'https://giga.chat/help/articles/ai-for-drawing', rf: true, badge: 'РФ · Бесплатно · Без VPN', desc: 'Вход по Сбер ID (достаточно номера телефона, клиентом банка быть не обязательно). Работает в РФ без VPN; при включённом VPN доступ может ограничиваться.' },
-    { name: 'Шедеврум (YandexART)', url: 'https://www.yandex.ru/support/shedevrum/ru/faq', rf: true, badge: 'РФ · Базовый бесплатно', desc: 'Сайт и приложение по Яндекс ID. Бесплатная базовая генерация картинок и коротких видео (возможны лимиты и водяной знак), Pro — по подписке.' },
-    { name: 'Fusion Brain (Kandinsky)', url: 'https://fusionbrain.ai/', rf: true, badge: 'Доступность не подтверждена', desc: 'Веб-холст для генерации изображений. Если сайт недоступен, попробуйте ГигаЧат или Шедеврум.' },
-    { name: 'Midjourney', url: 'https://www.midjourney.com/', rf: false, badge: 'Зарубежный · Платная подписка', desc: 'Сильный художественный свет и композиция. Требуется зарубежная оплата и обход ограничений.' },
-    { name: 'FLUX / ComfyUI', url: 'https://github.com/comfyanonymous/ComfyUI', rf: false, badge: 'Локально на своём ПК (GPU)', desc: 'Бесплатный открытый софт для полного контроля над генерацией, если есть видеокарта NVIDIA.' },
-    { name: 'Veo / Kling / Runway', url: 'https://runwayml.com/', rf: false, badge: 'Видео · Зарубежные', desc: 'Передовые видео-модели для оживления кадров. Многие из них жёстко блокируют РФ и требуют зарубежные карты.' }
-  ];
-  const servicesList = document.querySelector('#servicesList');
-  const svcFilterBtns = [...document.querySelectorAll('[data-svc-filter]')];
-  function renderServices(mode) {
-    svcFilterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.svcFilter === mode)));
-    const items = mode === 'rf' ? servicesCatalog.filter((s) => s.rf) : servicesCatalog;
-    servicesList.innerHTML = items.map((s) =>
-      `<article class="tk-card${s.rf ? '' : ' foreign'}"><div class="tk-card-top"><a href="${s.url}" target="_blank" rel="noreferrer">${s.name} ↗</a><span class="micro" style="color:${s.rf ? 'var(--cobalt)' : 'var(--crimson)'}">${s.badge}</span></div><p>${s.desc}</p></article>`
-    ).join('');
-  }
-  svcFilterBtns.forEach((b) => b.addEventListener('click', () => renderServices(b.dataset.svcFilter)));
-  renderServices('rf');
+      // Services directory with RF filter
+      const servicesCatalog = [
+        { name: 'Syntax (Telegram-бот)', url: 'https://t.me/SyntaxAbot?start=ref_user914919010', rf: true, badge: 'РФ · Все зарубежные ИИ в Telegram', desc: 'Доступ к Midjourney, Kling, Runway, Veo и другим зарубежным нейросетям прямо внутри Telegram, с оплатой из РФ без зарубежной карты.' },
+        { name: 'Qwen (Alibaba)', url: 'https://chat.qwen.ai/', rf: true, badge: 'РФ · Бесплатно · Текст, фото, видео', desc: 'Сильный китайский ИИ: работает в РФ без VPN, умеет писать и переводить промпты, генерировать изображения и короткие видео прямо в веб-чате.' },
+        { name: 'DeepSeek', url: 'https://chat.deepseek.com/', rf: true, badge: 'РФ · Бесплатно · Идеи и промпты', desc: 'Бесплатный китайский ИИ для работы с текстом, структурирования идей, написания промптов и кода. Работает в РФ без VPN.' },
+        { name: 'ГигаЧат (Kandinsky)', url: 'https://giga.chat/help/articles/ai-for-drawing', rf: true, badge: 'РФ · Бесплатно · Без VPN', desc: 'Вход по Сбер ID (достаточно номера телефона, клиентом банка быть не обязательно). Работает в РФ без VPN; при включённом VPN доступ может ограничиваться.' },
+        { name: 'Шедеврум (YandexART)', url: 'https://www.yandex.ru/support/shedevrum/ru/faq', rf: true, badge: 'РФ · Базовый бесплатно', desc: 'Сайт и приложение по Яндекс ID. Бесплатная базовая генерация картинок и коротких видео (возможны лимиты и водяной знак), Pro — по подписке.' },
+        { name: 'Fusion Brain (Kandinsky)', url: 'https://fusionbrain.ai/', rf: true, badge: 'Доступность не подтверждена', desc: 'Веб-холст для генерации изображений. Если сайт недоступен, попробуйте ГигаЧат или Шедеврум.' },
+        { name: 'Midjourney', url: 'https://www.midjourney.com/', rf: false, badge: 'Зарубежный · Платная подписка', desc: 'Сильный художественный свет и композиция. Требуется зарубежная оплата и обход ограничений.' },
+        { name: 'FLUX / ComfyUI', url: 'https://github.com/comfyanonymous/ComfyUI', rf: false, badge: 'Локально на своём ПК (GPU)', desc: 'Бесплатный открытый софт для полного контроля над генерацией, если есть видеокарта NVIDIA.' },
+        { name: 'Veo / Kling / Runway', url: 'https://runwayml.com/', rf: false, badge: 'Видео · Зарубежные', desc: 'Передовые видео-модели для оживления кадров. Многие из них жёстко блокируют РФ и требуют зарубежные карты.' }
+      ];
+      const servicesList = document.querySelector('#servicesList');
+      const svcFilterBtns = [...document.querySelectorAll('[data-svc-filter]')];
+      function renderServices(mode) {
+        svcFilterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.svcFilter === mode)));
+        const items = mode === 'rf' ? servicesCatalog.filter((s) => s.rf) : servicesCatalog;
+        servicesList.innerHTML = items.map((s) =>
+          `<article class="tk-card${s.rf ? '' : ' foreign'}"><div class="tk-card-top"><a href="${s.url}" target="_blank" rel="noreferrer">${s.name} ↗</a><span class="micro" style="color:${s.rf ? 'var(--cobalt)' : 'var(--crimson)'}">${s.badge}</span></div><p>${s.desc}</p></article>`
+        ).join('');
+      }
+      svcFilterBtns.forEach((b) => b.addEventListener('click', () => renderServices(b.dataset.svcFilter)));
+      renderServices('rf');
 
-  // Copy prompt templates
-  const tplCopyMsg = document.querySelector('#tplCopyMsg');
-  document.querySelectorAll('[data-copy-tpl]').forEach((b) => {
-    b.addEventListener('click', async () => {
-      if(!await copyText(b.dataset.copyTpl)){tplCopyMsg.textContent="Выделите текст шаблона и скопируйте вручную.";return;}
-      tplCopyMsg.textContent = 'Шаблон скопирован в буфер — вставьте его в нейросеть и замените слова в [квадратных скобках].';
-    });
-  });
+      // Copy prompt templates
+      const tplCopyMsg = document.querySelector('#tplCopyMsg');
+      document.querySelectorAll('[data-copy-tpl]').forEach((b) => {
+        b.addEventListener('click', async () => {
+          if (!await copyText(b.dataset.copyTpl)) { tplCopyMsg.textContent = "Выделите текст шаблона и скопируйте вручную."; return; }
+          tplCopyMsg.textContent = 'Шаблон скопирован в буфер — вставьте его в нейросеть и замените слова в [квадратных скобках].';
+        });
+      });
 
-  // Persistent checklist in localStorage
-  document.querySelectorAll('[data-check]').forEach((cb) => {
-    const key = 'axel_lecture_chk_' + cb.dataset.check;
-    try { cb.checked = localStorage.getItem(key) === '1'; } catch {}
-    cb.addEventListener('change', () => { try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch {} });
-  });
+      // Persistent checklist in localStorage
+      document.querySelectorAll('[data-check]').forEach((cb) => {
+        const key = 'axel_lecture_chk_' + cb.dataset.check;
+        try { cb.checked = localStorage.getItem(key) === '1'; } catch { }
+        cb.addEventListener('change', () => { try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch { } });
+      });
 
 
 
@@ -1553,34 +2903,49 @@ if(qrCopyBtn){
 
 
 
-  /* =========================================================
-     KEYBOARD SHORTCUTS
-     ========================================================= */
-  document.addEventListener('keydown', (e) => {
-if(document.querySelector('dialog[open]'))return;if(!toolkitModal.hidden){if(e.key==='Escape')closeToolkit();return;}    if (e.key === 'Escape') {
-      if (!lb.hidden) { lb.hidden = true; return; }
-      if (markerOn) { setMarker(false); return; }
-      if (!toc.hidden) { toc.hidden = true; tocBtn.setAttribute('aria-expanded', 'false'); return; }
-      if (present) { togglePresent(); return; }
-      return;
-    }
-    if (!lb.hidden || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
-    if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(active + 1); }
-    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(active - 1); }
-    else if (e.code === 'KeyP') { e.preventDefault(); togglePresent(); }
-    else if (e.code === 'KeyD') { e.preventDefault(); setMarker(!markerOn); }
-  });
+      /* =========================================================
+         KEYBOARD SHORTCUTS
+         ========================================================= */
+      document.addEventListener('keydown', (e) => {
+        if (document.querySelector('dialog[open]')) return; if (!toolkitModal.hidden) { if (e.key === 'Escape') closeToolkit(); return; } if (e.key === 'Escape') {
+          if (!lb.hidden) { lb.hidden = true; return; }
+          if (markerOn) { setMarker(false); return; }
+          if (!toc.hidden) { toc.hidden = true; tocBtn.setAttribute('aria-expanded', 'false'); return; }
+          if (present) { togglePresent(); return; }
+          return;
+        }
+        if (!lb.hidden || e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+        if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); go(active + 1); }
+        else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(active - 1); }
+        else if (e.code === 'KeyP') { e.preventDefault(); togglePresent(); }
+        else if (e.code === 'KeyD') { e.preventDefault(); setMarker(!markerOn); }
+      });
 
-setActive(Math.max(0,pages.findIndex(p=>'#'+p.id===location.hash)));
-if(location.hash==='#bio')window.addEventListener('load',()=>{
- if(!present&&location.hash==='#bio'){
-  document.getElementById('bio').scrollIntoView({behavior:'instant'})
-  setActive(1)
- }
-},{once:true});
-if(speaker)togglePresent();
-})();
-</script>
-<dialog id="portfolio-window" aria-label="Портфолио AXEL GUCH"><div class="window-bar"><strong>axlgch.art</strong><button id="reconnect">Обновить</button><button id="fallback">Снимки сайта</button><button id="expand">Развернуть</button><button id="dismiss" aria-label="Закрыть сайт">×</button></div><div class="window-content"></div></dialog>
-<script id="catalog" type="application/json">[{"name":"Midjourney","file":"midjourney.ico","url":"https://www.midjourney.com/"},{"name":"Recraft","file":"recraft.svg","url":"https://www.recraft.ai/"},{"name":"Gemini / Imagen","file":"gemini.svg","url":"https://gemini.google.com/"},{"name":"ChatGPT","file":"chatgpt.svg","url":"https://chatgpt.com/"},{"name":"Grok Imagine","file":"grok.svg","url":"https://grok.com/"},{"name":"Kling","file":"kling.png","url":"https://klingai.com/"},{"name":"Seedance 2.5","file":"seedance.svg","url":"https://seed.bytedance.com/en/seedance"},{"name":"Veo / Runway","file":"runway.png","url":"https://runwayml.com/"},{"name":"ComfyUI","file":"comfy.svg","url":"https://www.comfy.org/"},{"name":"Antigravity","file":"antigravity.svg","url":"https://antigravity.google/"},{"name":"Claude","file":"claude.svg","url":"https://claude.ai/"},{"name":"ChatGPT / Codex","file":"chatgpt.svg","url":"https://chatgpt.com/"}]</script><script src="studio.js"></script><script src="practice.js"></script><script src="paper.js"></script><script src="filmwork.js"></script><script src="author.js"></script><script src="chapter.js"></script><script src="notebook.js"></script></body>
+      setActive(Math.max(0, pages.findIndex(p => '#' + p.id === location.hash)));
+      if (location.hash === '#bio') window.addEventListener('load', () => {
+        if (!present && location.hash === '#bio') {
+          document.getElementById('bio').scrollIntoView({ behavior: 'instant' })
+          setActive(1)
+        }
+      }, { once: true });
+      if (speaker) togglePresent();
+    })();
+  </script>
+  <dialog id="portfolio-window" aria-label="Портфолио AXEL GUCH">
+    <div class="window-bar"><strong>axlgch.art</strong><button id="reconnect">Обновить</button><button
+        id="fallback">Снимки сайта</button><button id="expand">Развернуть</button><button id="dismiss"
+        aria-label="Закрыть сайт">×</button></div>
+    <div class="window-content"></div>
+  </dialog>
+  <script id="catalog"
+    type="application/json">[{"name":"Midjourney","file":"midjourney.ico","url":"https://www.midjourney.com/"},{"name":"Recraft","file":"recraft.svg","url":"https://www.recraft.ai/"},{"name":"Gemini / Imagen","file":"gemini.svg","url":"https://gemini.google.com/"},{"name":"ChatGPT","file":"chatgpt.svg","url":"https://chatgpt.com/"},{"name":"Grok Imagine","file":"grok.svg","url":"https://grok.com/"},{"name":"Kling","file":"kling.png","url":"https://klingai.com/"},{"name":"Seedance 2.5","file":"seedance.svg","url":"https://seed.bytedance.com/en/seedance"},{"name":"Veo / Runway","file":"runway.png","url":"https://runwayml.com/"},{"name":"ComfyUI","file":"comfy.svg","url":"https://www.comfy.org/"},{"name":"Antigravity","file":"antigravity.svg","url":"https://antigravity.google/"},{"name":"Claude","file":"claude.svg","url":"https://claude.ai/"},{"name":"ChatGPT / Codex","file":"chatgpt.svg","url":"https://chatgpt.com/"}]</script>
+  <script src="studio.js"></script>
+  <script src="practice.js"></script>
+  <script src="paper.js"></script>
+  <script src="filmwork.js"></script>
+  <script src="author.js"></script>
+  <script src="chapter.js"></script>
+  <script src="notebook.js"></script>
+</body>
+
 </html>

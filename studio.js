@@ -205,6 +205,7 @@ if(movie && vidMeta){
  movie.ontimeupdate=()=>all('#cue-list button').forEach((b,i)=>b.setAttribute('aria-pressed',i===Math.min(3,Math.floor(movie.currentTime/25))));
 }
 const guideIconMap=[
+ ['Qwen','qwen.svg'],['DeepSeek','deepseek.svg'],
  ['ГигаЧат','giga-chat.png'],['Шедеврум','shedevrum.jpg'],['Midjourney','midjourney.ico'],
  ['ComfyUI','comfy.svg'],['Runway','runway.png'],['Kling','kling.png']
 ];
