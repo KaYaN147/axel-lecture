@@ -7,10 +7,10 @@
 <meta name="description" content="Интерактивная лекция Александра Гущина «Художник и нейросеть»: процесс создания выставочного фильма, подборка инструментов, чек-лист на 15 минут и шаблоны запросов.">
 <link rel="icon" type="image/svg+xml" href="media/flame-mark.svg">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://kayan147.github.io/axel-lecture/">
+<meta property="og:url" content="https://ai.axlgch.art/">
 <meta property="og:title" content="Художник и нейросеть — интерактивная лекция · AXEL GUCH">
 <meta property="og:description" content="От замысла до выставки: разбор фильма, инструменты, чек-лист на 15 минут, сервисы для РФ и готовые шаблоны запросов.">
-<meta property="og:image" content="https://kayan147.github.io/axel-lecture/media/exhibition-frame.jpg">
+<meta property="og:image" content="https://ai.axlgch.art/media/exhibition-frame.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <title>ХУДОЖНИК / НЕЙРОСЕТЬ — Интерактивная лекция · AXEL GUCH</title>
 
@@ -827,7 +827,7 @@ h1,h2,h3,p{margin-top:0}
     <div class="qr-zine">
       <span class="kicker" style="margin:0">Сканируйте камерой</span>
       <canvas id="qrCanvas" width="260" height="260" role="img" aria-label="QR-код со ссылкой на презентацию и гайд"></canvas>
-      <a class="z-mono" id="qrLabel" href="https://kayan147.github.io/axel-lecture/" target="_blank" rel="noopener noreferrer" style="color:var(--crimson);font-weight:700;text-decoration:none">https://kayan147.github.io/axel-lecture/</a>
+      <a class="z-mono" id="qrLabel" href="https://ai.axlgch.art/" target="_blank" rel="noopener noreferrer" style="color:var(--crimson);font-weight:700;text-decoration:none">https://ai.axlgch.art/</a>
       <div class="qr-actions">
         <button class="z-btn" id="qrCopyBtn" type="button" style="min-height:30px;padding:4px 12px;font-size:11px">Скопировать ссылку</button>
       </div>
@@ -1410,7 +1410,7 @@ async function copyText(text){
  try{return document.execCommand('copy')}catch{return false}finally{el.remove()}
 }
 const local=location.protocol==='file:';
-let qrUrl=local?'https://kayan147.github.io/axel-lecture/':location.origin+location.pathname;
+let qrUrl=local?'https://ai.axlgch.art/':location.origin+location.pathname;
 function drawQr(value){
  const url=new URL(value);
  if(!['https:','http:'].includes(url.protocol)||url.href.length>500)throw Error();
