@@ -205,20 +205,20 @@ body,#zine,.page,.page.dark,#zine #video,#zine #site,#zine #finale,#zine #manife
    SLIDE 11: LIVE AXLGCH.ART SHOWCASE
    ========================================================= */
 #zine #site{background:var(--paper);color:var(--ink)}
-#zine #site .site-showcase{width:100%;display:flex;flex-direction:column;gap:clamp(10px,1.4vh,16px)}
-#zine #site .site-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
-#zine #site .site-head .z-title{margin:0;font-size:clamp(32px,3.6vw,64px)}
+#zine #site .site-showcase{width:100%;display:flex;flex-direction:column;gap:clamp(8px,1.1vh,14px)}
+#zine #site .site-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 16px;flex-wrap:wrap}
+#zine #site .site-head .kicker{margin-bottom:2px}
+#zine #site .site-head .z-title{margin:0;font-size:clamp(28px,3.2vw,54px);line-height:1}
 #zine #site .site-head .z-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-#zine #site .site-browser{width:100%;display:flex;flex-direction:column;border:1.5px solid var(--ink);background:#0c0d10;overflow:hidden;min-height:0}
-#zine #site .site-bar{display:flex;align-items:center;gap:12px;padding:7px 14px;background:var(--ink);color:#f2efe7;font:500 12px var(--font-mono);border-bottom:1px solid #2b2c30}
+#zine #site .site-browser{width:100%;display:flex;flex-direction:column;border:1.5px solid var(--ink);background:#09090b;overflow:hidden;min-height:0}
+#zine #site .site-bar{display:flex;align-items:center;gap:10px;padding:6px 14px;background:var(--ink);color:#f2efe7;font:500 11.5px var(--font-mono);border-bottom:1px solid #2b2c30}
 #zine #site .site-dots{display:flex;gap:5px}
-#zine #site .site-dots i{width:8px;height:8px;border-radius:50%;background:#4a4b4f;display:block}
+#zine #site .site-dots i{width:7.5px;height:7.5px;border-radius:50%;background:#4a4b4f;display:block}
 #zine #site .site-dots i:first-child{background:var(--crimson)}
 #zine #site .site-url{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#d6d4cd}
 #zine #site .site-stage-badge{font-weight:700;color:var(--crimson);letter-spacing:.08em}
-#zine #site .site-viewport{position:relative;height:min(58svh,435px);background:#0c0d10;overflow:hidden}
-#zine #site .site-viewport img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-#zine #site .site-viewport iframe{width:100%;height:100%;border:0;display:block;background:#0c0d10}
+#zine #site .site-viewport{position:relative;width:100%;height:clamp(410px,64svh,680px);max-height:calc(100svh - 236px);background:#09090b;overflow:hidden}
+#zine #site .site-viewport iframe{position:absolute;top:0;left:0;border:0;display:block;background:#09090b;transform-origin:0 0}
 @media(prefers-reduced-motion:no-preference){
  #zine #site .site-reveal{animation:siteUnveil .38s cubic-bezier(.22,.8,.22,1) both}
  @keyframes siteUnveil{from{opacity:.25;transform:scale(1.015)}to{opacity:1;transform:none}}
@@ -275,6 +275,6 @@ body,#zine,.page,.page.dark,#zine #video,#zine #site,#zine #finale,#zine #manife
  #zine #site .site-head .z-btn{font-size:12px;padding:7px 10px;min-height:34px}
  #zine #site .site-cues,#zine #z-home-start .home-grid{grid-template-columns:1fr;gap:10px}
  #zine #site .site-cues{padding-bottom:54px}
- #zine #site .site-viewport{height:min(54svh,360px)}
+ #zine #site .site-viewport{height:clamp(420px,64svh,560px);max-height:none}
  #zine #finale{padding-bottom:84px}
 }

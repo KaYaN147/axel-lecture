@@ -717,7 +717,6 @@ h1,h2,h3,p{margin-top:0}
         <h2 class="z-title" id="t-site">axlgch.art</h2>
       </div>
       <div class="z-row">
-        <button class="z-btn" type="button" id="siteModeBtn" aria-pressed="false">Снимки сайта</button>
         <button class="z-btn" type="button" id="siteReloadBtn">Обновить</button>
         <button class="z-btn fill" type="button" data-live>На весь экран ⤢</button>
         <a class="z-btn" href="https://axlgch.art/" target="_blank" rel="noopener noreferrer">Открыть ↗</a>
@@ -730,9 +729,7 @@ h1,h2,h3,p{margin-top:0}
         <span class="site-url" id="siteUrlBar">https://axlgch.art/</span>
         <span class="site-stage-badge" id="siteBadge">LIVE</span>
       </div>
-      <div class="site-viewport" id="siteViewport">
-        <img id="siteShot" src="media/site-sep.png" alt="Заставка сайта axlgch.art">
-      </div>
+      <div class="site-viewport" id="siteViewport"></div>
     </div>
 
     <div class="site-cues" aria-label="На что обратить внимание на сайте">
@@ -1302,68 +1299,61 @@ layoutDesk(false);new ResizeObserver(()=>{if(desk.clientWidth)layoutDesk(false)}
   }
 
   /* =========================================================
-     SLIDE 11: LIVE AXLGCH.ART SHOWCASE (LAZY LOAD + OFFLINE FALLBACK)
+     SLIDE 11: LIVE AXLGCH.ART SHOWCASE (RESPONSIVE VIEWPORT FIT)
      ========================================================= */
   const siteSec = document.querySelector('#site');
   const siteViewport = document.querySelector('#siteViewport');
   const siteUrlBar = document.querySelector('#siteUrlBar');
   const siteBadge = document.querySelector('#siteBadge');
   const siteReloadBtn = document.querySelector('#siteReloadBtn');
-  const siteModeBtn = document.querySelector('#siteModeBtn');
-  let siteFrameMounted = false;
-  let siteShotIdx = 0;
-  const siteFallbackShots = [
-    { src: 'media/site-sep.png', url: 'axlgch.art · Заставка', alt: 'Заставка сайта axlgch.art' },
-    { src: 'media/site-works.png', url: 'axlgch.art · Портфолио', alt: 'Раздел работ сайта axlgch.art' }
-  ];
+  let siteFrame = null;
 
-  function showSitePoster(idx = siteShotIdx) {
-    if (!siteViewport) return;
-    siteFrameMounted = false;
-    siteShotIdx = idx % siteFallbackShots.length;
-    const s = siteFallbackShots[siteShotIdx];
-    siteViewport.classList.remove('is-live');
-    if (siteUrlBar) siteUrlBar.textContent = s.url;
-    if (siteBadge) siteBadge.textContent = 'СНИМОК ' + (siteShotIdx + 1) + '/2';
-    if (siteModeBtn) {
-      siteModeBtn.setAttribute('aria-pressed', 'true');
-      siteModeBtn.textContent = 'Живой сайт';
+  function fitSiteFrame() {
+    if (!siteViewport || !siteFrame) return;
+    const bw = siteViewport.clientWidth;
+    const bh = siteViewport.clientHeight;
+    if (!bw || !bh) return;
+    // On mobile/narrow screens, render axlgch.art native mobile layout 1:1
+    if (bw < 680) {
+      siteFrame.style.width = '100%';
+      siteFrame.style.height = '100%';
+      siteFrame.style.transform = 'none';
+      return;
     }
-    siteViewport.innerHTML = `<img id="siteShot" class="site-reveal" src="${s.src}" alt="${s.alt}" style="cursor:pointer" title="Нажмите, чтобы переключить снимок">`;
-    siteViewport.querySelector('#siteShot')?.addEventListener('click', () => showSitePoster(siteShotIdx + 1));
+    // On desktop/tablet, scale a crisp 1440×820+ virtual viewport so the full hero fits cleanly
+    const targetH = 840;
+    const targetW = 1440;
+    const scale = Math.min(bw / targetW, bh / targetH);
+    const virtualW = Math.round(bw / scale);
+    const virtualH = Math.round(bh / scale);
+    siteFrame.style.width = virtualW + 'px';
+    siteFrame.style.height = virtualH + 'px';
+    siteFrame.style.transform = `scale(${scale.toFixed(4)})`;
   }
 
   function mountLiveSite(force = false) {
     if (!siteViewport) return;
-    if (!navigator.onLine) { showSitePoster(0); return; }
-    if (siteFrameMounted && !force) return;
-    siteFrameMounted = true;
+    if (siteFrame && !force) { fitSiteFrame(); return; }
     siteViewport.classList.add('is-live');
     if (siteUrlBar) siteUrlBar.textContent = 'https://axlgch.art/';
     if (siteBadge) siteBadge.textContent = 'LIVE';
-    if (siteModeBtn) {
-      siteModeBtn.setAttribute('aria-pressed', 'false');
-      siteModeBtn.textContent = 'Снимки сайта';
-    }
     const frame = document.createElement('iframe');
     frame.src = 'https://axlgch.art/';
     frame.title = 'Живой сайт axlgch.art';
     frame.allow = 'fullscreen';
     frame.loading = 'eager';
+    siteFrame = frame;
     siteViewport.replaceChildren(frame);
+    fitSiteFrame();
   }
 
-  if (siteModeBtn) {
-    siteModeBtn.addEventListener('click', () => {
-      if (siteFrameMounted) showSitePoster(0);
-      else mountLiveSite(true);
-    });
+  if (siteViewport && 'ResizeObserver' in window) {
+    new ResizeObserver(fitSiteFrame).observe(siteViewport);
   }
+  window.addEventListener('resize', fitSiteFrame);
+
   if (siteReloadBtn) {
-    siteReloadBtn.addEventListener('click', () => {
-      if (siteFrameMounted) mountLiveSite(true);
-      else showSitePoster(siteShotIdx + 1);
-    });
+    siteReloadBtn.addEventListener('click', () => mountLiveSite(true));
   }
   if (siteSec) {
     const checkSiteVisible = () => {
