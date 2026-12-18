@@ -2240,6 +2240,15 @@
       </div>
     </div>
   </div>
+  <div id="camBubble" data-size="md" hidden aria-label="Камера спикера">
+    <video id="camVideo" autoplay muted playsinline webkit-playsinline></video>
+    <div class="cam-ctrls">
+      <button id="camSizeBtn" type="button" title="Размер кружка">MD</button>
+      <button id="camMirrorBtn" type="button" title="Отзеркалить">⇄</button>
+      <button id="camCloseBtn" type="button" title="Скрыть камеру (C)">×</button>
+    </div>
+  </div>
+  <div id="camToast" hidden role="status" aria-live="polite"></div>
   <script src="qr.js"></script>
   <script>
     (() => {
@@ -3014,6 +3023,10 @@
       }
       window.addEventListener('resize', clampCamPos);
       window.addEventListener('beforeunload', stopCam);
+      const mastEl = document.querySelector('.mast');
+      if (mastEl) {
+        mastEl.addEventListener('dblclick', (e) => { e.preventDefault(); toggleCam(); });
+      }
 
       /* =========================================================
          KEYBOARD SHORTCUTS
@@ -3048,15 +3061,6 @@
       if (speaker) togglePresent();
     })();
   </script>
-  <div id="camBubble" data-size="md" hidden aria-label="Камера спикера">
-    <video id="camVideo" autoplay muted playsinline webkit-playsinline></video>
-    <div class="cam-ctrls">
-      <button id="camSizeBtn" type="button" title="Размер кружка">MD</button>
-      <button id="camMirrorBtn" type="button" title="Отзеркалить">⇄</button>
-      <button id="camCloseBtn" type="button" title="Скрыть камеру (C)">×</button>
-    </div>
-  </div>
-  <div id="camToast" hidden role="status" aria-live="polite"></div>
   <dialog id="portfolio-window" aria-label="Портфолио AXEL GUCH">
     <div class="window-bar"><strong>axlgch.art</strong><button id="reconnect">Обновить</button><button
         id="fallback">Снимки сайта</button><button id="expand">Развернуть</button><button id="dismiss"
