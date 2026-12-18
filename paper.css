@@ -320,3 +320,12 @@ body,#zine,.page,.page.dark,#zine #video,#zine #site,#zine #finale,#zine #manife
   font:500 12.5px/1.35 var(--font-mono);box-shadow:0 12px 32px rgba(0,0,0,.28);
 }
 #camToast[hidden]{display:none}
+
+/* =========================================================
+   LOW-BANDWIDTH STREAM MODE (HOTKEY "L" / ?lite=1)
+   ========================================================= */
+html.lite-mode *,html.lite-mode *::before,html.lite-mode *::after{
+  animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;
+}
+html.lite-mode #slopBgCanvas,html.lite-mode .film-grain{display:none!important}
+html.lite-mode #z-risks .slop-dot{animation:none!important;box-shadow:none!important}

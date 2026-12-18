@@ -2403,7 +2403,7 @@
       const motion = document.querySelector('#coverMotion');
       let visible = false;
       function syncCover() {
-        if (visible && !document.hidden && !reduced.matches) motion.play().catch(() => { });
+        if (visible && !document.hidden && !reduced.matches && !document.documentElement.classList.contains('lite-mode')) motion.play().catch(() => { });
         else motion.pause();
       }
       new IntersectionObserver(([entry]) => {
@@ -2503,7 +2503,7 @@
       const slopResetBtn = document.querySelector('#slopResetBtn');
       const numFmt = new Intl.NumberFormat('ru-RU');
       function formatStreamCount() {
-        if (reduced.matches) return '~390 / сек';
+        if (reduced.matches || document.documentElement.classList.contains('lite-mode')) return '~390 / сек';
         const sec = Math.max(0, (performance.now() - aiStreamStart) / 1000);
         return '~' + numFmt.format(Math.floor(sec * AI_RATE_PER_SEC));
       }
@@ -2564,6 +2564,7 @@
           for (let i = 0; i < count; i++) addBgCard(true);
         }
         function drawSlopBg(now) {
+          if (document.documentElement.classList.contains('lite-mode')) { stopSlopBg(); return; }
           const w = sBg._w || 1280, h = sBg._h || 720;
           sCtx.clearRect(0, 0, w, h);
           if (!reduced.matches && sMode === 0 && sVisible && sCards.length < MAX_BG_CARDS && now > sSpawnAt) {
@@ -2607,6 +2608,7 @@
           }
         }
         function startSlopBg(reset = false) {
+          if (document.documentElement.classList.contains('lite-mode')) { stopSlopBg(); return; }
           resizeSlopBg();
           if (reset || !sCards.length) seedBgPile(reduced.matches ? 14 : 9);
           sSpawnAt = performance.now() + 260;
@@ -2943,8 +2945,11 @@
           return;
         }
         try {
+          const liteOn = document.documentElement.classList.contains('lite-mode');
           camStream = await navigator.mediaDevices.getUserMedia({
-            video: { width: { ideal: 720 }, height: { ideal: 720 }, facingMode: 'user' },
+            video: liteOn
+              ? { width: { ideal: 360 }, height: { ideal: 360 }, frameRate: { ideal: 15, max: 18 }, facingMode: 'user' }
+              : { width: { ideal: 720 }, height: { ideal: 720 }, facingMode: 'user' },
             audio: false
           });
           camVideo.srcObject = camStream;
@@ -3028,6 +3033,14 @@
         mastEl.addEventListener('dblclick', (e) => { e.preventDefault(); toggleCam(); });
       }
 
+      function setLiteMode(on, silent = false) {
+        document.documentElement.classList.toggle('lite-mode', on);
+        syncCover();
+        tickStreamCounters();
+        if (!silent) showCamMsg(on ? 'Эконом-режим для трансляции ВКЛ (L)' : 'Эконом-режим ВЫКЛ');
+      }
+      if (new URLSearchParams(location.search).get('lite') === '1') setLiteMode(true, true);
+
       /* =========================================================
          KEYBOARD SHORTCUTS
          ========================================================= */
@@ -3045,6 +3058,7 @@
         else if (e.code === 'KeyP') { e.preventDefault(); togglePresent(); }
         else if (e.code === 'KeyD') { e.preventDefault(); setMarker(!markerOn); }
         else if (e.code === 'KeyC') { e.preventDefault(); toggleCam(); }
+        else if (e.code === 'KeyL') { e.preventDefault(); setLiteMode(!document.documentElement.classList.contains('lite-mode')); }
       });
 
       if (new URLSearchParams(location.search).get('cam') === '1') {
