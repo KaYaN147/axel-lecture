@@ -326,3 +326,21 @@ html.lite-mode *,html.lite-mode *::before,html.lite-mode *::after{
 }
 html.lite-mode #slopBgCanvas,html.lite-mode .film-grain{display:none!important}
 html.lite-mode #z-risks .slop-dot{animation:none!important;box-shadow:none!important}
+
+/* =========================================================
+   IN-TAB COMPACT WINDOW MODE (HOTKEY "W" / ?compact=1)
+   ========================================================= */
+html.compact-mode.present{
+  background:#141413;
+  overflow:hidden;
+}
+html.compact-mode.present body{
+  width:100vw;
+  height:100svh;
+  overflow:hidden;
+  transform:scale(.86);
+  transform-origin:center center;
+  box-shadow:0 24px 70px rgba(0,0,0,.55);
+  outline:1px solid rgba(255,255,255,.16);
+  background:var(--paper);
+}

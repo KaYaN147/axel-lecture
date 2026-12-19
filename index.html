@@ -2917,6 +2917,16 @@
       }
       if (new URLSearchParams(location.search).get('lite') === '1') setLiteMode(true, true);
 
+      function setCompactMode(on, silent = false) {
+        if (on && !present) togglePresent();
+        document.documentElement.classList.toggle('compact-mode', on);
+        if (siteFrame) requestAnimationFrame(fitSiteFrame);
+        if (!silent) showCamMsg(on ? 'Компактное окно 86% ВКЛ (W)' : 'Полный размер 100%');
+      }
+      if (new URLSearchParams(location.search).get('compact') === '1') {
+        window.addEventListener('load', () => { setCompactMode(true, true); }, { once: true });
+      }
+
       /* =========================================================
          KEYBOARD SHORTCUTS
          ========================================================= */
@@ -2935,6 +2945,7 @@
         else if (e.code === 'KeyD') { e.preventDefault(); setMarker(!markerOn); }
         else if (e.code === 'KeyC') { e.preventDefault(); toggleCam(); }
         else if (e.code === 'KeyL') { e.preventDefault(); setLiteMode(!document.documentElement.classList.contains('lite-mode')); }
+        else if (e.code === 'KeyW') { e.preventDefault(); setCompactMode(!document.documentElement.classList.contains('compact-mode')); }
       });
 
       if (new URLSearchParams(location.search).get('cam') === '1') {
