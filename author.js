@@ -14,6 +14,10 @@ if(artwork && rows.length){
  artwork.onclick=()=>open(images,current,i=>rows[i].click())
 }
 const deskSeries={
+ formSearch:[
+  {src:'media/form-search/02.webp',name:'01 / 02 · Поиск формы — цветовые пробы красками'},
+  {src:'media/form-search/01.webp',name:'02 / 02 · Поиск формы — графика в скетчбуке'}
+ ],
  monstera:[
   {src:'media/monstera/01.webp',name:'01 / 05 · Живое наблюдение — я с монстерой'},
   {src:'media/monstera/02.webp',name:'02 / 05 · Живое наблюдение — лист монстеры вблизи'},
