@@ -1788,6 +1788,28 @@
     <section class="page" id="bio" aria-labelledby="t-bio">
       <div class="stage archive" id="pathArchive"></div>
     </section>
+    <section class="page" id="z-sketch" aria-labelledby="z-sketch-title">
+      <div id="notebook"></div>
+    </section>
+    <section class="page dark" id="z-process" aria-labelledby="z-process-title"></section>
+    <section class="page" id="video" aria-labelledby="t-vid">
+      <div class="stage cinema-split">
+        <div>
+          <p class="kicker">05 / Видео для выставки</p>
+          <h2 class="z-title" id="t-vid">«Сквозь<br><em>время</em>»</h2>
+          <p class="z-lead">Иваново глазами героя с целым городом на голове.</p>
+          <div class="z-row">
+            <button class="z-btn fill" id="playVidBtn" type="button">▶ Смотреть видео</button>
+          </div>
+        </div>
+        <div class="video-box">
+          <video id="exVid" controls playsinline webkit-playsinline preload="metadata"
+            poster="media/exhibition-frame.jpg">
+            <source src="media/exhibition-video.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
     <section class="page dark" id="z-tools" aria-labelledby="z-tools-title">
       <div class="stage lab">
         <div class="lab-header">
@@ -1810,31 +1832,9 @@
             </div>
           </div>
         </div>
-        <div class="lab-end"><span>Это мои основные рабочие инструменты. Бесплатные варианты для РФ (ГигаЧат, Шедеврум, Qwen, DeepSeek)
-            и доступ к зарубежным моделям через Telegram-бот Syntax — на слайде 11 и в гайде.</span><button
+        <div class="lab-end"><span>Это мои основные рабочие инструменты. Бесплатные сервисы, доступные из РФ (ГигаЧат,
+            Шедеврум, Qwen, DeepSeek) — на слайде 11 и в гайде.</span><button
             data-open-toolkit="services" class="z-btn">Доступ из РФ</button></div>
-      </div>
-    </section>
-    <section class="page" id="z-sketch" aria-labelledby="z-sketch-title">
-      <div id="notebook"></div>
-    </section>
-    <section class="page dark" id="z-process" aria-labelledby="z-process-title"></section>
-    <section class="page" id="video" aria-labelledby="t-vid">
-      <div class="stage cinema-split">
-        <div>
-          <p class="kicker">06 / Видео для выставки</p>
-          <h2 class="z-title" id="t-vid">«Сквозь<br><em>время</em>»</h2>
-          <p class="z-lead">Иваново глазами героя с целым городом на голове.</p>
-          <div class="z-row">
-            <button class="z-btn fill" id="playVidBtn" type="button">▶ Смотреть видео</button>
-          </div>
-        </div>
-        <div class="video-box">
-          <video id="exVid" controls playsinline webkit-playsinline preload="metadata"
-            poster="media/exhibition-frame.jpg">
-            <source src="media/exhibition-video.mp4" type="video/mp4">
-          </video>
-        </div>
       </div>
     </section>
     <section class="page dark" id="manifesto" aria-labelledby="t-man">
@@ -1864,7 +1864,6 @@
       </div>
     </section>
     <section class="page dark" id="z-risks" aria-labelledby="z-risks-title" data-mode="cliche">
-      <canvas class="slop-bg" id="slopBgCanvas" aria-hidden="true"></canvas>
       <p class="kicker">08 / Отбор изображений</p>
       <h2 class="z-title" id="z-risks-title">Какие работы я <em>запоминаю?</em></h2>
       <div id="comparison"></div>
@@ -2002,68 +2001,39 @@
             <p class="kicker">11 / Старт дома · 15 минут</p>
             <h2 class="z-title" id="z-home-title">Как попробовать <em>сегодня вечером</em></h2>
           </div>
-          <p class="home-sub">Чек-лист на один вечер + доступные из РФ инструменты. Отметки сохраняются в браузере.</p>
+          <p class="home-sub">Чек-лист «Дисциплина ума» и бесплатные сервисы из РФ. Отметки синхронизируются с гайдом.</p>
         </div>
 
         <div class="home-grid">
           <div class="home-col">
-            <span class="home-label">01 / Короткий чек-лист</span>
+            <span class="home-label">01 / Дисциплина ума</span>
             <div class="home-checks">
-              <label class="home-step"><input type="checkbox" data-check="home_own">
-                <div><b>01 · Возьми свой материал</b><span>Одно фото улицы, предмета или быстрый набросок — не начинай с
-                    пустого листа.</span></div>
+              <label class="home-step"><input type="checkbox" data-check="sketch">
+                <div><b>1. Сначала рука и бумага</b><span>Сделайте 2–3 быстрых наброска в скетчбуке до открытия
+                    нейросети.</span></div>
               </label>
-              <label class="home-step"><input type="checkbox" data-check="home_rules">
-                <div><b>02 · Задай 3 условия</b><span>Напиши, что сохранить, что изменить и чего точно не
-                    добавлять.</span></div>
+              <label class="home-step"><input type="checkbox" data-check="refs">
+                <div><b>2. Своя папка референсов</b><span>Сохраните 5–10 сильных работ живых художников, фотографов
+                    или архитекторов не из ИИ-ленты.</span></div>
               </label>
-              <label class="home-step"><input type="checkbox" data-check="home_tries">
-                <div><b>03 · Сделай 3–5 попыток</b><span>Не останавливайся на первом кадре: сравни с исходником и
-                    отбрось клише.</span></div>
+              <label class="home-step"><input type="checkbox" data-check="city">
+                <div><b>3. Живые наблюдения в городе</b><span>Снимите на телефон 3 фрагмента фасада, фактуры или
+                    света — используйте их как основу.</span></div>
               </label>
-              <label class="home-step"><input type="checkbox" data-check="home_finish">
-                <div><b>04 · Докрути под задачу</b><span>Поправь одну деталь в запросе или руками — оставь один точный
-                    вариант.</span></div>
+              <label class="home-step"><input type="checkbox" data-check="reject">
+                <div><b>4. Не останавливайтесь на первом кадре</b><span>Сделайте серию из 10–20 проб, отбракуйте
+                    клише и артефакты, оставьте один точный образ.</span></div>
               </label>
-            </div>
-
-            <div class="home-recipe">
-              <div class="home-recipe-top">
-                <span class="home-label">Готовый запрос</span>
-                <div class="home-recipe-tabs" id="homeRecipeTabs" role="group" aria-label="Примеры запросов">
-                  <button type="button" data-recipe="0" aria-pressed="true">Свет на фото</button>
-                  <button type="button" data-recipe="1" aria-pressed="false">Оживить набросок</button>
-                  <button type="button" data-recipe="2" aria-pressed="false">3 ракурса</button>
-                </div>
-              </div>
-              <p id="homeRecipeText"></p>
-              <div class="home-recipe-bar">
-                <button type="button" class="z-btn fill" id="homeCopyBtn">Скопировать запрос ↗</button>
-                <span class="z-mono" id="homeCopyStatus" role="status" aria-live="polite"></span>
-              </div>
+              <label class="home-step"><input type="checkbox" data-check="context">
+                <div><b>5. Задайте контекст и название</b><span>Сформулируйте одной фразой, какое высказывание несёт
+                    работа и для какой аудитории она сделана.</span></div>
+              </label>
             </div>
           </div>
 
           <div class="home-col">
             <span class="home-label">02 / Где открыть из РФ</span>
             <div class="home-tools">
-              <a class="home-svc featured" href="https://t.me/SyntaxAbot?start=ref_user914919010" target="_blank"
-                rel="noopener noreferrer">
-                <div class="home-svc-top">
-                  <span class="home-svc-brand">
-                    <svg class="tg-mark" viewBox="0 0 24 24" aria-hidden="true">
-                      <path
-                        d="M21.4 4.3 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.7 1.5 11-6.9c.5-.3 1-.1.6.2l-8.9 8-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.6-1.6z" />
-                    </svg>
-                    <strong>Syntax в Telegram</strong>
-                  </span>
-                  <span class="home-badge red">Все зарубежные ИИ · из РФ</span>
-                </div>
-                <p>Доступ к Midjourney, Kling, Runway, Veo и топовым моделям прямо в Telegram — без зарубежной карты и
-                  сложных обходов.</p>
-                <span class="home-go">Открыть бота в Telegram ↗</span>
-              </a>
-
               <div class="home-svc-grid">
                 <a class="home-svc compact" href="https://giga.chat/" target="_blank" rel="noopener noreferrer">
                   <div class="home-svc-top">
@@ -2097,6 +2067,22 @@
                   <p>Сильная модель для мозгового штурма, формулировки промптов и кода.</p>
                 </a>
               </div>
+
+              <div class="home-recipe">
+                <div class="home-recipe-top">
+                  <span class="home-label">Готовый запрос</span>
+                  <div class="home-recipe-tabs" id="homeRecipeTabs" role="group" aria-label="Примеры запросов">
+                    <button type="button" data-recipe="0" aria-pressed="true">Свет на фото</button>
+                    <button type="button" data-recipe="1" aria-pressed="false">Оживить набросок</button>
+                    <button type="button" data-recipe="2" aria-pressed="false">3 ракурса</button>
+                  </div>
+                </div>
+                <p id="homeRecipeText"></p>
+                <div class="home-recipe-bar">
+                  <button type="button" class="z-btn fill" id="homeCopyBtn">Скопировать запрос ↗</button>
+                  <span class="z-mono" id="homeCopyStatus" role="status" aria-live="polite"></span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -2107,10 +2093,9 @@
         <div>
           <p class="kicker">12 / Гайд и портфолио</p>
           <h2 class="z-title" id="t-fin">Ваши вопросы</h2>
-          <p class="z-lead">Откройте гайд слушателя — там собраны ссылки на сервисы, Telegram-бот Syntax, шаблоны
-            запросов и чек-лист на 15 минут.</p>
+          <p class="z-lead">Откройте гайд — там собраны ссылки на сервисы, шаблоны запросов и чек-лист «Дисциплина ума».</p>
           <div class="z-row" style="margin-bottom:14px">
-            <button class="z-btn fill" data-open-toolkit="services">Гайд слушателя</button><button class="z-btn"
+            <button class="z-btn fill" data-open-toolkit="services">Забрать гайд</button><button class="z-btn"
               id="return-models">Промпты и сервисы</button>
             <button class="z-btn fill" data-live>Открыть axlgch.art ⤢</button>
           </div>
@@ -2264,7 +2249,7 @@
       const nextBtn = document.querySelector('#nextBtn');
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-      const titles = ["Художник и нейросеть", "От «Тавриды» до Кировска", "Чем я пользуюсь", "Как я работаю над идеей", "Как я делал «Сквозь время»", "Фильм «Сквозь время»", "Почему столько споров об ИИ?", "Какие работы я запоминаю?", "Зачем я до сих пор рисую", "Мой сайт", "Как попробовать сегодня вечером", "Гайд и вопросы"];
+      const titles = ["Художник и нейросеть", "От «Тавриды» до Кировска", "Как я работаю над идеей", "Как я делал «Сквозь время»", "Фильм «Сквозь время»", "Чем я пользуюсь", "Почему столько споров об ИИ?", "Какие работы я запоминаю?", "Зачем я до сих пор рисую", "Мой сайт", "Как попробовать сегодня вечером", "Гайд и вопросы"];
 
 
 
@@ -2520,126 +2505,12 @@
       tickStreamCounters();
       if (!reduced.matches) setInterval(tickStreamCounters, 80);
 
-      // Slide 07 gentle background slop pile (accumulates on "Знакомые клише", dissolves on "Что меня зацепило")
+      // Slide 08 mode toggle ("Знакомые клише" / "Что меня зацепило")
       const risksSec = document.querySelector('#z-risks');
-      const sBg = document.querySelector('#slopBgCanvas');
-      if (risksSec && sBg) {
-        const sCtx = sBg.getContext('2d');
-        let sCards = [], sRaf = 0, sMode = 0, sVisible = false, sSpawnAt = 0, sIdx = 0;
-        const MAX_BG_CARDS = 30;
-        function resizeSlopBg() {
-          const r = risksSec.getBoundingClientRect();
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          const w = Math.max(320, Math.round(r.width || window.innerWidth));
-          const h = Math.max(320, Math.round(r.height || window.innerHeight));
-          sBg.width = Math.round(w * dpr);
-          sBg.height = Math.round(h * dpr);
-          sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          sBg._w = w; sBg._h = h;
-        }
-        function addBgCard(immediate = false) {
-          if (sCards.length >= MAX_BG_CARDS) return;
-          const w = sBg._w || 1280, h = sBg._h || 720;
-          const cw = 68 + Math.random() * 34;
-          const ch = cw * (0.64 + Math.random() * 0.16);
-          const slot = sCards.length;
-          const col = (slot * 0.6180339887) % 1; // golden-ratio spread across full width
-          const tx = 24 + col * Math.max(80, w - cw - 48);
-          const rowLayer = Math.floor(slot / 7);
-          const ty = h - ch * 0.55 - rowLayer * (ch * 0.52) - Math.random() * 24;
-          sCards.push({
-            photo: (sIdx++) % proofs.length,
-            x: tx + (Math.random() - 0.5) * 18,
-            y: immediate ? ty : -ch - Math.random() * 50,
-            ty,
-            vy: immediate ? 0 : 1.1 + Math.random() * 1.4,
-            w: cw, h: ch,
-            ang: (Math.random() - 0.5) * 0.34,
-            alpha: immediate ? 1 : 0,
-            settled: immediate
-          });
-        }
-        function seedBgPile(count = 10) {
-          sCards = [];
-          for (let i = 0; i < count; i++) addBgCard(true);
-        }
-        function drawSlopBg(now) {
-          if (document.documentElement.classList.contains('lite-mode')) { stopSlopBg(); return; }
-          const w = sBg._w || 1280, h = sBg._h || 720;
-          sCtx.clearRect(0, 0, w, h);
-          if (!reduced.matches && sMode === 0 && sVisible && sCards.length < MAX_BG_CARDS && now > sSpawnAt) {
-            addBgCard(false);
-            sSpawnAt = now + 460;
-          }
-          let moving = false;
-          for (const c of sCards) {
-            if (!c.settled) {
-              c.vy = Math.min(c.vy + 0.18, 7.5);
-              c.y += c.vy;
-              c.alpha = Math.min(1, c.alpha + 0.06);
-              if (c.y >= c.ty) {
-                c.y = c.ty;
-                c.vy = 0;
-                c.settled = true;
-              } else {
-                moving = true;
-              }
-            }
-            const im = proofs[c.photo];
-            sCtx.save();
-            sCtx.globalAlpha = 0.28 * c.alpha;
-            sCtx.translate(c.x + c.w / 2, c.y + c.h / 2);
-            sCtx.rotate(c.ang);
-            sCtx.fillStyle = '#fff';
-            sCtx.fillRect(-c.w / 2 - 2, -c.h / 2 - 2, c.w + 4, c.h + 4);
-            if (im && im.naturalWidth) {
-              const k = Math.min(im.width / c.w, im.height / c.h);
-              sCtx.drawImage(im, (im.width - c.w * k) / 2, (im.height - c.h * k) / 2, c.w * k, c.h * k, -c.w / 2, -c.h / 2, c.w, c.h);
-            } else {
-              sCtx.fillStyle = '#c8c6be';
-              sCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
-            }
-            sCtx.restore();
-          }
-          if (!reduced.matches && sMode === 0 && sVisible && (moving || sCards.length < MAX_BG_CARDS)) {
-            sRaf = requestAnimationFrame(drawSlopBg);
-          } else {
-            sRaf = 0;
-          }
-        }
-        function startSlopBg(reset = false) {
-          if (document.documentElement.classList.contains('lite-mode')) { stopSlopBg(); return; }
-          resizeSlopBg();
-          if (reset || !sCards.length) seedBgPile(reduced.matches ? 14 : 9);
-          sSpawnAt = performance.now() + 260;
-          if (sRaf) cancelAnimationFrame(sRaf);
-          sRaf = requestAnimationFrame(drawSlopBg);
-        }
-        function stopSlopBg() {
-          if (sRaf) { cancelAnimationFrame(sRaf); sRaf = 0; }
-        }
+      if (risksSec) {
         document.addEventListener('risks-tab', (e) => {
-          sMode = e.detail?.index ? 1 : 0;
-          risksSec.dataset.mode = sMode ? 'curated' : 'cliche';
-          if (sMode === 0 && sVisible) startSlopBg(true);
-          else stopSlopBg();
+          risksSec.dataset.mode = e.detail?.index ? 'curated' : 'cliche';
         });
-        const syncSlopVis = () => {
-          const nowVis = present ? risksSec.classList.contains('active') : (() => {
-            const r = risksSec.getBoundingClientRect();
-            return r.bottom > 0 && r.top < window.innerHeight;
-          })();
-          if (nowVis !== sVisible) {
-            sVisible = nowVis;
-            if (sVisible && sMode === 0) startSlopBg(false);
-            else stopSlopBg();
-          }
-        };
-        new MutationObserver(syncSlopVis).observe(risksSec, { attributes: true, attributeFilter: ['class'] });
-        new IntersectionObserver(syncSlopVis, { threshold: 0.08 }).observe(risksSec);
-        window.addEventListener('resize', () => { if (sVisible && sMode === 0) startSlopBg(false); });
-        proofs.forEach(im => im.addEventListener('load', () => { if (sVisible && sMode === 0 && !sRaf) sRaf = requestAnimationFrame(drawSlopBg); }, { once: true }));
-        syncSlopVis();
       }
 
       /* =========================================================
@@ -2664,8 +2535,8 @@
           siteFrame.style.transform = 'none';
           return;
         }
-        // On desktop/tablet, scale a crisp 1440×820+ virtual viewport so the full hero fits cleanly
-        const targetH = 840;
+        // On desktop/tablet, scale a crisp 1440×780 virtual viewport so the full hero stretches cleanly
+        const targetH = 780;
         const targetW = 1440;
         const scale = Math.min(bw / targetW, bh / targetH);
         const virtualW = Math.round(bw / scale);
@@ -2807,7 +2678,6 @@
 
       // Services directory with RF filter
       const servicesCatalog = [
-        { name: 'Syntax (Telegram-бот)', url: 'https://t.me/SyntaxAbot?start=ref_user914919010', rf: true, badge: 'РФ · Все зарубежные ИИ в Telegram', desc: 'Доступ к Midjourney, Kling, Runway, Veo и другим зарубежным нейросетям прямо внутри Telegram, с оплатой из РФ без зарубежной карты.' },
         { name: 'Qwen (Alibaba)', url: 'https://chat.qwen.ai/', rf: true, badge: 'РФ · Бесплатно · Текст, фото, видео', desc: 'Сильный китайский ИИ: работает в РФ без VPN, умеет писать и переводить промпты, генерировать изображения и короткие видео прямо в веб-чате.' },
         { name: 'DeepSeek', url: 'https://chat.deepseek.com/', rf: true, badge: 'РФ · Бесплатно · Идеи и промпты', desc: 'Бесплатный китайский ИИ для работы с текстом, структурирования идей, написания промптов и кода. Работает в РФ без VPN.' },
         { name: 'ГигаЧат (Kandinsky)', url: 'https://giga.chat/help/articles/ai-for-drawing', rf: true, badge: 'РФ · Бесплатно · Без VPN', desc: 'Вход по Сбер ID (достаточно номера телефона, клиентом банка быть не обязательно). Работает в РФ без VPN; при включённом VPN доступ может ограничиваться.' },
@@ -2838,11 +2708,17 @@
         });
       });
 
-      // Persistent checklist in localStorage
-      document.querySelectorAll('[data-check]').forEach((cb) => {
+      // Persistent checklist in localStorage (synced between Slide 11 and Guide)
+      const allChecks = [...document.querySelectorAll('[data-check]')];
+      allChecks.forEach((cb) => {
         const key = 'axel_lecture_chk_' + cb.dataset.check;
         try { cb.checked = localStorage.getItem(key) === '1'; } catch { }
-        cb.addEventListener('change', () => { try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch { } });
+        cb.addEventListener('change', () => {
+          try { localStorage.setItem(key, cb.checked ? '1' : '0'); } catch { }
+          allChecks.forEach((other) => {
+            if (other !== cb && other.dataset.check === cb.dataset.check) other.checked = cb.checked;
+          });
+        });
       });
 
 
@@ -2962,8 +2838,8 @@
               camBubble.style.bottom = 'auto';
               clampCamPos();
             }
-          } catch {}
-          camVideo.play().catch(() => {});
+          } catch { }
+          camVideo.play().catch(() => { });
         } catch (err) {
           stopCam();
           showCamMsg('Не удалось включить камеру — проверьте разрешение для браузера в настройках macOS.');
@@ -3021,7 +2897,7 @@
               x: parseFloat(camBubble.style.left) || 28,
               y: parseFloat(camBubble.style.top) || 28
             }));
-          } catch {}
+          } catch { }
         };
         camBubble.addEventListener('pointerup', endDrag);
         camBubble.addEventListener('pointercancel', endDrag);

@@ -60,13 +60,10 @@
         ['Камера',[0,10],'Куда ушла камера?','Сначала посмотрите на край здания, затем на последний кадр. Получилось бы продолжить это движение в следующем плане?'],
         ['Герой',[3,4,5,6,7,8],'Остался ли герой тем же?','Следите за головой, руками и позой. В каком месте меняется силуэт? Можно ли вырезать этот момент, сохранив сцену?'],
         ['Без исходного фото',[9],'Где здесь Иваново?','Я попробовал обойтись без фотографии. Вместо знакомой улицы получился пустынный пейзаж. Для фильма мне было важно, чтобы зритель узнал свой город.']
-      ]],
-      ['Сравнение',[
-        ['Два дубля',[0,1],'Какой дубль оставить?','Оба ролика сделаны по одной траектории. Сравните, куда камера уходит за углом и где заканчивается движение. Какой план легче продолжить?']
       ]]
     ]
     let tab=0,row=0,index=0
-    process.innerHTML='<div class="cut-head"><p class="fw-kicker">05 / Разбор фильма</p><h2 id="z-process-title">Как я делал <em>«Сквозь время»</em></h2></div><nav class="cut-nav" aria-label="Разбор фильма"></nav><div class="cut-body"></div>'
+    process.innerHTML='<div class="cut-head"><p class="fw-kicker">04 / Разбор фильма</p><h2 id="z-process-title">Как я делал <em>«Сквозь время»</em></h2></div><nav class="cut-nav" aria-label="Разбор фильма"></nav><div class="cut-body"></div>'
     const nav=process.querySelector('.cut-nav'),body=process.querySelector('.cut-body')
     function action(parent,label,fn,selected){
       const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn

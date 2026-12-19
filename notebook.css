@@ -22,12 +22,6 @@
 #notebook .guide-toggle{border-color:#ce301b;color:#b92717}
 #notebook .guide-toggle[aria-pressed=true]{background:#ce301b;color:#fff;border-color:#ce301b}
 #notebook .mindmap{width:100%;max-width:345px}
-#notebook article:nth-of-type(2)>div{padding:1.15vw 2.4vw;gap:.85vh}
-#notebook article:nth-of-type(2) h2{font-size:clamp(26px,2.9vw,54px)}
-#notebook article:nth-of-type(2) p{font-size:clamp(13.5px,1.15vw,20px);line-height:1.28}
-#notebook article:nth-of-type(2) .tree b{font-size:18px}
-#notebook article:nth-of-type(2) .tree p{margin:3px 0}
-#notebook article:nth-of-type(2) button{padding:7px 10px;font-size:clamp(13px,1.02vw,18px)}
 #notebook .mindmap svg{display:block;width:100%;height:auto;overflow:visible}
 #notebook .mindmap .mm-node line{stroke:#c7c4ba;stroke-width:1.25;transition:stroke .2s ease,stroke-width .2s ease}
 #notebook .mindmap .mm-node circle{fill:#fffef9;stroke:#9a978e;stroke-width:1.4;transition:fill .2s ease,stroke .2s ease,r .2s ease}
@@ -37,7 +31,7 @@
 #notebook .mindmap .mm-node.active circle{fill:#ce301b;stroke:#ce301b}
 #notebook .mindmap .mm-core rect{fill:#161613}
 #notebook .mindmap .mm-core text{font:700 10px var(--font-mono);fill:#fffef9;letter-spacing:.08em}
-#notebook article:nth-of-type(4) img{height:35vh}
+#notebook article:nth-of-type(3) img{height:35vh}
 #notebook canvas{width:100%;max-height:50vh;touch-action:none;border:1px solid #aaa;cursor:crosshair}
 #notebook #red{color:#ef3521}
 #notebook .branches,#notebook .pairs{display:grid;grid-template-columns:1fr 1fr;width:100%;gap:6px}
@@ -112,7 +106,7 @@
 #notebook .branches button:nth-child(n+5):before{transform:scaleY(-1);top:-50%}
 #notebook .branches button:nth-child(n+9){padding:8px;border-top:1px solid #ccc}
 #notebook .branches button:nth-child(n+9):before{display:none}
-#notebook article:nth-of-type(3) h2{font-size:clamp(26px,3vw,58px)}
+#notebook article:nth-of-type(2) h2{font-size:clamp(26px,3vw,58px)}
 @media(max-width:900px){#notebook .branches{grid-template-rows:44px 44px 56px 44px 44px;max-height:320px}}
 
 #notebook .branches strong{position:relative;z-index:1;background:white;padding:0 6px}

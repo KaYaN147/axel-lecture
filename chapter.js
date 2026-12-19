@@ -21,7 +21,7 @@ function show(i){
  root.dataset.layout=['intro','festival','pair','ivanovo','moscow','wall','walls','kirov','end'][i]
  Array.from(nav.children).forEach((el,k)=>el.setAttribute('aria-pressed',(i===6?5:i)===Number(el.dataset.page)))
  const items=ids.map((id,j)=>({src:typeof id==='string'?'media/'+(id.endsWith('.png')?id:id+'.jpg'):art[id].src,name:i===0?['Александр Гущин','Великий Новгород','Москва'][j]:i===4?['КЦ «Щукино» · В процессе','КЦ «Щукино» · Готовая роспись'][j]:i===8?'Сквозь время':id===67?'Грант на «Дай цвета!»':title}))
- stage.innerHTML='<header><div><small>0'+(i+1)+' / 09　 '+(i===0?'Художник и графический дизайнер':i===8?'Цифровое творчество':city)+'</small><h2 id="t-bio">'+title+'</h2></div><p>'+desc+'</p><button class="advance">'+(intro?(i?'К инструментам':'Мои проекты'):'')+' <span>→</span></button></header><div class="prints"></div>'
+ stage.innerHTML='<header><div><small>0'+(i+1)+' / 09　 '+(i===0?'Художник и графический дизайнер':i===8?'Цифровое творчество':city)+'</small><h2 id="t-bio">'+title+'</h2></div><p>'+desc+'</p><button class="advance">'+(intro?(i?'К идее':'Мои проекты'):'')+' <span>→</span></button></header><div class="prints"></div>'
  stage.querySelector('.advance').ariaLabel='Дальше'
  stage.querySelector('.advance').onclick=()=>i===8?document.querySelector('#nextBtn').click():show(i+1)
  if(i===5||i===6){

@@ -1,6 +1,6 @@
 (()=>{
 const root=document.querySelector('#notebook'),$=q=>root.querySelector(q)
-const names=['Задача','Деталь','Карта','Связи','Пауза','Образ']
+const names=['Задача','Карта','Связи','Пауза','Образ']
 let pair=[5,0],page=0
 const data=[
 ['Архитектура','Дом-корабль → нос судна → горизонт','Школа-птица → крыло → взлёт','изгиб Дома-корабля','продолжи линию фасада за край листа'],
@@ -11,48 +11,34 @@ const data=[
 ['Человек','Прохожий → шаг → след','Дом → память → то, что несёшь с собой','силуэт прохожего','поменяй масштаб по отношению к человеку'],
 ['Авангард','Плакат → диагональ → напряжение','Плоскость → сдвиг → новая композиция','красную диагональ','разложи силуэт на три цветовые плоскости'],
 ['Личная память','Знакомый двор → деталь → история','Старая фотография → тот же ракурс → сегодня','деталь знакомого двора','совмести старый и сегодняшний вид одной улицы']]
-root.innerHTML='<nav aria-label="Развороты скетчбука"><strong id="z-sketch-title">04 / Скетчбук</strong></nav>'
+root.innerHTML='<nav aria-label="Развороты скетчбука"><strong id="z-sketch-title">03 / Скетчбук</strong></nav>'
 function btn(parent,label,fn){let b=document.createElement('button');b.innerHTML=label;b.onclick=fn;parent.append(b);return b}
 function select(list,n){Array.from(list.children).forEach((b,i)=>b.setAttribute('aria-pressed',n===i))}
 function spread(title,left,right){
  let el=document.createElement('article');el.hidden=true;el.innerHTML='<div><h2>'+title+'</h2>'+left+'</div><div>'+right+'</div>';root.append(el);return el}
 function open(ids,i,labels,onChange){const items=ids.map((id,n)=>({...art[id],name:labels[n]}));document.dispatchEvent(new CustomEvent('view-art',{detail:{items,item:items[i],title:labels[i],index:i,onChange}}))}
-let a=spread('Как показать Иваново тому, кто здесь никогда не был?', '<p>Что первым приходит вам в голову, когда вы слышите название города?</p><form id="words"><input maxlength="32" aria-label="Ассоциация из зала" placeholder="Слово из зала" required><button>Добавить ↗</button></form><div class="choices"><button id="seed">Мои примеры</button><button id="undoWord" hidden>Убрать последнее</button></div>', '<small>01 / Слова из зала</small><h3 class="cityword">Иваново</h3><div class="wordcloud"></div>')
+let a=spread('Как показать Иваново тому, кто здесь никогда не был?', '<p>Сначала я собираю первые ассоциации с городом — то, что приходит в голову ещё до эскизов и нейросетей.</p><aside>Нажмите на любое слово справа, чтобы открыть ветку на карте ассоциаций.</aside>', '<small>01 / Первые ассоциации</small><h3 class="cityword">Иваново</h3><div class="wordcloud"></div>')
 let audiencePair=null
-const words=[],base=data.length
-function addWord(v){
- v=v.trim()
- if(!v||words.some(w=>w.toLowerCase()===v.toLowerCase()))return
- words.push(v)
- const b=btn($('.wordcloud'),'',()=>{selectBranch(branch(v));turn(2)})
- b.textContent=v
- $('#undoWord').hidden=false;refresh()
-}
-function branch(v){
- let i=data.findIndex(d=>d[0].toLowerCase()===v.toLowerCase())
- if(i<0){i=data.length;data.push([v,'Как выглядит «'+v+'»?','Какое воспоминание вызывает это слово?',v,'представь, что «'+v+'» меняет весь город'])}
- return i
-}
-$('#words').onsubmit=e=>{e.preventDefault();let f=e.target.elements[0];addWord(f.value);f.value='';f.focus()}
-$('#seed').onclick=()=>['Человек','Архитектура','Текстиль','Река Уводь'].forEach(addWord)
-$('#undoWord').onclick=()=>{let v=words.pop();$('.wordcloud').lastChild?.remove();$('#undoWord').hidden=!words.length;let i=data.findIndex(d=>d[0]===v);if(i>=base){data.splice(i,1);pair=[5,0];current=0}refresh()}
-a=spread('Как деталь становится идеей?', '<div class="observations"></div><p class="memory"></p><aside class="detailIdea"></aside>', '<div class="cityView"></div>')
-const places=[
- ['Дом-корабль',19,'Длинные балконы идут вдоль закруглённого фасада. Они похожи на палубы.','Если это корабль, куда он поплывёт? На карте соединим архитектуру и Уводь.'],
- ['Вокзал',24,'Круглые окна в дверях похожи на рамки для портретов.','Кто появится в каждом окне? Соединим вокзал и человека.'],
- ['Уводь',28,'Вода собирается в складки, как ткань. А Иваново известно своим ситцем.','Что, если по руслу реки потечёт ткань? Соединим Уводь и текстиль.']]
-places.forEach(([title,id,detail,idea],i)=>btn($('.observations'),title,()=>{
- select($('.observations'),i);$('.memory').textContent=detail;$('.detailIdea').textContent=idea
- $('.cityView').replaceChildren();imageButton($('.cityView'),art[id].src,title)
-}))
-$('.observations button').click()
-a=spread('Карта ассоциаций','<div class="branches"></div>','<small>03 / Ветка ассоциаций</small><h3 class="branchName"></h3><div class="twigs"></div><div class="choices"><button id="take">Взять в пару →</button></div><p class="picked"></p>')
+const seedWords=[
+ ['Русский авангард',6],
+ ['Текстильная столица',1],
+ ['Русский Манчестер',2],
+ ['Город невест',5],
+ ['Текстиль',1],
+ ['Архитектура',0],
+ ['Вокзал',4]
+]
+seedWords.forEach(([label,idx])=>{
+ const b=btn($('.wordcloud'),'',()=>{selectBranch(idx);turn(1)})
+ b.textContent=label
+})
+a=spread('Карта ассоциаций','<div class="branches"></div>','<small>02 / Ветка ассоциаций</small><h3 class="branchName"></h3><div class="twigs"></div><div class="choices"><button id="take">Взять в пару →</button></div><p class="picked"></p>')
 $('.branches').addEventListener('dragstart',e=>{if(e.target.matches('button'))e.dataTransfer.setData('text/plain',String([...$('.branches').children].indexOf(e.target)))})
 $('.branches').addEventListener('dragover',e=>e.preventDefault())
 $('.branches').addEventListener('drop',e=>{
  e.preventDefault()
  let from=Number(e.dataTransfer.getData('text/plain')),to=[...$('.branches').children].indexOf(e.target)
- if(data[from]&&data[to]&&from!==to){pair=[from,to];current=to;refresh();turn(3)}
+ if(data[from]&&data[to]&&from!==to){pair=[from,to];current=to;refresh();turn(2)}
 })
 
 let current=0
@@ -61,7 +47,7 @@ function selectBranch(i){
  data[i].slice(1,3).forEach(t=>{let p=document.createElement('p');p.textContent=t;$('.twigs').append(p)})
 }
 $('#take').onclick=()=>{audiencePair=null;if(!pair.includes(current))pair=[pair[1],current];else pair=[pair.find(x=>x!==current),current];refresh()}
-a=spread('А если соединить?', '<div class="pairs"></div><button id="heroPair">Человек + архитектура</button><button id="backPair" hidden>Вернуть пару зала</button>', '<small>04 / Эскиз кадра</small><h3 class="combo"></h3><div class="montage"></div><p class="proposal"></p><div class="choices"><button id="imagine">Соединить →</button><button id="comparePair">Сравнить ↗</button></div>')
+a=spread('А если соединить?', '<div class="pairs"></div><button id="heroPair">Человек + архитектура</button><button id="backPair" hidden>Вернуть предыдущую пару</button>', '<small>03 / Эскиз кадра</small><h3 class="combo"></h3><div class="montage"></div><p class="proposal"></p><div class="choices"><button id="imagine">Соединить →</button><button id="comparePair">Сравнить ↗</button></div>')
 const captions=[
 'Фасад Дома-корабля распускается в полотно цветного ситца.',
 'Фабричные трубы вырастают над жилым кварталом.',
@@ -108,7 +94,7 @@ function paintPair(){
  const src=art[refs[n]??19].src
  if(n>=0)imageButton(box,revealed?'media/pairs/'+n+'.webp':src,revealed?idea():'Фотография Иванова')
  $('.proposal').textContent=n<0?'Для слов из зала придумайте сцену сами или выберите две основные ветки.':revealed?idea():'Что изменится на фотографии, если соединить эти слова?'
- $('.montage').previousElementSibling.previousElementSibling.textContent=revealed?'04 / ИИ-иллюстрация':n<0?'04 / Идея зала':'04 / Фото Иванова'
+ $('.montage').previousElementSibling.previousElementSibling.textContent=revealed?'03 / ИИ-иллюстрация':n<0?'03 / Идея':'03 / Фото Иванова'
  $('#comparePair').hidden=n<0||!revealed;$('#imagine').hidden=n<0
  $('#imagine').textContent=revealed?'Вернуть фотографию':'Показать ИИ-иллюстрацию →'
  const preview=$('.pairResult');preview.replaceChildren()
@@ -121,7 +107,6 @@ let revealed=false
 function refresh(){
  revealed=false
  $('#backPair').hidden=!audiencePair
- words.forEach(branch)
  for(const q of ['.branches','.pairs']){
  const box=$(q);box.replaceChildren()
  data.forEach(([n],i)=>{let b=btn(box,'',()=>{if(q==='.branches')selectBranch(i);else if(!pair.includes(i)){pair=[pair[1],i];refresh()}});b.textContent=n;if(q==='.branches'){if(i<8){b.style.gridColumn=i%2?'3':'1';b.style.gridRow=[1,1,2,2,4,4,5,5][i]}else b.style.gridColumn='span 3';b.draggable=true;b.title='Перетащите на другое слово, чтобы соединить'}if(q==='.pairs')b.setAttribute('aria-pressed',pair.includes(i))})
@@ -136,10 +121,10 @@ function refresh(){
 $('#heroPair').onclick=()=>{if(!pair.includes(0)||!pair.includes(5))audiencePair=pair.slice();pair=[5,0];refresh()}
 $('#backPair').onclick=()=>{pair=audiencePair;audiencePair=null;refresh()}
 $('#imagine').onclick=()=>{revealed=!revealed;paintPair()}
-a=spread('Зачем откладывать рисунок?', '<p>На поиск идеи я обычно оставляю два-три дня. Иногда после прогулки вижу в наброске то, чего вчера не замечал.</p><aside>Такую паузу называют инкубацией. Она может помочь, но у каждого свой ритм.</aside><small>Наша пара</small><p class="pausePair"></p>', '<small>05 / Если мысль застряла</small><div class="breaks"></div><p class="tip"></p>')
+a=spread('Зачем откладывать рисунок?', '<p>На поиск идеи я обычно оставляю два-три дня. Иногда после прогулки вижу в наброске то, чего вчера не замечал.</p><aside>Такую паузу называют инкубацией. Она может помочь, но у каждого свой ритм.</aside><small>Наша пара</small><p class="pausePair"></p>', '<small>04 / Если мысль застряла</small><div class="breaks"></div><p class="tip"></p>')
 ;[['Погружение','Соберите три фотографии одной улицы. Что повторяется на всех трёх?'],['Поиск','Набросайте десять разных решений. Первое, самое очевидное, пока отложите.'],['Пауза','Закройте скетчбук. Пройдитесь знакомым маршрутом или займитесь простым делом.'],['Новая связь','Посмотрите на пару свежим взглядом. А если поменять местами героя и фон?'],['Проверка','Покажите набросок без пояснений. Что человек увидел первым?']].forEach(([n,t],i)=>btn($('.breaks'),'0'+(i+1)+'　'+n,()=>{select($('.breaks'),i);$('.tip').textContent=t}))
 $('.breaks').children[2].click()
-a=spread('Что мы придумали?', '<h3 class="finalPair"></h3><div class="pairResult"></div><p class="finalIdea"></p>', '<small>06 / Кадр из «Сквозь время»</small><h3>Человек + город</h3><div class="filmResult"></div><p>В фильме я сделал город частью героя. Вместо головы у него целый квартал.</p><div class="choices"><button id="extras">Другие опыты ↗</button><button id="takes">Сравнить дубли ↗</button></div>')
+a=spread('Что мы придумали?', '<h3 class="finalPair"></h3><div class="pairResult"></div><p class="finalIdea"></p>', '<small>05 / Кадр из «Сквозь время»</small><h3>Человек + город</h3><div class="filmResult"></div><p>Этот герой — лейтмотив всего видео и всей выставки: через него зритель проходит по знакомому городу.</p><div class="choices"><button id="extras">Другие опыты ↗</button><button id="takes">Сравнить дубли ↗</button></div>')
 imageButton($('.filmResult'),'media/vf3.jpg','Кадр из «Сквозь время»')
 refresh()
 a=spread('Один вечер<br>на пробы','<div class="modes"></div><p class="how"></p><div class="choices cliplist"></div>','<div class="motion"></div>')
@@ -183,7 +168,7 @@ const extra=document.createElement('dialog')
 extra.id='bookExtra'
 root.append(extra)
 const close=btn(extra,'Закрыть ×',()=>extra.close())
-const bonus=Array.from(root.children).filter(el=>el.tagName==='ARTICLE').slice(6)
+const bonus=Array.from(root.children).filter(el=>el.tagName==='ARTICLE').slice(5)
 bonus.forEach(el=>extra.append(el))
 function showExtra(i){bonus.forEach((el,j)=>el.hidden=i!==j);extra.showModal();if(i===0){startPreview($(".motion video"));sets.flat().forEach(preview)}}
 $('#extras').onclick=()=>showExtra(0)
