@@ -20,6 +20,7 @@ desk.forEach((el,i)=>{
  let origin
  el.addEventListener('pointerdown',e=>{origin=[e.clientX,e.clientY]})
  el.parentElement.addEventListener('click',e=>{
+   if(e.target.closest('a')){origin=null;return}
    if(origin&&Math.hypot(e.clientX-origin[0],e.clientY-origin[1])<6)open(works,i)
    origin=null
  })
