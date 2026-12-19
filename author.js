@@ -14,6 +14,15 @@ if(artwork && rows.length){
  artwork.onclick=()=>open(images,current,i=>rows[i].click())
 }
 const deskSeries={
+ sketches:[
+  {src:'media/sketches/01.webp',name:'01 / 07 · Скетчбук — графика, золото и цвет'},
+  {src:'media/sketches/02.webp',name:'02 / 07 · Скетчбук — портрет, красная и чёрная тушь'},
+  {src:'media/sketches/03.webp',name:'03 / 07 · Скетчбук — анатомия и линия'},
+  {src:'media/sketches/04.webp',name:'04 / 07 · Скетчбук — штриховка синей ручкой'},
+  {src:'media/sketches/05.webp',name:'05 / 07 · Скетчбук — портрет и формы'},
+  {src:'media/sketches/06.webp',name:'06 / 07 · Скетчбук — Ice Cream и персонаж'},
+  {src:'art/37.webp',name:'07 / 07 · Скетчбук — быстрые наброски'}
+ ],
  formSearch:[
   {src:'media/form-search/02.webp',name:'01 / 02 · Поиск формы — цветовые пробы красками'},
   {src:'media/form-search/01.webp',name:'02 / 02 · Поиск формы — графика в скетчбуке'}
