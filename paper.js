@@ -38,17 +38,36 @@ let touchX=null
 frame.addEventListener('touchstart',e=>{touchX=scale===1?e.changedTouches[0].screenX:null},{passive:true})
 frame.addEventListener('touchend',e=>{if(touchX!==null){const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>55)move(dx<0?1:-1)}touchX=null},{passive:true})
 document.addEventListener('view-art',e=>inspect(e.detail.item,e.detail.title,e.detail.items,e.detail.index,e.detail.onChange))
+const clicheExtra=[
+ {src:'media/cliche/01.webp',poster:'media/cliche/01.webp',name:'Знакомые клише · Глобус-библиотека'},
+ {src:'media/cliche/02.webp',poster:'media/cliche/02.webp',name:'Знакомые клише · 3D-маскот с чек-листом'},
+ {src:'media/cliche/04.webp',poster:'media/cliche/04.webp',name:'Знакомые клише · Глянцевая открытка'},
+ {src:'media/cliche/05.webp',poster:'media/cliche/05.webp',name:'Знакомые клише · Селфи из рамы'},
+ {src:'media/cliche/07.webp',poster:'media/cliche/07.webp',name:'Знакомые клише · Светящийся ключ'},
+ {src:'media/cliche/08.webp',poster:'media/cliche/08.webp',name:'Знакомые клише · Гибрид-галлюцинация'},
+ {src:'media/cliche/03.webp',poster:'media/cliche/03.webp',name:'Знакомые клише · 3D-маскот за ноутбуком'},
+ {src:'media/cliche/06.webp',poster:'media/cliche/06.webp',name:'Знакомые клише · Неоновый экшен'}
+]
 const compare=$('#comparison')
 compare.innerHTML='<div><button>Знакомые клише</button><button>Что меня зацепило</button></div><div></div>'
 const options=compare.querySelectorAll('button')
 options.forEach((b,i)=>b.onclick=()=>{
  options.forEach(c=>c.setAttribute('aria-pressed',c===b))
- compare.lastChild.replaceChildren();compare.lastChild.classList.toggle('portrait-set',!!i)
- const ids=i?[56,57,58,59,63]:[60,61,62]
- const images=ids.map(j=>({...art[j],name:b.textContent}))
- for(let j of ids){
- let t=document.createElement('button');t.innerHTML='<img alt="">';t.firstChild.src=art[j].poster;t.setAttribute('aria-label','Рассмотреть пример '+(compare.lastChild.children.length+1));t.onclick=()=>inspect(art[j],b.textContent,images,ids.indexOf(j));compare.lastChild.append(t)
- }
+ compare.lastChild.replaceChildren()
+ compare.lastChild.classList.toggle('portrait-set',!!i)
+ compare.lastChild.classList.toggle('cliche-grid',!i)
+ const images=i
+  ?[56,57,58,59,63].map(j=>({...art[j],name:b.textContent}))
+  :[...clicheExtra,...[60,61,62].map(j=>({...art[j],name:b.textContent}))]
+ images.forEach((item,idx)=>{
+  let t=document.createElement('button')
+  t.innerHTML='<img alt="">'
+  t.firstChild.src=item.poster||item.src
+  t.firstChild.alt=item.name
+  t.setAttribute('aria-label','Рассмотреть пример '+(idx+1))
+  t.onclick=()=>inspect(item,item.name||b.textContent,images,idx)
+  compare.lastChild.append(t)
+ })
  document.dispatchEvent(new CustomEvent('risks-tab',{detail:{index:i}}))
 });options[0].click()
 new IntersectionObserver(entries=>entries.forEach(e=>{if(!e.isIntersecting)e.target.querySelectorAll('video').forEach(v=>v.pause())})).observe($('#z-sketch'))
