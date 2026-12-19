@@ -1815,10 +1815,14 @@
             data-open-toolkit="services" class="z-btn">Доступ из РФ</button></div>
       </div>
     </section>
+    <section class="page" id="z-sketch" aria-labelledby="z-sketch-title">
+      <div id="notebook"></div>
+    </section>
+    <section class="page dark" id="z-process" aria-labelledby="z-process-title"></section>
     <section class="page" id="video" aria-labelledby="t-vid">
       <div class="stage cinema-split">
         <div>
-          <p class="kicker">04 / Видео для выставки</p>
+          <p class="kicker">06 / Видео для выставки</p>
           <h2 class="z-title" id="t-vid">«Сквозь<br><em>время</em>»</h2>
           <p class="z-lead">Иваново глазами героя с целым городом на голове.</p>
           <div class="z-row">
@@ -1833,10 +1837,6 @@
         </div>
       </div>
     </section>
-    <section class="page" id="z-sketch" aria-labelledby="z-sketch-title">
-      <div id="notebook"></div>
-    </section>
-    <section class="page dark" id="z-process" aria-labelledby="z-process-title"></section>
     <section class="page dark" id="manifesto" aria-labelledby="t-man">
       <div class="sup-bar"
         style="right:6%;top:12%;width:140px;height:140px;border-radius:50%;background:var(--crimson);opacity:.16"></div>
@@ -2264,7 +2264,7 @@
       const nextBtn = document.querySelector('#nextBtn');
       const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
-      const titles = ["Художник и нейросеть", "От «Тавриды» до Кировска", "Чем я пользуюсь", "Фильм «Сквозь время»", "Как я работаю над идеей", "Как я делал «Сквозь время»", "Почему столько споров об ИИ?", "Какие работы я запоминаю?", "Зачем я до сих пор рисую", "Мой сайт", "Как попробовать сегодня вечером", "Гайд и вопросы"];
+      const titles = ["Художник и нейросеть", "От «Тавриды» до Кировска", "Чем я пользуюсь", "Как я работаю над идеей", "Как я делал «Сквозь время»", "Фильм «Сквозь время»", "Почему столько споров об ИИ?", "Какие работы я запоминаю?", "Зачем я до сих пор рисую", "Мой сайт", "Как попробовать сегодня вечером", "Гайд и вопросы"];
 
 
 
@@ -2311,7 +2311,7 @@
           tocList.children[idx]?.querySelector('a')?.classList.toggle('now', now);
         });
         if (updateHash && location.hash !== '#' + pages[active].id) history.replaceState(null, '', '#' + pages[active].id);
-        reportSlide(); if (active === 4) window.reportBook?.();
+        reportSlide(); if (pages[active].id === 'z-sketch') window.reportBook?.();
         const v = document.querySelector('#exVid');
         if (v && pages[active].id !== 'video' && !v.paused) v.pause();
         const cm = document.querySelector('#coverMotion');

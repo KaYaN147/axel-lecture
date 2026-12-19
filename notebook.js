@@ -11,7 +11,7 @@ const data=[
 ['Человек','Прохожий → шаг → след','Дом → память → то, что несёшь с собой','силуэт прохожего','поменяй масштаб по отношению к человеку'],
 ['Авангард','Плакат → диагональ → напряжение','Плоскость → сдвиг → новая композиция','красную диагональ','разложи силуэт на три цветовые плоскости'],
 ['Личная память','Знакомый двор → деталь → история','Старая фотография → тот же ракурс → сегодня','деталь знакомого двора','совмести старый и сегодняшний вид одной улицы']]
-root.innerHTML='<nav aria-label="Развороты скетчбука"><strong id="z-sketch-title">05 / Скетчбук</strong></nav>'
+root.innerHTML='<nav aria-label="Развороты скетчбука"><strong id="z-sketch-title">04 / Скетчбук</strong></nav>'
 function btn(parent,label,fn){let b=document.createElement('button');b.innerHTML=label;b.onclick=fn;parent.append(b);return b}
 function select(list,n){Array.from(list.children).forEach((b,i)=>b.setAttribute('aria-pressed',n===i))}
 function spread(title,left,right){
@@ -206,6 +206,6 @@ function turn(i,send=true){
 names.forEach((n,i)=>btn($('nav'),n,()=>turn(i)));turn(0,false)
 window.addEventListener('message',e=>{if(host&&e.source===host&&e.data?.type==='lecture:book')turn(e.data.index,false)})
 function step(d,e){if(!root.closest('.active')||document.querySelector('dialog[open]')||!document.querySelector('#toolkitModal').hidden||!document.querySelector('#toc').hidden||!names[page+d])return;e.preventDefault();e.stopImmediatePropagation();turn(page+d)}
-document.addEventListener('keydown',e=>{if(e.target.matches('textarea,input,video')&&root.contains(e.target)){e.stopPropagation();return}if(['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowRight'?1:-1,e)},true)
+document.addEventListener('keydown',e=>{if(e.target?.matches?.('textarea,input,video')&&root.contains(e.target)){e.stopPropagation();return}if(['ArrowLeft','ArrowRight'].includes(e.key))step(e.key==='ArrowRight'?1:-1,e)},true)
 ;['prevBtn','nextBtn'].forEach((id,i)=>document.getElementById(id).addEventListener('click',e=>step(i?1:-1,e),true))
 })()
