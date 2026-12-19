@@ -13,18 +13,32 @@ if(artwork && rows.length){
  update(0)
  artwork.onclick=()=>open(images,current,i=>rows[i].click())
 }
+const deskSeries={
+ monstera:[
+  {src:'media/monstera/01.webp',name:'01 / 05 · Живое наблюдение — я с монстерой'},
+  {src:'media/monstera/02.webp',name:'02 / 05 · Живое наблюдение — лист монстеры вблизи'},
+  {src:'media/monstera/03.webp',name:'03 / 05 · Работа с монстерой — общий план'},
+  {src:'media/monstera/04.webp',name:'04 / 05 · Работа с монстерой — крупный план'},
+  {src:'media/monstera/05.webp',name:'05 / 05 · Финал — обложка Inspiration Daily'}
+ ]
+}
 const desk=all('#desk .polaroid img')
 const works=desk.map(el=>({src:el.src,name:el.alt}))
 desk.forEach((el,i)=>{
  el.draggable=false
  let origin
  el.addEventListener('pointerdown',e=>{origin=[e.clientX,e.clientY]})
+ const trigger=()=>{
+  const key=el.parentElement.dataset.series
+  if(key&&deskSeries[key])open(deskSeries[key],0)
+  else open(works,i)
+ }
  el.parentElement.addEventListener('click',e=>{
    if(e.target.closest('a')){origin=null;return}
-   if(origin&&Math.hypot(e.clientX-origin[0],e.clientY-origin[1])<6)open(works,i)
+   if(origin&&Math.hypot(e.clientX-origin[0],e.clientY-origin[1])<6)trigger()
    origin=null
  })
  el.role='button';el.tabIndex=0;el.title='Увеличить'
- el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();open(works,i)}}
+ el.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();trigger()}}
 })
 })()

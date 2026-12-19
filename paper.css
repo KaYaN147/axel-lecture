@@ -336,32 +336,41 @@ html.lite-mode #slopBgCanvas,html.lite-mode .film-grain{display:none!important}
 html.lite-mode #z-risks .slop-dot{animation:none!important;box-shadow:none!important}
 
 /* =========================================================
-   SLIDE 09: DESK REFERENCE LINK CARDS (PINTEREST & COSMOS)
+   SLIDE 09: DESK REFERENCE LINK CARDS (PINTEREST, COSMOS, DRIVE)
    ========================================================= */
 #zine #desk .desk-ref-card{
-  width:214px;padding:12px 13px;
+  width:206px;padding:11px 12px;
   background:#fff;color:var(--ink);
   border:1.5px solid var(--ink);
   box-shadow:0 12px 26px rgba(0,0,0,.16);
-  display:flex;flex-direction:column;gap:7px;
+  display:flex;flex-direction:column;gap:6px;
 }
 #zine #desk .desk-ref-head{display:flex;align-items:center;gap:8px}
 #zine #desk .desk-ref-logo{width:22px;height:22px;flex:none;display:block}
-#zine #desk .desk-ref-head b{font:800 14px/1.1 var(--font-body);letter-spacing:-.02em;color:var(--ink);margin:0}
+#zine #desk .desk-ref-head b{font:800 13.5px/1.1 var(--font-body);letter-spacing:-.02em;color:var(--ink);margin:0}
 #zine #desk .desk-ref-head span{display:block;font:600 9.5px/1.2 var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:#666}
-#zine #desk .desk-ref-card p{margin:0;font:500 12px/1.32 var(--font-body);color:#3a3934}
+#zine #desk .desk-ref-card p{margin:0;font:500 11.5px/1.3 var(--font-body);color:#3a3934}
 #zine #desk .desk-ref-link{
   align-self:flex-start;margin-top:2px;
   display:inline-flex;align-items:center;gap:6px;
   padding:6px 10px;background:var(--ink);color:#fff;
-  text-decoration:none;font:650 11px/1 var(--font-mono);
+  text-decoration:none;font:650 10.5px/1 var(--font-mono);
   text-transform:uppercase;letter-spacing:.04em;
   transition:background .16s ease;
 }
 #zine #desk .desk-ref-link.pin{background:#e60023}
+#zine #desk .desk-ref-link.drive{background:#1a73e8}
 #zine #desk .desk-ref-link:hover{background:#121212;opacity:.92}
-#zine #desk .polaroid.desk-cosmos{width:228px;padding-bottom:8px}
-#zine #desk .polaroid.desk-cosmos img{height:112px;object-fit:cover;object-position:top center}
+#zine #desk .polaroid.desk-cosmos{width:214px;padding-bottom:8px}
+#zine #desk .polaroid.desk-cosmos img{height:108px;object-fit:cover;object-position:top center}
+#zine #desk .polaroid.desk-series{position:absolute}
+#zine #desk .polaroid.desk-series img{object-position:center 20%}
+#zine #desk .desk-series-badge{
+  position:absolute;top:14px;right:14px;z-index:2;
+  padding:3px 7px;background:rgba(18,18,18,.86);color:#fff;
+  font:700 10px/1.1 var(--font-mono);letter-spacing:.05em;text-transform:uppercase;
+  pointer-events:none;
+}
 #zine #desk .desk-cosmos-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}
 #zine #desk .desk-cosmos-brand{display:inline-flex;align-items:center;gap:6px;font:700 11px/1.2 var(--font-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
 #zine #desk .desk-cosmos-brand svg{width:15px;height:15px;flex:none}
