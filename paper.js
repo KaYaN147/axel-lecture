@@ -48,6 +48,16 @@ const clicheExtra=[
  {src:'media/cliche/03.webp',poster:'media/cliche/03.webp',name:'Знакомые клише · 3D-маскот за ноутбуком'},
  {src:'media/cliche/06.webp',poster:'media/cliche/06.webp',name:'Знакомые клише · Неоновый экшен'}
 ]
+const curatedExtra=[
+ {src:'media/curated/01.webp',poster:'media/curated/01.webp',name:'Что меня зацепило · Плёночный портрет со вспышкой'},
+ {src:'media/curated/02.webp',poster:'media/curated/02.webp',name:'Что меня зацепило · Архитектура масштаба'},
+ {src:'media/curated/03.webp',poster:'media/curated/03.webp',name:'Что меня зацепило · CRT-экран и стекло'},
+ {src:'media/curated/04.webp',poster:'media/curated/04.webp',name:'Что меня зацепило · Изогнутый горизонт'},
+ {src:'media/curated/05.webp',poster:'media/curated/05.webp',name:'Что меня зацепило · Фактура камня и свет'},
+ {src:'media/curated/06.webp',poster:'media/curated/06.webp',name:'Что меня зацепило · Тушь и графика персонажа'},
+ {src:'media/curated/07.webp',poster:'media/curated/07.webp',name:'Что меня зацепило · Ч/б плакатная графика'},
+ {src:'media/curated/08.webp',poster:'media/curated/08.webp',name:'Что меня зацепило · Фарфор и вспышка'}
+]
 const compare=$('#comparison')
 compare.innerHTML='<div><button>Знакомые клише</button><button>Что меня зацепило</button></div><div></div>'
 const options=compare.querySelectorAll('button')
@@ -55,9 +65,10 @@ options.forEach((b,i)=>b.onclick=()=>{
  options.forEach(c=>c.setAttribute('aria-pressed',c===b))
  compare.lastChild.replaceChildren()
  compare.lastChild.classList.toggle('portrait-set',!!i)
+ compare.lastChild.classList.toggle('curated-grid',!!i)
  compare.lastChild.classList.toggle('cliche-grid',!i)
  const images=i
-  ?[56,57,58,59,63].map(j=>({...art[j],name:b.textContent}))
+  ?[...curatedExtra,...[56,57,58,59,63].map(j=>({...art[j],name:b.textContent}))]
   :[...clicheExtra,...[60,61,62].map(j=>({...art[j],name:b.textContent}))]
  images.forEach((item,idx)=>{
   let t=document.createElement('button')

@@ -174,6 +174,10 @@ body,#zine,.page,.page.dark,#zine #video,#zine #site,#zine #finale,#zine #manife
 #zine #z-risks #comparison>div+div.cliche-grid button{grid-column:span 5;width:100%;height:100%;overflow:hidden;border:1px solid rgba(20,20,19,.16);background:#141413}
 #zine #z-risks #comparison>div+div.cliche-grid button:nth-child(n+7){grid-column:span 6}
 #zine #z-risks #comparison>div+div.cliche-grid img{width:100%;height:100%;object-fit:cover;object-position:center 26%}
+#zine #z-risks #comparison>div+div.curated-grid{display:grid;grid-template-columns:repeat(42,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:8px;height:min(47svh,28.5vw)}
+#zine #z-risks #comparison>div+div.curated-grid button{grid-column:span 6;width:100%;height:100%;overflow:hidden;border:1px solid rgba(20,20,19,.16);background:#141413}
+#zine #z-risks #comparison>div+div.curated-grid button:nth-child(n+8){grid-column:span 7}
+#zine #z-risks #comparison>div+div.curated-grid img{width:100%;height:100%;object-fit:cover;object-position:center 22%}
 #zine #z-risks #comparison button:hover img{transform:none}
 #zine #z-risks #comparison>div:first-child button{font-weight:700;background:var(--paper)}
 #zine #z-risks #comparison>div:first-child button[aria-pressed=true]{background:var(--ink);color:white}
@@ -200,7 +204,7 @@ body,#zine,.page,.page.dark,#zine #video,#zine #site,#zine #finale,#zine #manife
 @keyframes slopPulse{0%{box-shadow:0 0 0 0 rgba(218,41,22,.55)}70%{box-shadow:0 0 0 9px rgba(218,41,22,0)}100%{box-shadow:0 0 0 0 rgba(218,41,22,0)}}
 @keyframes slopFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){#zine #z-risks .slop-dot,#zine #z-risks .slop-state{animation:none}#zine #z-risks .slop-bg{transition:none}}
-@media(max-width:800px){#zine #z-risks #comparison>div+div{height:40svh;overflow-x:auto}#zine #z-risks #comparison>div+div button{flex:0 0 69vw}#zine #z-risks #comparison>div+div.cliche-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:132px;height:46svh;overflow-y:auto;overflow-x:hidden}#zine #z-risks #comparison>div+div.cliche-grid button,#zine #z-risks #comparison>div+div.cliche-grid button:nth-child(n+7){grid-column:span 1}#zine #z-risks .slop-state{gap:10px}#zine #z-risks .slop-meter-num,#zine #z-risks .slop-curated-num{min-width:0}#zine #z-risks .slop-tags span{font-size:10.5px;padding:5px 8px}}
+@media(max-width:800px){#zine #z-risks #comparison>div+div{height:40svh;overflow-x:auto}#zine #z-risks #comparison>div+div button{flex:0 0 69vw}#zine #z-risks #comparison>div+div.cliche-grid,#zine #z-risks #comparison>div+div.curated-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:132px;height:46svh;overflow-y:auto;overflow-x:hidden}#zine #z-risks #comparison>div+div.cliche-grid button,#zine #z-risks #comparison>div+div.cliche-grid button:nth-child(n+7),#zine #z-risks #comparison>div+div.curated-grid button,#zine #z-risks #comparison>div+div.curated-grid button:nth-child(n+8){grid-column:span 1}#zine #z-risks .slop-state{gap:10px}#zine #z-risks .slop-meter-num,#zine #z-risks .slop-curated-num{min-width:0}#zine #z-risks .slop-tags span{font-size:10.5px;padding:5px 8px}}
 
 /* =========================================================
    SLIDE 10: LIVE AXLGCH.ART SHOWCASE
